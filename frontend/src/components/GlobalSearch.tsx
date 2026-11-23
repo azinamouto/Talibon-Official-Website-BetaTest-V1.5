@@ -27,8 +27,9 @@ const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) => {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let focusTimer: ReturnType<typeof setTimeout> | undefined;
     if (isOpen) {
-      setTimeout(() => searchInputRef.current?.focus(), 100);
+      focusTimer = setTimeout(() => searchInputRef.current?.focus(), 100);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
@@ -36,6 +37,7 @@ const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) => {
       setResults([]);
     }
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);

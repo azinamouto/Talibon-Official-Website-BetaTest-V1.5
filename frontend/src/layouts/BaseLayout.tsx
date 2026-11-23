@@ -7,6 +7,7 @@ import ErrorPage from '../pages/ErrorPage';
 import { Alert } from '../components/ui/Alert';
 import { Button } from '../components/ui/Button';
 import { useUI } from '../contexts/UIContext';
+import { prefetchLink } from '../lib/routePrefetch';
 
 export default function BaseLayout() {
   const location = useLocation();
@@ -15,7 +16,7 @@ export default function BaseLayout() {
   const isStaffLogin = isLogin || location.pathname === '/staff/login';
   const isStaffPortal = ['/admin', '/dashboard', '/cms', '/manage'].includes(location.pathname) || location.pathname.startsWith('/manage/');
   useEffect(() => { setNavigationOpen(false); }, [location.pathname, setNavigationOpen]);
-  return <div className="min-h-screen bg-brand-bg font-sans text-brand-text">
+  return <div className="min-h-screen bg-brand-bg font-sans text-brand-text" onPointerOver={prefetchLink} onFocusCapture={prefetchLink}>
     <a href="#main-content" className="ui-focus sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-control focus:bg-white focus:p-4">Skip to main content</a>
     {!isLogin && !isStaffLogin && !isStaffPortal && <Navbar />}
     {notification && <div className="fixed left-1/2 top-4 z-[150] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2">

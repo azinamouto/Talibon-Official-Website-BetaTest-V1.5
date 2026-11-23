@@ -7,34 +7,34 @@ const get = <T>(path: string, signal?: AbortSignal) => publicGet<T>(path, signal
 export { aboutApi };
 
 export const executiveApi = {
-  getMandate: () => get<ContentData>('executive/mandate'),
-  getVisionMission: () => get<ContentData>('executive/vision-mission'),
+  getMandate: (signal?: AbortSignal) => get<ContentData>('executive/mandate', signal),
+  getVisionMission: (signal?: AbortSignal) => get<ContentData>('executive/vision-mission', signal),
   getChart: (signal?: AbortSignal) => get<ContentData>('executive/chart', signal),
-  getDirectory: () => get<ContentData>('executive/directory'),
-  getGadIms: () => get<ContentData>('executive/gad-ims'),
+  getDirectory: (signal?: AbortSignal) => get<ContentData>('executive/directory', signal),
+  getGadIms: (signal?: AbortSignal) => get<ContentData>('executive/gad-ims', signal),
 };
 
 export const legislativeApi = {
-  getMandate: () => get<ContentData>('legislative/mandate'),
-  getStructure: () => get<ContentData>('legislative/structure'),
+  getMandate: (signal?: AbortSignal) => get<ContentData>('legislative/mandate', signal),
+  getStructure: (signal?: AbortSignal) => get<ContentData>('legislative/structure', signal),
   getOrdinances: (signal?: AbortSignal) => get<unknown>('legislative/ordinances', signal),
   getResolutions: (signal?: AbortSignal) => get<unknown>('legislative/resolutions', signal),
 };
 
 export const transparencyApi = {
-  getCitizenCharter: () => get<ContentData>('transparency/citizen-charter'),
-  getFullDisclosure: () => get<ContentData>('transparency/full-disclosure'),
-  getInfrastructure: () => get<ContentData>('transparency/infrastructure'),
-  getFinanceReports: () => get<ContentData>('transparency/finance-reports'),
-  getExecutiveOrders: () => get<ContentData>('transparency/executive-orders'),
-  getBudget: () => get<ContentData>('transparency/budget'),
-  getBiddings: () => get<ContentData>('transparency/biddings'),
+  getCitizenCharter: (signal?: AbortSignal) => get<ContentData>('transparency/citizen-charter', signal),
+  getFullDisclosure: (signal?: AbortSignal) => get<ContentData>('transparency/full-disclosure', signal),
+  getInfrastructure: (signal?: AbortSignal) => get<ContentData>('transparency/infrastructure', signal),
+  getFinanceReports: (signal?: AbortSignal) => get<ContentData>('transparency/finance-reports', signal),
+  getExecutiveOrders: (signal?: AbortSignal) => get<ContentData>('transparency/executive-orders', signal),
+  getBudget: (signal?: AbortSignal) => get<ContentData>('transparency/budget', signal),
+  getBiddings: (signal?: AbortSignal) => get<ContentData>('transparency/biddings', signal),
 };
 
 export const tourismApi = {
-  getSpots: () => get<ContentData[]>('tourism/spots'),
-  getFestivities: () => get<ContentData[]>('tourism/festivities'),
-  getDelicacies: () => get<ContentData[]>('tourism/delicacies'),
+  getSpots: (signal?: AbortSignal) => get<ContentData[]>('tourism/spots', signal),
+  getFestivities: (signal?: AbortSignal) => get<ContentData[]>('tourism/festivities', signal),
+  getDelicacies: (signal?: AbortSignal) => get<ContentData[]>('tourism/delicacies', signal),
 };
 
 export interface DownloadableForm {
@@ -47,9 +47,9 @@ export interface DownloadableForm {
 }
 
 export const formsApi = {
-  getBusinessPermits: () => get<DownloadableForm[]>('forms/business-permits'),
-  getBuildingPermits: () => get<DownloadableForm[]>('forms/building-permits'),
-  getZoningClearance: () => get<DownloadableForm[]>('forms/zoning-clearance'),
+  getBusinessPermits: (signal?: AbortSignal) => get<DownloadableForm[]>('forms/business-permits', signal),
+  getBuildingPermits: (signal?: AbortSignal) => get<DownloadableForm[]>('forms/building-permits', signal),
+  getZoningClearance: (signal?: AbortSignal) => get<DownloadableForm[]>('forms/zoning-clearance', signal),
   getDownloadable: async (signal?: AbortSignal): Promise<DownloadableForm[]> => (await formsApi.getDownloadablePage(1,signal)).data,
   getDownloadablePage: async (page: number, signal?: AbortSignal): Promise<{data: DownloadableForm[]; hasMore: boolean}> => {
     const [records,result]=await Promise.all([

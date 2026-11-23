@@ -10,7 +10,7 @@ export default function About() {
   const filterShadowStyle = { filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.6))" };
 
   // Coastal heritage background image representing Talibon (Seafood Capital & Marine Hub of Bohol)
-  const heritageBgImg = `${import.meta.env.BASE_URL}images/heritage-coast.jpg`;
+  const heritageBgImg = `${import.meta.env.BASE_URL}images/heritage-coast.webp`;
 
   return (
     <section

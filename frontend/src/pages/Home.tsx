@@ -15,10 +15,11 @@ import ServiceNavigator from "../components/ServiceNavigator";
 import NewsTodaySection from "../components/NewsTodaySection";
 import LguEventsSection from "../components/LguEventsSection";
 import OrtsUpdatesSection from "../components/OrtsUpdatesSection";
+import styles from './Home.module.css';
 
 export default function Home() {
   return (
-    <main>
+    <main className={styles.page}>
       <Hero />
       <WeatherWidget />
       <QuickAccess />

@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ context }) => {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
+  await context.route(/\/api\/(?:news|services|public-content\/[^?]+)\?/, route => route.fulfill({ json: { data: [], pagination: { page: 1, limit: 50, total: 0, totalPages: 0 } } }));
   await context.route('**/api/media?**', route => route.fulfill({ json: { data: [], hasMore: false } }));
   await context.route('**/api/about/profile', route => route.fulfill({ json: { content: 'Synthetic public profile.' } }));
   await context.route('**/api/staff/me', route => route.fulfill({ status: 401, json: { message: 'Unauthorized' } }));
@@ -67,6 +68,7 @@ for (const role of ['admin', 'editor'] as const) {
     page.on('request', request => { if (/\/api\/staff(?:\?|\/audit)/.test(request.url())) privilegedReads.push(request.url()); });
     await page.route('**/api/staff/me', route => route.fulfill({ json: { id: 'synthetic-staff', role } }));
     await page.route('**/api/admin/**', route => route.fulfill({ json: { data: [], hasMore: false, pagination: { totalPages: 0 }, categories: [], sources: [] } }));
+    await page.route('**/api/admin/content/dashboard', route => route.fulfill({ json: { counts: [], media: [], recent: [], activity: [] } }));
     await page.route('**/api/staff?**', route => route.fulfill({ json: { data: [], pagination: { hasMore: false } } }));
     await page.route('**/api/staff/audit?**', route => route.fulfill({ json: { data: [], pagination: { hasMore: false } } }));
     await page.goto('/cms');

@@ -1,15 +1,16 @@
 import layout from "../styles/InnerPageLayout.module.css";
 import styles from "./ContentPage.module.css";
 import sectionTheme from "../styles/SectionTheme.module.css";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import { SkeletonLoader } from "../components/SkeletonLoader";
 import { ERROR_MESSAGES } from "../constants";
+import { usePublicResource } from '../hooks/usePublicResource';
 
 interface ContentPageProps {
   title: string;
-  fetchData: () => Promise<any>;
+  fetchData: (signal?: AbortSignal) => Promise<any>;
   renderContent: (data: any) => React.ReactNode;
   standardLayout?: boolean;
   spacingLayout?: boolean;
@@ -28,30 +29,9 @@ const ContentPage: React.FC<ContentPageProps> = ({
 }) => {
   const wideLayout = standardLayout || spacingLayout;
   const reducedMotion = useReducedMotion();
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    setData(null);
-    fetchData().then(response => {
-      if (active) setData(response);
-    }).catch(() => {
-      if (active) setError(ERROR_MESSAGES.LOAD_FAILED);
-    }).finally(() => {
-      if (active) setLoading(false);
-    });
-    return () => { active = false; };
-  }, [fetchData, attempt]);
-
-  const handleRetry = () => {
-    setAttempt(value => value + 1);
-  };
+  // Reuse the bounded request lifecycle and commit data/loading together.
+  const { data, loading, error: requestError, retry: handleRetry } = usePublicResource(fetchData);
+  const error = requestError ? ERROR_MESSAGES.LOAD_FAILED : null;
 
   return (
     <main className={`${sectionTheme.section} ${sectionTheme.headerClearance} ${standardLayout ? styles.standard : spacingLayout ? layout.page : ""} ${spacingLayout ? "" : "pb-12"} min-h-screen bg-brand-bg relative overflow-hidden break-words`}>

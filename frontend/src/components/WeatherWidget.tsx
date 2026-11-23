@@ -4,13 +4,25 @@ import { useState, useEffect } from "react";
 import { Sun, CloudRain, Wind, Waves, Thermometer, Navigation } from "lucide-react";
 
 
-export default function WeatherWidget() {
+const timeFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+function LocalTime() {
   const [time, setTime] = useState(new Date());
-
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setTimeout>;
+    const update = () => {
+      clearTimeout(timer);
+      if (document.visibilityState === 'hidden') return;
+      setTime(new Date());
+      timer = setTimeout(update, 60000 - Date.now() % 60000);
+    };
+    document.addEventListener('visibilitychange', update);
+    update();
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', update); };
   }, []);
+  return <>{timeFormat.format(time)}</>;
+}
+
+export default function WeatherWidget() {
 
   const tideData = [
     { time: "04:12 AM", level: "1.2m", type: "High" },
@@ -180,7 +192,7 @@ export default function WeatherWidget() {
                 Local Time
               </span>
               <span className="text-sm sm:text-base font-black font-mono text-white" style={textShadowStyle}>
-                {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                <LocalTime />
               </span>
             </div>
           </div>

@@ -1,4 +1,3 @@
-import PublishedCollections from './components/PublishedCollections';
 import { PublicShell } from './components/PublicContent';
 /**
  * @license
@@ -7,7 +6,8 @@ import { PublicShell } from './components/PublicContent';
 import React, { lazy } from "react";
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route, Navigate } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
-import Home from "./pages/Home";
+import { lazyRoute } from './lib/routePrefetch';
+import Home from './pages/Home';
 import ContentPage from "./pages/ContentPage";
 import EServicesPage from "./pages/EServicesPage";
 import AccessDenied from "./pages/AccessDenied";
@@ -25,26 +25,27 @@ import { AppConfigProvider } from "./contexts/AppConfigContext";
 import ErrorPage from "./pages/ErrorPage";
 import directoryStyles from "./pages/executive/DirectoryView.module.css";
 
-// Secondary pages load on demand; homepage and access/error states stay eager.
+// Secondary page content loads on demand; homepage and the shared shell stay eager.
+const PublishedCollections = lazy(() => import('./components/PublishedCollections'));
 const OfficialSealPage = lazy(() => import("./pages/OfficialSealPage"));
 const EnactedOrdinancesPage = lazy(() => import("./pages/EnactedOrdinancesPage"));
 const ResolutionsPage = lazy(() => import("./pages/ResolutionsPage"));
 const CitizenCharterPage = lazy(() => import("./pages/CitizenCharterPage"));
 const FullDisclosurePage = lazy(() => import("./pages/FullDisclosurePage"));
 const OrganizationalChartPage = lazy(() => import("./pages/OrganizationalChartPage"));
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ServicesPage = lazyRoute(['/services'], () => import("./pages/ServicesPage"));
 const PublicPageDetail = lazy(() => import("./pages/PublicPageDetail"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
-const NewsCategoryPage = lazy(() => import("./pages/NewsCategoryPage"));
+const NewsCategoryPage = lazyRoute(['/news'], () => import("./pages/NewsCategoryPage"));
 const NewsDetailPage = lazy(() => import("./pages/NewsDetailPage"));
-const DownloadsPage = lazy(() => import("./pages/DownloadsPage"));
+const DownloadsPage = lazyRoute(['/downloads'], () => import("./pages/DownloadsPage"));
 const ServiceInfoPage = lazy(() => import("./pages/ServiceInfoPage"));
 const Login = lazy(() => import("./pages/StaffLogin"));
 const StaffPortal = lazy(() => import("./pages/StaffPortal"));
 const TourismMapPage = lazy(() => import("./pages/TourismMapPage"));
-const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
-const ProfileView = lazy(() => import("./pages/about/ProfileView"));
-const HistoryView = lazy(() => import("./pages/about/HistoryView"));
+const PrivacyPolicyPage = lazyRoute(['/privacy-policy'], () => import("./pages/PrivacyPolicyPage"));
+const ProfileView = lazyRoute(['/about/profile'], () => import("./pages/about/ProfileView"));
+const HistoryView = lazyRoute(['/about/history'], () => import("./pages/about/HistoryView"));
 const MayorsView = lazy(() => import("./pages/about/MayorsView"));
 const DepartmentsView = lazy(() => import("./pages/about/DepartmentsView"));
 const BarangaysView = lazy(() => import("./pages/about/BarangaysView"));

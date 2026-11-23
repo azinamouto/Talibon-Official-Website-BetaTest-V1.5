@@ -1,0 +1,13 @@
+.page > section:nth-of-type(n + 3) {
+  /* Keep all public content in the DOM while skipping offscreen layout/paint.
+     The browser remembers each section's actual size after its first render. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+
+@media print {
+  .page > section:nth-of-type(n + 3) {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+}

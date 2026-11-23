@@ -1,8 +1,9 @@
-import {Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent, type CSSProperties} from 'react';
+import {Children, useCallback, useEffect, useRef, useState, type ReactNode, type PointerEvent, type CSSProperties} from 'react';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import styles from './MunicipalOffices.module.css';
 
 const INTERVAL = 4500;
+const viewportColumns = () => typeof window === 'undefined' || window.innerWidth >= 1024 ? 4 : window.innerWidth >= 640 ? 2 : 1;
 
 /** Only the visible copies participate in keyboard navigation and the accessibility tree. */
 export default function OfficeSlideshow({children}: {children: ReactNode}) {
@@ -10,8 +11,8 @@ export default function OfficeSlideshow({children}: {children: ReactNode}) {
   const count = cards.length;
   const [reducedMotion, setReducedMotion] = useState(() => typeof window === 'undefined' || !window.matchMedia ? true : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const viewport = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(4);
-  const [position, setPosition] = useState(4);
+  const [visible, setVisible] = useState(viewportColumns);
+  const [position, setPosition] = useState(viewportColumns);
   const [current, setCurrent] = useState(0);
   const currentRef = useRef(0);
   const [animating, setAnimating] = useState(false);
@@ -70,27 +71,23 @@ export default function OfficeSlideshow({children}: {children: ReactNode}) {
     }, 400);
   }, [count, reducedMotion, visible]);
 
-  useLayoutEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
+  useEffect(() => {
+    // CSS already owns slide widths/gaps, including the mobile 86% card.
+    // Only the number of accessible copies changes at viewport breakpoints.
+    // Avoid forcing layout or resetting an animation for a height-only resize.
+    let previous = viewportColumns();
     const resize = () => {
-      const columns = window.innerWidth >= 1024 ? 4 : window.innerWidth >= 640 ? 2 : 1;
-      const width = element.clientWidth - 8; // The 4px inset leaves room for focus and shadows.
-      const cardWidth = columns === 4 ? Math.min(292, (width - 48) / 4) : (width - (columns - 1) * 16) / columns;
-      const gap = columns > 1 ? (width - cardWidth * columns) / (columns - 1) : 16;
-      element.style.setProperty('--office-card-width', `${cardWidth}px`);
-      element.style.setProperty('--office-gap', `${gap}px`);
+      const columns = viewportColumns();
+      if (columns === previous) return;
+      previous = columns;
       clearTimeout(resetTimer.current);
       moving.current = false;
       setAnimating(false);
       setVisible(columns);
       setPosition(columns + currentRef.current);
     };
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(element);
     window.addEventListener('resize', resize);
-    return () => {observer.disconnect(); window.removeEventListener('resize', resize); clearTimeout(resetTimer.current);};
+    return () => {window.removeEventListener('resize', resize); clearTimeout(resetTimer.current);};
   }, []);
 
   useEffect(() => {

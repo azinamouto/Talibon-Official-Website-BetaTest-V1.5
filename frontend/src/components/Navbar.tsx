@@ -1,14 +1,52 @@
 import { ABOUT_NAV_LINKS } from "../data/aboutNavigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, Globe, ChevronDown, ArrowUpRight, Phone, Mail, MapPin, Search, Bell, Clock, LogIn, LayoutDashboard, LogOut, User, Volume2, VolumeX } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { useStaffAuth } from "../contexts/StaffAuthContext";
 import { useLanguage } from "../contexts/LanguageContext";
-import GlobalSearch from "./GlobalSearch";
 import { useUI } from "../contexts/UIContext";
 import { useIsScrolled } from "../hooks/useIsScrolled";
+import NavigationClock from './NavigationClock';
+import { canPrefetchCode } from '../lib/routePrefetch';
+import ErrorBoundary from './ErrorBoundary';
+
+const loadSearch = () => import('./GlobalSearch');
+const GlobalSearch = lazy(loadSearch);
+const preloadSearch = () => { if (canPrefetchCode()) void loadSearch().catch(() => undefined); };
+
+function SearchFallback({ failed = false, onClose }: { failed?: boolean; onClose: () => void }) {
+  const dialog = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
+  }, []);
+  return <div ref={dialog} role="dialog" aria-modal="true" aria-label="Site search"
+    className="fixed inset-0 z-[105] bg-brand-text/40 flex items-start justify-center pt-24 px-4"
+    onKeyDown={event => {
+      if (event.key === 'Escape') { event.stopPropagation(); onClose(); }
+      if (event.key === 'Tab') {
+        const buttons = dialog.current?.querySelectorAll<HTMLButtonElement>('button');
+        if (!buttons?.length) return;
+        const next = event.shiftKey ? buttons[buttons.length - 1] : buttons[0];
+        const edge = event.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+        if (document.activeElement === edge) { event.preventDefault(); next.focus(); }
+      }
+    }}>
+    <div className="bg-white rounded-xl p-6 shadow-xl">
+      <p role={failed ? 'alert' : 'status'}>{failed ? 'Search is unavailable. Reload the page to try again.' : 'Loading search…'}</p>
+      <button type="button" className="mt-4 px-4 py-2 border rounded-lg" onClick={onClose}>Close search</button>
+      {failed && <button type="button" className="mt-4 ml-2 px-4 py-2 border rounded-lg" onClick={() => window.location.reload()}>Reload page</button>}
+    </div>
+  </div>;
+}
 
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
@@ -43,6 +81,7 @@ export default function Navbar() {
   
   const isScrolled = useIsScrolled(80);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchMounted, setSearchMounted] = useState(false);
 
   const isUserAuthenticated = staff !== null;
 
@@ -50,27 +89,6 @@ export default function Navbar() {
 
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileSubMenu, setMobileSubMenu] = useState<string | null>(null);
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-      timeZoneName: 'short'
-    }).replace(',', '');
-  };
-
   const topNavLinks = [
     { name: t('home'), href: "/", isHash: false },
     { 
@@ -259,7 +277,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center justify-self-end gap-2 sm:gap-3 text-brand-text font-semibold text-[9px] sm:text-[10px]">
-            <div className="hidden min-[1600px]:block whitespace-nowrap">{formatTime(currentTime)} (PST)</div>
+            <div className="hidden min-[1600px]:block whitespace-nowrap"><NavigationClock /></div>
             <div className="flex items-center gap-2 sm:gap-2.5 pl-2 sm:pl-3 border-l border-brand-border/60">
               <button 
                 onClick={() => setLanguage(language === 'en' ? 'ceb' : 'en')}
@@ -450,7 +468,9 @@ export default function Navbar() {
           {/* Right: Search and Mobile Hamburger Buttons */}
           <div className="flex items-center gap-1.5 justify-end min-w-[100px] lg:min-w-[140px]">
             <button 
-              onClick={() => setIsSearchOpen(true)}
+              onClick={() => { setSearchMounted(true); setIsSearchOpen(true); }}
+              onPointerEnter={event => { if (event.pointerType === 'mouse') preloadSearch(); }}
+              onFocus={preloadSearch}
               className="hover:bg-slate-900/10 rounded-full text-slate-950 transition-all hover:scale-110 active:scale-95 flex items-center justify-center border border-slate-900/10 p-1 sm:p-1.5"
               title="Search"
             >
@@ -576,10 +596,10 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <GlobalSearch 
-        isOpen={isSearchOpen} 
-        onClose={() => setIsSearchOpen(false)} 
-      />
+      {searchMounted && <ErrorBoundary componentName="Search" fallback={isSearchOpen ? <SearchFallback failed onClose={() => setIsSearchOpen(false)} /> : null}>
+        <Suspense fallback={isSearchOpen ? <SearchFallback onClose={() => setIsSearchOpen(false)} /> : null}>
+        <GlobalSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      </Suspense></ErrorBoundary>}
     </motion.header>
   );
 }

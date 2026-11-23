@@ -32,8 +32,16 @@ export class PublicContentService {
     }
     return this.query<{ data: Record<string, any>[]; pagination: { page: number; limit: number; total: number; totalPages: number } }>(async tx => {
       const where = clauses.join(' AND ');
-      const [count] = await tx.query(`SELECT count(*)::int AS total FROM app.published_content WHERE ${where}`, values);
-      const rows = await tx.query(`SELECT * FROM app.published_content WHERE ${where} ORDER BY published_at DESC,id LIMIT $${values.length+1} OFFSET $${values.length+2}`, [...values,limit,(page-1)*limit]);
+      // Preserve independent count/page plans in one database exchange. A window
+      // count would buffer full content bodies before LIMIT; the lateral page
+      // keeps the bounded top-N plan and retains totals for empty pages too.
+      const result = await tx.query(`SELECT page_rows.*, totals.pagination_total
+        FROM (SELECT count(*)::int AS pagination_total FROM app.published_content WHERE ${where}) totals
+        LEFT JOIN LATERAL (SELECT * FROM app.published_content WHERE ${where}
+          ORDER BY published_at DESC,id LIMIT $${values.length+1} OFFSET $${values.length+2}) page_rows ON true
+        ORDER BY page_rows.published_at DESC,page_rows.id`, [...values,limit,(page-1)*limit]);
+      const total = result[0].pagination_total;
+      const rows = result.filter(row => row.id !== null);
       if (rows.some(row => /https?:\/\/[^/\s]+\/(storage|rest|auth)\/v1/i.test(JSON.stringify(row.body)))) throw new Error('Unmigrated content reference');
       const assets=rows.length ? await tx.query(`SELECT l.content_id,m.id,m.kind,m.title,m.alt_text,m.bytes,m.sha256
         FROM app.content_asset_links l JOIN app.published_media m ON m.id=l.asset_id WHERE l.content_id=ANY($1::uuid[])`,[rows.map(row=>row.id)]) : [];
@@ -61,7 +69,7 @@ export class PublicContentService {
           ...(firstDocument?{file_url:firstDocument.download_url,url:firstDocument.download_url}:{}),
           ...(body.attachments!==undefined?{attachments}:{}),created_at:row.published_at};
       });
-      return { data, pagination: { page, limit, total: count.total, totalPages: Math.ceil(count.total/limit) } };
+      return { data, pagination: { page, limit, total, totalPages: Math.ceil(total/limit) } };
     });
   }
   async pageItems(slug: string) {

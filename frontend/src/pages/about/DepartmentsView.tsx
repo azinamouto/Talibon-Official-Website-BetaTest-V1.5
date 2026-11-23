@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { User, Phone, ExternalLink, Building2 } from "lucide-react";
 
 interface Department {

@@ -159,3 +159,37 @@ test('superseding a pending public loader aborts it and leaves no stale content'
   expect(failures).toContain('net::ERR_ABORTED');
   await expect(page.getByText('Abandoned profile content.', { exact: true })).toHaveCount(0);
 });
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`legislative layout transitions and subsequent public navigation remain usable with ${reducedMotion}`, async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion });
+  await page.route('**/api/legislative/ordinances', route => route.fulfill({ json: [
+    { id: 'budget', title: 'Budget ordinance', year: '2026', file_url: '/api/media/budget/download' },
+    { id: 'health', title: 'Health ordinance', year: '2026', file_url: '/api/media/health/download' },
+  ] }));
+  await page.route('**/api/legislative/resolutions', route => route.fulfill({ json: [
+    { no: '1', title: 'Budget resolution', date: '2026-01-01', file_url: '/api/media/resolution/download' },
+  ] }));
+  await page.goto('/legislative/ordinances');
+  await expect(page.getByRole('heading', { name: 'Health ordinance' })).toBeVisible();
+  await page.getByPlaceholder('Search by title...').fill('Budget');
+  await expect(page.getByRole('heading', { name: 'Health ordinance' })).toHaveCount(0);
+  const budget = page.getByRole('heading', { name: 'Budget ordinance' });
+  await expect.poll(() => budget.evaluate(element => getComputedStyle(element.closest('.pro-card')!).transform)).toBe('none');
+  await page.getByPlaceholder('Search by title...').fill('');
+  await expect(page.getByRole('heading', { name: 'Health ordinance' })).toBeVisible();
+  await page.goto('/legislative/resolutions');
+  await page.getByPlaceholder(/search/i).fill('Budget');
+  await expect(page.getByText('Budget resolution').first()).toBeVisible();
+  await page.getByRole('button', { name: /about/i }).first().hover();
+  const profile = page.locator('a[href="/about/profile"]').filter({ visible: true }).first();
+  await profile.focus();
+  await profile.press('Enter');
+  await expect(page.getByRole('article', { name: 'Brief Profile text' })).toContainText('Synthetic optimization profile.');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Site search' }).getByRole('searchbox')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Site search' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

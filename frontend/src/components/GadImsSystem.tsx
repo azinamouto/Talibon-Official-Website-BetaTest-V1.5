@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { m as motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import styles from './GadImsSystem.module.css';
 import { 
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, 

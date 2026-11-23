@@ -1,6 +1,6 @@
 import solidTheme from "../styles/SolidTheme.module.css";
 import React, { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { Calendar, ArrowRight, PartyPopper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { eventService } from "../services/eventService";

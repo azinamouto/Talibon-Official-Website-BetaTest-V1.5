@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { FileText, ArrowUpRight, Shield, CheckCircle2, Zap } from 'lucide-react';
 import styles from './CitizenCharterPage.module.css';
 

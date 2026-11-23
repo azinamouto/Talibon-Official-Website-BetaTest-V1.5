@@ -4,6 +4,7 @@ import { PublicShell } from './components/PublicContent';
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { lazy } from "react";
+import { LazyMotion, domAnimation } from 'motion/react';
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route, Navigate, useLoaderData, useRevalidator, useNavigation, type LoaderFunctionArgs } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { lazyRoute } from './lib/routePrefetch';
@@ -182,6 +183,9 @@ const router = createBrowserRouter(createRoutesFromElements(
 export default function App() {
   return (
     <ErrorBoundary fallback={<ErrorPage />} componentName="Application">
+      {/* Ordinary transitions need no layout projection. The two lazy legislative
+          collections retain full Motion for their existing layout animations. */}
+      <LazyMotion features={domAnimation}>
       <AppConfigProvider>
         <UIProvider>
           <LanguageProvider>
@@ -191,6 +195,7 @@ export default function App() {
           </LanguageProvider>
         </UIProvider>
       </AppConfigProvider>
+      </LazyMotion>
     </ErrorBoundary>
   );
 }

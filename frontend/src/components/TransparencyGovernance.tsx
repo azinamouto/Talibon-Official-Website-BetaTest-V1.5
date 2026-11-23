@@ -1,5 +1,5 @@
 import solidTheme from "../styles/SolidTheme.module.css";
-import { motion, useReducedMotion } from "motion/react";
+import { m as motion, useReducedMotion } from "motion/react";
 import styles from "./TransparencyGovernance.module.css";
 import { FileText, BarChart3, ClipboardList, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";

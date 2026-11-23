@@ -6,7 +6,7 @@ import BudgetView from '../../src/pages/transparency/BudgetView';
 import FinanceView from '../../src/pages/transparency/FinanceView';
 import ReportingChart, { validReportingChart } from '../../src/components/ReportingChart';
 import FestivitiesView from '../../src/pages/tourism/FestivitiesView';
-vi.mock('motion/react',()=>({motion:{div:({children,className}:{children:ReactNode;className?:string})=><div className={className}>{children}</div>}}));
+vi.mock('motion/react',()=>({m:{div:({children,className}:{children:ReactNode;className?:string})=><div className={className}>{children}</div>}}));
 afterEach(cleanup);
 const attachment={id:'verified-pdf',kind:'document' as const,title:'Official PDF',caption:'Verified budget attachment',alt_text:'',download_url:'/api/media/verified-pdf/download',preview_url:'/api/media/verified-pdf/preview'};
 it('published budget attachments replace the pending status without inventing fiscal figures',()=>{

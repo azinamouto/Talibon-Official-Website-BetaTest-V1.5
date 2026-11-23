@@ -2,7 +2,7 @@ import layout from "../styles/InnerPageLayout.module.css";
 import styles from "./ContentPage.module.css";
 import sectionTheme from "../styles/SectionTheme.module.css";
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m as motion, useReducedMotion } from "motion/react";
 import { AlertCircle } from "lucide-react";
 import { SkeletonLoader } from "../components/SkeletonLoader";
 import { ERROR_MESSAGES } from "../constants";

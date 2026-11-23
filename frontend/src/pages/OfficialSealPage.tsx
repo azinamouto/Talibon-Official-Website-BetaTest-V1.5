@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import ContentPage from './ContentPage';
 import { aboutApi } from '../services/aboutApi';
 

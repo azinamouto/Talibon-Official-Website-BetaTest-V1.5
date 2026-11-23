@@ -1,6 +1,6 @@
 import layout from "../styles/InnerPageLayout.module.css";
 import React from 'react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { ExternalLink } from 'lucide-react';
 import styles from './FullDisclosurePage.module.css';
 import PublishedCollections from '../components/PublishedCollections';

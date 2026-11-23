@@ -6,7 +6,7 @@ import About from '../../src/components/About';
 
 vi.mock('motion/react', () => ({
   useReducedMotion: () => true,
-  motion: { div: ({ children, className }: { children: ReactNode; className?: string }) => <div className={className}>{children}</div> },
+  m: { div: ({ children, className }: { children: ReactNode; className?: string }) => <div className={className}>{children}</div> },
 }));
 
 it('preserves the story, vision, mission, mayor identity and history route without inventing a message destination', () => {

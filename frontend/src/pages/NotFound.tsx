@@ -1,7 +1,7 @@
 import sectionTheme from "../styles/SectionTheme.module.css";
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { FileQuestion, Home, ArrowLeft } from "lucide-react";
 
 const NotFound: React.FC = () => {

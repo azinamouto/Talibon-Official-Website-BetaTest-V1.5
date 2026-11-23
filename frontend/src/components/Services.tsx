@@ -1,6 +1,6 @@
 import solidTheme from "../styles/SolidTheme.module.css";
 import styles from "./Services.module.css";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { 
   FileText, 
   CreditCard, 

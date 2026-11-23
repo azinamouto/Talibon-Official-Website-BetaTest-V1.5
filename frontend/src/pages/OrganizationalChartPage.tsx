@@ -4,7 +4,7 @@ import type { OfficialEntry } from '../components/admin/OfficialEditor';
 import type { PublicAttachment } from '../services/publicApi';
 import sectionTheme from "../styles/SectionTheme.module.css";
 import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { User, Users, Loader2 } from 'lucide-react';
 import { executiveApi } from '../services/api';
 

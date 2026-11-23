@@ -14,9 +14,14 @@ function source(frame) {
   return { ...frame, original: originalPositionFor(maps.get(file), { line: frame.lineNumber + 1, column: frame.columnNumber }) };
 }
 const profile = read('cpu-profile.json');
+const sampledTime = new Map();
+for (let i = 0; i < (profile.samples || []).length; i++) {
+  const id = profile.samples[i];
+  sampledTime.set(id, (sampledTime.get(id) || 0) + (profile.timeDeltas[i] || 0) / 1000);
+}
 const cpu = profile.nodes.filter(node => node.callFrame.url.includes('/assets/'))
   .sort((a, b) => (b.hitCount || 0) - (a.hitCount || 0)).slice(0, 20)
-  .map(node => ({ samples: node.hitCount, ...source(node.callFrame) }));
+  .map(node => ({ samples: node.hitCount, sampledSelfMs: sampledTime.get(node.id) || 0, ...source(node.callFrame) }));
 const timeline = read('timeline.json').traceEvents;
 const renderer = timeline.find(event => event.name === 'thread_name' && event.args?.name === 'CrRendererMain');
 const main = timeline.filter(event => event.ph === 'X' && event.pid === renderer.pid && event.tid === renderer.tid);
@@ -28,7 +33,20 @@ const phases = categories.map(name => {
 });
 const longest = main.filter(event => event.dur > 50000).sort((a, b) => b.dur - a.dur).slice(0, 15)
   .map(event => ({ name: event.name, ms: event.dur / 1000, args: event.args }));
-const output = { label, cpu, phases, longest, note: 'Timeline phase times are inclusive and overlap; do not add them together.' };
+const eventSource = event => {
+  const data = event.args?.data;
+  if (!data?.url?.startsWith('http')) return null;
+  return source({ url: data.url, functionName: data.functionName || '', lineNumber: (data.lineNumber || 1) - 1, columnNumber: (data.columnNumber || 1) - 1 });
+};
+const layoutInitiators = main.filter(event => event.name === 'Layout').sort((a, b) => b.dur - a.dur).slice(0, 10).map(event => ({
+  layoutMs: event.dur / 1000,
+  dirtyObjects: event.args?.beginData?.dirtyObjects,
+  totalObjects: event.args?.beginData?.totalObjects,
+  enclosing: main.filter(parent => ['FunctionCall', 'FireAnimationFrame', 'EventDispatch', 'TimerFire'].includes(parent.name)
+    && parent.ts <= event.ts && parent.ts + parent.dur >= event.ts + event.dur)
+    .sort((a, b) => a.dur - b.dur).slice(0, 4).map(parent => ({ name: parent.name, inclusiveMs: parent.dur / 1000, source: eventSource(parent) })),
+}));
+const output = { label, cpu, phases, longest, layoutInitiators, note: 'Timeline phase times are inclusive and overlap; do not add them together. Sample-weighted CPU time approximates self time at the profiler sampling interval.' };
 
 const startFile = path.join(evidence, `${label}-heap-0.heapsnapshot`);
 const endFile = path.join(evidence, `${label}-heap-100.heapsnapshot`);

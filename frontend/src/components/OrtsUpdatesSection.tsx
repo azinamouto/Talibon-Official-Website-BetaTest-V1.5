@@ -1,6 +1,6 @@
 import solidTheme from "../styles/SolidTheme.module.css";
 import React, { useCallback } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { ArrowRight, RefreshCw, Calendar, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { listPublic, PublicNews } from "../services/publicApi";

@@ -1,7 +1,7 @@
 import layout from "../../styles/InnerPageLayout.module.css";
 import React from "react";
 import { Clock, ShieldCheck, Building2, FileText, Download, ExternalLink, Info } from "lucide-react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { Link } from "react-router-dom";
 import PublishedAttachments from '../../components/PublishedAttachments';
 import type { PublicAttachment } from '../../services/publicApi';

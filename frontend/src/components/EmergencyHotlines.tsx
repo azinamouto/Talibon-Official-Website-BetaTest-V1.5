@@ -1,5 +1,5 @@
 import solidTheme from "../styles/SolidTheme.module.css";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import colors from "./EmergencyHotlines.module.css";
 import { Phone, ShieldAlert, HeartPulse, Flame, Siren } from "lucide-react";
 

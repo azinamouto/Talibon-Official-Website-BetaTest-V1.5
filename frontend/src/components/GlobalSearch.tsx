@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { m as motion, AnimatePresence } from "motion/react";
 import { Search, X, FileText, Newspaper, FileCode, ArrowRight, Loader2, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 import { searchPublic, searchLink } from "../services/publicApi";

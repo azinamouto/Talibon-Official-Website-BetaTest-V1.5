@@ -8,7 +8,7 @@ import TransparencyGovernance from '../../src/components/TransparencyGovernance'
 // the browser suite covers the actual animated cards and keyboard focus.
 vi.mock('motion/react', () => ({
   useReducedMotion: () => true,
-  motion: { li: ({ children, className }: { children: ReactNode; className?: string }) => <li className={className}>{children}</li> },
+  m: { li: ({ children, className }: { children: ReactNode; className?: string }) => <li className={className}>{children}</li> },
 }));
 
 it('preserves the four document destinations and all original logo sources and alt text', () => {

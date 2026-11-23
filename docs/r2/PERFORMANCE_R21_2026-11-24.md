@@ -1,5 +1,7 @@
 # TalGov R2.1 performance continuation — 24 November 2026
 
+Continuation: [Pass 3 CPU traces, allocation tracking and remaining limits](PERFORMANCE_R21_PASS3_2026-11-24.md). The figures below remain the previous increment's evidence.
+
 Branch: `perf/talgov-r21-20261123`. Starting SHA: `d87352fb2b8cfe61852f2733e7bc4f84227c4cb4`. This preserves the earlier implementation `e03c77199d494aeb764cdbca5cf2b99263d85a21` and documentation commit. The ending SHA is the commit containing this report, supplied in the final handoff and by `git rev-parse HEAD`. Worktree: `C:/Users/admin/Documents/TalGov-R21-Performance-20261123`.
 
 Implemented earlier API initiation for the two measured public text routes, immediate hero text, one reusable barangay collator, fewer initial resource renders, and cancellation of queued scroll frames. The [23 November report](PERFORMANCE_R21_2026-11-23.md) remains historical evidence. Final figures below use a **fresh baseline/final pair** after rejecting intermediate experiments, rather than comparing across the earlier workstation period.

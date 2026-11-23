@@ -92,3 +92,70 @@ for (const width of [390, 1280]) test(`offscreen homepage sections reveal withou
   await page.goto('/#offices');
   await expect(page.locator('#offices h2')).toBeInViewport();
 });
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`public animations finish and keyboard routes remain usable with ${reducedMotion}`, async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion });
+  await page.goto('/');
+  const hero = page.locator('#home h1');
+  expect(await hero.evaluate(element => getComputedStyle(element.parentElement!).opacity)).toBe('1');
+  expect(await hero.evaluate(element => getComputedStyle(element.parentElement!).transform)).toBe('none');
+  const story = page.locator('#about h2');
+  await story.scrollIntoViewIfNeeded();
+  await expect.poll(() => story.evaluate(element => getComputedStyle(element.parentElement!.parentElement!).opacity)).toBe('1');
+  await expect.poll(() => story.evaluate(element => getComputedStyle(element.parentElement!.parentElement!).transform)).toBe('none');
+  // Search dismissal must preserve focus and the following public navigation.
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Site search' }).getByRole('searchbox')).toBeFocused();
+  await page.keyboard.press('Escape');
+  const profile = page.locator('a[href="/about/profile"]').filter({ visible: true }).first();
+  await profile.focus();
+  await profile.press('Enter');
+  const article = page.getByRole('article', { name: 'Brief Profile text' });
+  await expect(article).toContainText('Synthetic optimization profile.');
+  await expect.poll(() => article.evaluate(element => getComputedStyle(element.closest('main')!.querySelector(':scope > div > div')!).opacity)).toBe('1');
+  await expect.poll(() => article.evaluate(element => getComputedStyle(element.closest('main')!.querySelector(':scope > div > div')!).transform)).toBe('none');
+  expect(errors).toEqual([]);
+});
+
+test('a failed public route loader preserves retry and the initial public shell', async ({ page }) => {
+  let reads = 0;
+  let release!: () => void;
+  const firstResponse = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/about/profile', async route => {
+    const attempt = ++reads;
+    if (attempt === 1) await firstResponse;
+    await route.fulfill(attempt === 1 ? { status: 503, json: {} } : { json: { content: 'Fresh retry profile.' } });
+  });
+  await page.goto('/about/profile', { waitUntil: 'domcontentloaded' });
+  try {
+    await expect(page.getByRole('banner')).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Loading content' })).toBeVisible();
+  } finally { release(); }
+  await expect(page.getByRole('heading', { name: 'Error Loading Content' })).toBeVisible();
+  await page.getByRole('button', { name: 'Retry loading content' }).click();
+  await expect(page.getByRole('article', { name: 'Brief Profile text' })).toContainText('Fresh retry profile.');
+  expect(reads).toBe(2);
+});
+
+test('superseding a pending public loader aborts it and leaves no stale content', async ({ page }) => {
+  const failures: string[] = [];
+  page.on('requestfailed', request => { if (request.url().includes('/api/about/profile')) failures.push(request.failure()!.errorText); });
+  await page.route('**/api/about/profile', async route => {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    await route.fulfill({ json: { content: 'Abandoned profile content.' } });
+  });
+  await page.route('**/api/about/history', route => route.fulfill({ json: { content: 'Current history content.' } }));
+  await page.goto('/');
+  await page.getByRole('button', { name: /about/i }).first().hover();
+  await page.locator('a[href="/about/profile"]').filter({ visible: true }).first().click();
+  await expect(page.getByRole('status').filter({ hasText: 'Loading page' })).toBeAttached();
+  await page.waitForTimeout(150);
+  await page.getByRole('button', { name: /about/i }).first().hover();
+  await page.locator('a[href="/about/history"]').filter({ visible: true }).first().click();
+  await expect(page.getByText('Current history content.', { exact: true })).toBeVisible();
+  await page.waitForTimeout(1100);
+  expect(failures).toContain('net::ERR_ABORTED');
+  await expect(page.getByText('Abandoned profile content.', { exact: true })).toHaveCount(0);
+});

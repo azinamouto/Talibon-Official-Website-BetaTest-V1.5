@@ -16,7 +16,8 @@ const filters = ['All', ...locations] as const;
 type LocationFilter = 'All' | BarangayReference['location'];
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const slug = (value: string) => normalize(value).replace(/\s+/g, '-');
-const alphabetical = [...records].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const nameOrder = new Intl.Collator('en');
+const alphabetical = [...records].sort((a, b) => nameOrder.compare(a.name, b.name));
 const defaultBarangay = records.find(item => normalize(item.name) === 'poblacion') ?? alphabetical[0];
 function fromHash(hash: string) {
   if (!hash.startsWith('#barangay=')) return undefined;

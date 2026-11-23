@@ -16,6 +16,7 @@ interface ContentPageProps {
   spacingLayout?: boolean;
   pageHeader?: React.ReactNode;
   skeletonType?: "text" | "card" | "image";
+  resource?: { data: any; loading: boolean; error: string | null; retry: () => void };
 }
 
 const ContentPage: React.FC<ContentPageProps> = ({ 
@@ -25,12 +26,14 @@ const ContentPage: React.FC<ContentPageProps> = ({
   standardLayout = false,
   spacingLayout = false,
   pageHeader,
-  skeletonType = "text"
+  skeletonType = "text",
+  resource
 }) => {
   const wideLayout = standardLayout || spacingLayout;
   const reducedMotion = useReducedMotion();
   // Reuse the bounded request lifecycle and commit data/loading together.
-  const { data, loading, error: requestError, retry: handleRetry } = usePublicResource(fetchData);
+  const requested = usePublicResource(fetchData, !resource);
+  const { data, loading, error: requestError, retry: handleRetry } = resource ?? requested;
   const error = requestError ? ERROR_MESSAGES.LOAD_FAILED : null;
 
   return (

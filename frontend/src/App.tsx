@@ -4,7 +4,7 @@ import { PublicShell } from './components/PublicContent';
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { lazy } from "react";
-import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route, Navigate } from "react-router-dom";
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route, Navigate, useLoaderData, useRevalidator, useNavigation, type LoaderFunctionArgs } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { lazyRoute } from './lib/routePrefetch';
 import Home from './pages/Home';
@@ -72,8 +72,28 @@ const PublishedEvents = lazy(() => import('./components/PublishedEvents'));
 const DelicaciesView = lazy(() => import("./pages/tourism/DelicaciesView"));
 const GadImsHeader = lazy(() => import("./components/GadImsSystem").then(module => ({ default: module.GadImsHeader })));
 
+// Begin these public reads before constructing the destination page. Data is
+// fresh on every navigation; the router cancels abandoned loads with its signal.
+const publicTextLoader = (fetchData: (signal?: AbortSignal) => Promise<unknown>) => async ({ request }: LoaderFunctionArgs) => {
+  try { return { data: await fetchData(request.signal), error: null }; }
+  catch (error) {
+    if (request.signal.aborted) throw error;
+    return { data: null, error: 'Unable to load content.' };
+  }
+};
+function LoadedContentPage(props: React.ComponentProps<typeof ContentPage>) {
+  const loaded = useLoaderData() as { data: unknown; error: string | null };
+  const revalidator = useRevalidator();
+  return <ContentPage {...props} resource={{ ...loaded, loading: revalidator.state === 'loading', retry: () => { void revalidator.revalidate(); } }} />;
+}
+const initialTextLoading = <div className="site-container min-h-screen py-12" role="status" aria-live="polite">Loading content…</div>;
+function NavigationProgress() {
+  const navigation = useNavigation();
+  return <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{navigation.state === 'loading' ? 'Loading page…' : ''}</span>;
+}
+
 const router = createBrowserRouter(createRoutesFromElements(
-  <Route element={<><ScrollToTop /><Outlet /></>}>
+  <Route element={<><ScrollToTop /><NavigationProgress /><Outlet /></>}>
                   <Route element={<BaseLayout />}>
                     {/* Public routes remain available while auth initializes. */}
                     <Route>
@@ -96,9 +116,9 @@ const router = createBrowserRouter(createRoutesFromElements(
                       {/* About Talibon */}
                       <Route path="/about" element={<Navigate to="/about/profile" replace />} />
                       <Route path="/about/mayor" element={<Navigate to="/about/mayors" replace />} />
-                      <Route path="/about/profile" element={<ContentPage standardLayout title="Brief Profile" fetchData={aboutApi.getProfile} renderContent={(data) => <ProfileView data={data} />} />} />
+                      <Route path="/about/profile" loader={publicTextLoader(aboutApi.getProfile)} hydrateFallbackElement={initialTextLoading} element={<LoadedContentPage standardLayout title="Brief Profile" fetchData={aboutApi.getProfile} renderContent={(data) => <ProfileView data={data} />} />} />
                       <Route path="/about/seal" element={<OfficialSealPage />} />
-                      <Route path="/about/history" element={<ContentPage standardLayout title="Brief History" fetchData={aboutApi.getHistory} renderContent={(data) => <HistoryView data={data} />} />} />
+                      <Route path="/about/history" loader={publicTextLoader(aboutApi.getHistory)} hydrateFallbackElement={initialTextLoading} element={<LoadedContentPage standardLayout title="Brief History" fetchData={aboutApi.getHistory} renderContent={(data) => <HistoryView data={data} />} />} />
                       <Route path="/about/mayors" element={<ContentPage standardLayout title="List of Mayors" fetchData={aboutApi.getMayors} renderContent={(data) => <MayorsView data={data} />} />} />
                       <Route path="/about/departments" element={<ContentPage standardLayout title="Departments" fetchData={aboutApi.getDepartments} renderContent={(data) => <DepartmentsView data={data} />} />} />
                       <Route path="/about/barangays" element={<ContentPage standardLayout pageHeader={<></>} title="Barangay Profiles" fetchData={aboutApi.getBarangays} renderContent={(data) => <BarangaysView data={data} />} />} />

@@ -10,15 +10,14 @@ export function useIsScrolled(threshold = 80) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    let ticking = false;
+    let frame: number | undefined;
 
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
+      if (frame === undefined) {
+        frame = window.requestAnimationFrame(() => {
+          frame = undefined;
           setIsScrolled(window.scrollY > threshold);
-          ticking = false;
         });
-        ticking = true;
       }
     };
 
@@ -28,6 +27,7 @@ export function useIsScrolled(threshold = 80) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
     };
   }, [threshold]);
 

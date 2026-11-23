@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import { ArrowRight, Globe, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -319,20 +318,8 @@ const Hero: React.FC<HeroProps> = ({
       <div className="site-container relative z-20 text-left my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -40,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            transition={{
-              duration: 0.8,
-            }}
-            className="lg:col-span-12 flex flex-col items-start"
-          >
+          {/* Critical text is visible on its first paint; do not wait for an entrance animation. */}
+          <div className="lg:col-span-12 flex flex-col items-start">
             {/* Tagline */}
             <div className="inline-flex items-center gap-2.5 text-white text-xs sm:text-sm font-semibold uppercase tracking-widest mb-4 sm:mb-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               <Globe
@@ -467,7 +454,7 @@ const Hero: React.FC<HeroProps> = ({
 
             </div>
 
-          </motion.div>
+          </div>
 
         </div>
       </div>

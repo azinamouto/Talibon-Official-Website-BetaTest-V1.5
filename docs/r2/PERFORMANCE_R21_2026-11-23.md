@@ -1,5 +1,7 @@
 # TalGov R2.1 local performance optimization
 
+Continuation: [24 November profiling, improvements and remaining limits](PERFORMANCE_R21_2026-11-24.md). The measurements below remain the original 23 November evidence.
+
 Branch: `perf/talgov-r21-20261123`. Base: `d0242ffffa7449821537bd2b6f7c93c938b8eef8` (`origin/main`). Implementation commit: **`e03c77199d494aeb764cdbca5cf2b99263d85a21`**. Worktree: `C:/Users/admin/Documents/TalGov-R21-Performance-20261123`. The documentation commit follows this implementation commit; the final branch SHA is supplied in the handoff and can be read with `git rev-parse HEAD`.
 
 The work reduces avoidable layout, clock rendering, abandoned fetches, speculative network work, and public-list database exchanges. It preserves React/TypeScript/NestJS, public publication contracts, staff MFA/RBAC, auditing, and private-media controls. No dependency, migration, environment-file, deployment-setting, hosted-database, infrastructure, merge, or push changes were made. The original dirty checkout and ongoing staging remediation were left untouched.

@@ -1,0 +1,48 @@
+<div id="talgov-performance-comparison">
+  <style>
+    #talgov-performance-comparison { color: var(--foreground); font-family: var(--font-sans); }
+    #talgov-performance-comparison .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+    #talgov-performance-comparison .legend span { display: inline-flex; gap: 6px; align-items: center; }
+    #talgov-performance-comparison .swatch { width: 12px; height: 8px; }
+    #talgov-performance-comparison .before { background: var(--chart-2); }
+    #talgov-performance-comparison .after { background: var(--chart-1); }
+    #talgov-performance-comparison .metric { margin-bottom: 16px; }
+    #talgov-performance-comparison .label { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    #talgov-performance-comparison .value { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+    #talgov-performance-comparison .bars { display: grid; gap: 4px; background: linear-gradient(to right, transparent 66.5%, var(--border) 66.5%, var(--border) 66.8%, transparent 66.8%); }
+    #talgov-performance-comparison .bar { height: 8px; }
+    #talgov-performance-comparison .axis { position: relative; height: 20px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+    #talgov-performance-comparison .axis span { position: absolute; }
+    #talgov-performance-comparison .axis span:nth-child(2) { left: 33.3333%; transform: translateX(-50%); }
+    #talgov-performance-comparison .axis span:nth-child(3) { left: 66.6667%; transform: translateX(-50%); }
+    #talgov-performance-comparison .axis span:last-child { right: 0; }
+    #talgov-performance-comparison .axis-label { color: var(--muted-foreground); margin-top: 6px; }
+  </style>
+  <div class="legend"><span><i class="swatch before" aria-hidden="true"></i>Before</span><span><i class="swatch after" aria-hidden="true"></i>After</span><span>Local lab · lower is better</span></div>
+  <div class="metric">
+    <div class="label"><span>Mobile LCP median · 5 loads</span><span class="value">7.668 → 6.460 s</span></div>
+    <div class="bars" role="img" aria-label="Mobile lab LCP decreased from 7668 to 6460 milliseconds"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:56.1650%"></div></div>
+  </div>
+  <div class="metric">
+    <div class="label"><span>Warm navigation median · 40 samples</span><span class="value">349.2 → 338.7 ms</span></div>
+    <div class="bars" role="img" aria-label="Warm navigation decreased from 349.2 to 338.7 milliseconds"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:64.6627%"></div></div>
+  </div>
+  <div class="metric">
+    <div class="label"><span>Warm news API median · 40 paired samples</span><span class="value">136.47 → 119.17 ms</span></div>
+    <div class="bars" role="img" aria-label="Local warmed news HTTP median decreased from 136.4726 to 119.1715 milliseconds"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:58.2152%"></div></div>
+  </div>
+  <div class="metric">
+    <div class="label"><span>Entry JavaScript · gzip</span><span class="value">190.081 → 188.708 kB</span></div>
+    <div class="bars" role="img" aria-label="Eager entry gzip JavaScript decreased from 190081 to 188708 bytes"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:66.1851%"></div></div>
+  </div>
+  <div class="metric">
+    <div class="label"><span>All JavaScript · gzip</span><span class="value">430.382 → 433.711 kB</span></div>
+    <div class="bars" role="img" aria-label="Total built gzip JavaScript increased from 430382 to 433711 bytes"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:67.1823%"></div></div>
+  </div>
+  <div class="metric">
+    <div class="label"><span>Heap growth · 100 navigation cycles</span><span class="value">+629.356 → +790.196 kB</span></div>
+    <div class="bars" role="img" aria-label="Forced-GC heap growth increased from 629356 to 790196 bytes; zero-growth target is unmet"><div class="bar before" style="width:66.6667%"></div><div class="bar after" style="width:83.7043%"></div></div>
+  </div>
+  <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span></div>
+  <div class="axis-label">Relative cost index · each baseline = 100</div>
+</div>

@@ -1,0 +1,1815 @@
+{
+    "schemaVersion":  1,
+    "baselineSha":  "d0242ffffa7449821537bd2b6f7c93c938b8eef8",
+    "implementationSha":  "e03c77199d494aeb764cdbca5cf2b99263d85a21",
+    "frontend":  {
+                     "baseline":  {
+                                      "label":  "baseline",
+                                      "measuredAt":  "2026-11-22T19:46:59.047Z",
+                                      "environment":  {
+                                                          "node":  "v22.16.0",
+                                                          "browser":  "158.0.4370.33",
+                                                          "cpuSlowdown":  4,
+                                                          "downloadMbps":  1.6,
+                                                          "latencyMs":  150,
+                                                          "apiFixtureDelayMs":  120,
+                                                          "viewport":  "390x844; navigation 1280x900",
+                                                          "compression":  "gzip HTML/JS/CSS/SVG",
+                                                          "cache":  "fresh contexts; Playwright routing disables HTTP cache; imported JS modules warm during navigation"
+                                                      },
+                                      "limitations":  "Controlled local lab. External fonts/images/video blocked in both revisions. API fixture data empty except profile/history. LCP and interaction duration are lab diagnostics, not field Web Vitals or hosted latency certification. Heap is forced-GC JavaScript heap, not total browser/video/GPU memory. CLS reported as full-session sum of shifts without recent input.",
+                                      "bundle":  {
+                                                     "entry":  {
+                                                                   "raw":  614623,
+                                                                   "gzip":  190081,
+                                                                   "brotli":  161816
+                                                               },
+                                                     "total":  {
+                                                                   "raw":  1394093,
+                                                                   "gzip":  430382,
+                                                                   "brotli":  364795
+                                                               },
+                                                     "chunks":  49,
+                                                     "entryFiles":  [
+                                                                        {
+                                                                            "file":  "assets/index-nxUa3VyE.js",
+                                                                            "raw":  614623,
+                                                                            "gzip":  190081,
+                                                                            "brotli":  161816
+                                                                        }
+                                                                    ]
+                                                 },
+                                      "cold":  {
+                                                   "lcpMs":  {
+                                                                 "n":  5,
+                                                                 "p50":  7668,
+                                                                 "p95":  8668,
+                                                                 "min":  6956,
+                                                                 "max":  8668
+                                                             },
+                                                   "cls":  {
+                                                               "n":  5,
+                                                               "p50":  0,
+                                                               "p95":  0,
+                                                               "min":  0,
+                                                               "max":  0
+                                                           },
+                                                   "longTaskMs":  {
+                                                                      "n":  5,
+                                                                      "p50":  5475,
+                                                                      "p95":  6431,
+                                                                      "min":  4789,
+                                                                      "max":  6431
+                                                                  },
+                                                   "samples":  [
+                                                                   {
+                                                                       "lcp":  8216,
+                                                                       "cls":  0,
+                                                                       "longTasks":  [
+                                                                                         64,
+                                                                                         571,
+                                                                                         4950,
+                                                                                         164,
+                                                                                         66,
+                                                                                         73,
+                                                                                         92
+                                                                                     ],
+                                                                       "interactions":  [
+
+                                                                                        ],
+                                                                       "contentReady":  {
+
+                                                                                        },
+                                                                       "scripts":  [
+                                                                                       {
+                                                                                           "path":  "/assets/index-nxUa3VyE.js",
+                                                                                           "bytes":  190081,
+                                                                                           "ms":  1268.5999999940395
+                                                                                       }
+                                                                                   ],
+                                                                       "cpuSelfSamples":  [
+                                                                                              [
+                                                                                                  "X",
+                                                                                                  2026
+                                                                                              ],
+                                                                                              [
+                                                                                                  "(program)",
+                                                                                                  1863
+                                                                                              ],
+                                                                                              [
+                                                                                                  "(idle)",
+                                                                                                  1402
+                                                                                              ],
+                                                                                              [
+                                                                                                  "(anonymous)",
+                                                                                                  335
+                                                                                              ],
+                                                                                              [
+                                                                                                  "rd",
+                                                                                                  80
+                                                                                              ],
+                                                                                              [
+                                                                                                  "appendChild",
+                                                                                                  50
+                                                                                              ],
+                                                                                              [
+                                                                                                  "$_",
+                                                                                                  47
+                                                                                              ],
+                                                                                              [
+                                                                                                  "ja",
+                                                                                                  34
+                                                                                              ],
+                                                                                              [
+                                                                                                  "Sa",
+                                                                                                  32
+                                                                                              ],
+                                                                                              [
+                                                                                                  "at",
+                                                                                                  30
+                                                                                              ],
+                                                                                              [
+                                                                                                  "Ht",
+                                                                                                  29
+                                                                                              ],
+                                                                                              [
+                                                                                                  "query",
+                                                                                                  27
+                                                                                              ],
+                                                                                              [
+                                                                                                  "Po",
+                                                                                                  26
+                                                                                              ],
+                                                                                              [
+                                                                                                  "Uy",
+                                                                                                  25
+                                                                                              ],
+                                                                                              [
+                                                                                                  "Jw",
+                                                                                                  23
+                                                                                              ],
+                                                                                              [
+                                                                                                  "createElement",
+                                                                                                  22
+                                                                                              ],
+                                                                                              [
+                                                                                                  "fetch",
+                                                                                                  20
+                                                                                              ],
+                                                                                              [
+                                                                                                  "it",
+                                                                                                  19
+                                                                                              ],
+                                                                                              [
+                                                                                                  "$z",
+                                                                                                  15
+                                                                                              ],
+                                                                                              [
+                                                                                                  "createElementNS",
+                                                                                                  14
+                                                                                              ]
+                                                                                          ],
+                                                                       "requests":  [
+                                                                                        "/api/news?limit=3",
+                                                                                        "/api/tourism/festivities",
+                                                                                        "/api/news?limit=3\u0026category=UPDATE",
+                                                                                        "/api/services?limit=6",
+                                                                                        "/api/staff/me"
+                                                                                    ]
+                                                                   },
+                                                                   {
+                                                                       "lcp":  6956,
+                                                                       "cls":  0,
+                                                                       "longTasks":  [
+                                                                                         567,
+                                                                                         3698,
+                                                                                         192,
+                                                                                         57,
+                                                                                         69,
+                                                                                         50,
+                                                                                         74,
+                                                                                         82
+                                                                                     ],
+                                                                       "interactions":  [
+
+                                                                                        ],
+                                                                       "contentReady":  {
+
+                                                                                        },
+                                                                       "scripts":  [
+                                                                                       {
+                                                                                           "path":  "/assets/index-nxUa3VyE.js",
+                                                                                           "bytes":  190081,
+                                                                                           "ms":  1266.2000000178814
+                                                                                       }
+                                                                                   ],
+                                                                       "requests":  [
+                                                                                        "/api/news?limit=3",
+                                                                                        "/api/tourism/festivities",
+                                                                                        "/api/news?limit=3\u0026category=UPDATE",
+                                                                                        "/api/services?limit=6",
+                                                                                        "/api/staff/me"
+                                                                                    ]
+                                                                   },
+                                                                   {
+                                                                       "lcp":  7668,
+                                                                       "cls":  0,
+                                                                       "longTasks":  [
+                                                                                         756,
+                                                                                         4084,
+                                                                                         261,
+                                                                                         54,
+                                                                                         51,
+                                                                                         56,
+                                                                                         71,
+                                                                                         66,
+                                                                                         76
+                                                                                     ],
+                                                                       "interactions":  [
+
+                                                                                        ],
+                                                                       "contentReady":  {
+
+                                                                                        },
+                                                                       "scripts":  [
+                                                                                       {
+                                                                                           "path":  "/assets/index-nxUa3VyE.js",
+                                                                                           "bytes":  190081,
+                                                                                           "ms":  1259.4000000059605
+                                                                                       }
+                                                                                   ],
+                                                                       "requests":  [
+                                                                                        "/api/news?limit=3",
+                                                                                        "/api/tourism/festivities",
+                                                                                        "/api/news?limit=3\u0026category=UPDATE",
+                                                                                        "/api/services?limit=6",
+                                                                                        "/api/staff/me"
+                                                                                    ]
+                                                                   },
+                                                                   {
+                                                                       "lcp":  8668,
+                                                                       "cls":  0,
+                                                                       "longTasks":  [
+                                                                                         884,
+                                                                                         5047,
+                                                                                         168,
+                                                                                         79,
+                                                                                         86,
+                                                                                         87,
+                                                                                         80
+                                                                                     ],
+                                                                       "interactions":  [
+
+                                                                                        ],
+                                                                       "contentReady":  {
+
+                                                                                        },
+                                                                       "scripts":  [
+                                                                                       {
+                                                                                           "path":  "/assets/index-nxUa3VyE.js",
+                                                                                           "bytes":  190081,
+                                                                                           "ms":  1266.7999999821186
+                                                                                       }
+                                                                                   ],
+                                                                       "requests":  [
+                                                                                        "/api/news?limit=3",
+                                                                                        "/api/tourism/festivities",
+                                                                                        "/api/news?limit=3\u0026category=UPDATE",
+                                                                                        "/api/services?limit=6",
+                                                                                        "/api/staff/me"
+                                                                                    ]
+                                                                   },
+                                                                   {
+                                                                       "lcp":  7488,
+                                                                       "cls":  0,
+                                                                       "longTasks":  [
+                                                                                         798,
+                                                                                         3941,
+                                                                                         225,
+                                                                                         61,
+                                                                                         79,
+                                                                                         126
+                                                                                     ],
+                                                                       "interactions":  [
+
+                                                                                        ],
+                                                                       "contentReady":  {
+
+                                                                                        },
+                                                                       "scripts":  [
+                                                                                       {
+                                                                                           "path":  "/assets/index-nxUa3VyE.js",
+                                                                                           "bytes":  190081,
+                                                                                           "ms":  1252.9000000059605
+                                                                                       }
+                                                                                   ],
+                                                                       "requests":  [
+                                                                                        "/api/news?limit=3",
+                                                                                        "/api/tourism/festivities",
+                                                                                        "/api/news?limit=3\u0026category=UPDATE",
+                                                                                        "/api/services?limit=6",
+                                                                                        "/api/staff/me"
+                                                                                    ]
+                                                                   }
+                                                               ]
+                                               },
+                                      "navigation":  {
+                                                         "firstNavigationMs":  1661.7000000178814,
+                                                         "warmMs":  {
+                                                                        "n":  40,
+                                                                        "p50":  349.19999998807907,
+                                                                        "p95":  402.69999998807907,
+                                                                        "min":  281.59999999403954,
+                                                                        "max":  440.69999998807907
+                                                                    },
+                                                         "samplesMs":  [
+                                                                           374.69999998807907,
+                                                                           349.19999998807907,
+                                                                           335.59999999403954,
+                                                                           328.40000000596046,
+                                                                           366.5,
+                                                                           376.19999998807907,
+                                                                           373.90000000596046,
+                                                                           357,
+                                                                           337.09999999403954,
+                                                                           344.09999999403954,
+                                                                           354.69999998807907,
+                                                                           329.7000000178814,
+                                                                           349.30000001192093,
+                                                                           344.7999999821186,
+                                                                           440.69999998807907,
+                                                                           438.19999998807907,
+                                                                           372.2000000178814,
+                                                                           307.89999997615814,
+                                                                           330.80000001192093,
+                                                                           331.90000000596046,
+                                                                           331.19999998807907,
+                                                                           281.59999999403954,
+                                                                           323,
+                                                                           327.2999999821186,
+                                                                           359.80000001192093,
+                                                                           328.59999999403954,
+                                                                           399.5,
+                                                                           393.40000000596046,
+                                                                           356.69999998807907,
+                                                                           294,
+                                                                           402.69999998807907,
+                                                                           317,
+                                                                           360.5,
+                                                                           314.5,
+                                                                           374.2000000178814,
+                                                                           355.90000000596046,
+                                                                           352.7999999821186,
+                                                                           347.7000000178814,
+                                                                           383,
+                                                                           291.89999997615814
+                                                                       ],
+                                                         "interactionDurationMs":  {
+                                                                                       "n":  105,
+                                                                                       "p50":  40,
+                                                                                       "p95":  104,
+                                                                                       "min":  24,
+                                                                                       "max":  624
+                                                                                   },
+                                                         "apiRequests":  59
+                                                     },
+                                      "memory":  {
+                                                     "warmupCycles":  5,
+                                                     "checkpointsCycles":  [
+                                                                               0,
+                                                                               5,
+                                                                               10,
+                                                                               15,
+                                                                               20
+                                                                           ],
+                                                     "heapBytes":  [
+                                                                       5482728,
+                                                                       5688500,
+                                                                       5756036,
+                                                                       5835396,
+                                                                       5884788
+                                                                   ],
+                                                     "growthBytes":  402060,
+                                                     "dom":  [
+                                                                 {
+                                                                     "documents":  2,
+                                                                     "nodes":  403,
+                                                                     "jsEventListeners":  209
+                                                                 },
+                                                                 {
+                                                                     "documents":  2,
+                                                                     "nodes":  403,
+                                                                     "jsEventListeners":  209
+                                                                 },
+                                                                 {
+                                                                     "documents":  2,
+                                                                     "nodes":  403,
+                                                                     "jsEventListeners":  209
+                                                                 },
+                                                                 {
+                                                                     "documents":  2,
+                                                                     "nodes":  403,
+                                                                     "jsEventListeners":  209
+                                                                 },
+                                                                 {
+                                                                     "documents":  2,
+                                                                     "nodes":  403,
+                                                                     "jsEventListeners":  209
+                                                                 }
+                                                             ]
+                                                 },
+                                      "staleRequests":  [
+
+                                                        ]
+                                  },
+                     "afterColdScreenEquivalent":  {
+                                                       "label":  "after",
+                                                       "measuredAt":  "2026-11-22T20:18:03.784Z",
+                                                       "environment":  {
+                                                                           "node":  "v22.16.0",
+                                                                           "browser":  "158.0.4370.33",
+                                                                           "cpuSlowdown":  4,
+                                                                           "downloadMbps":  1.6,
+                                                                           "latencyMs":  150,
+                                                                           "apiFixtureDelayMs":  120,
+                                                                           "viewport":  "390x844; navigation 1280x900",
+                                                                           "compression":  "gzip HTML/JS/CSS/SVG",
+                                                                           "cache":  "fresh contexts; Playwright routing disables HTTP cache; imported JS modules warm during navigation"
+                                                                       },
+                                                       "limitations":  "Controlled local lab. External fonts/images/video blocked in both revisions. API fixture data empty except profile/history. LCP and interaction duration are lab diagnostics, not field Web Vitals or hosted latency certification. Heap is forced-GC JavaScript heap, not total browser/video/GPU memory. CLS reported as full-session sum of shifts without recent input.",
+                                                       "bundle":  {
+                                                                      "entry":  {
+                                                                                    "raw":  608887,
+                                                                                    "gzip":  188709,
+                                                                                    "brotli":  160908
+                                                                                },
+                                                                      "total":  {
+                                                                                    "raw":  1398985,
+                                                                                    "gzip":  433797,
+                                                                                    "brotli":  367960
+                                                                                },
+                                                                      "chunks":  53,
+                                                                      "entryFiles":  [
+                                                                                         {
+                                                                                             "file":  "assets/index-AMR_KL-X.js",
+                                                                                             "raw":  608887,
+                                                                                             "gzip":  188709,
+                                                                                             "brotli":  160908
+                                                                                         }
+                                                                                     ]
+                                                                  },
+                                                       "cold":  {
+                                                                    "lcpMs":  {
+                                                                                  "n":  5,
+                                                                                  "p50":  6460,
+                                                                                  "p95":  7484,
+                                                                                  "min":  6160,
+                                                                                  "max":  7484
+                                                                              },
+                                                                    "cls":  {
+                                                                                "n":  5,
+                                                                                "p50":  0,
+                                                                                "p95":  0,
+                                                                                "min":  0,
+                                                                                "max":  0
+                                                                            },
+                                                                    "longTaskMs":  {
+                                                                                       "n":  5,
+                                                                                       "p50":  3630,
+                                                                                       "p95":  3879,
+                                                                                       "min":  3379,
+                                                                                       "max":  3879
+                                                                                   },
+                                                                    "samples":  [
+                                                                                    {
+                                                                                        "lcp":  7484,
+                                                                                        "cls":  0,
+                                                                                        "longTasks":  [
+                                                                                                          72,
+                                                                                                          576,
+                                                                                                          1330,
+                                                                                                          1583,
+                                                                                                          109,
+                                                                                                          73,
+                                                                                                          63,
+                                                                                                          73
+                                                                                                      ],
+                                                                                        "interactions":  [
+
+                                                                                                         ],
+                                                                                        "contentReady":  {
+
+                                                                                                         },
+                                                                                        "scripts":  [
+                                                                                                        {
+                                                                                                            "path":  "/assets/index-AMR_KL-X.js",
+                                                                                                            "bytes":  188709,
+                                                                                                            "ms":  1276.5999999940395
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "cpuSelfSamples":  [
+                                                                                                               [
+                                                                                                                   "(program)",
+                                                                                                                   2306
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "(idle)",
+                                                                                                                   1853
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "(anonymous)",
+                                                                                                                   1243
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "rd",
+                                                                                                                   88
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "appendChild",
+                                                                                                                   54
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "Q_",
+                                                                                                                   40
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "Sa",
+                                                                                                                   38
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "Ho",
+                                                                                                                   27
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "at",
+                                                                                                                   26
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "fetch",
+                                                                                                                   26
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "Ut",
+                                                                                                                   25
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "$y",
+                                                                                                                   24
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "ja",
+                                                                                                                   23
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "query",
+                                                                                                                   20
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "(garbage collector)",
+                                                                                                                   16
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "rS",
+                                                                                                                   14
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "createElementNS",
+                                                                                                                   14
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "createElement",
+                                                                                                                   14
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "vg",
+                                                                                                                   13
+                                                                                                               ],
+                                                                                                               [
+                                                                                                                   "Ce.createElement",
+                                                                                                                   12
+                                                                                                               ]
+                                                                                                           ],
+                                                                                        "requests":  [
+                                                                                                         "/api/news?limit=3",
+                                                                                                         "/api/tourism/festivities",
+                                                                                                         "/api/news?limit=3\u0026category=UPDATE",
+                                                                                                         "/api/services?limit=6",
+                                                                                                         "/api/staff/me"
+                                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                        "lcp":  6460,
+                                                                                        "cls":  0,
+                                                                                        "longTasks":  [
+                                                                                                          753,
+                                                                                                          914,
+                                                                                                          1597,
+                                                                                                          189,
+                                                                                                          64,
+                                                                                                          60,
+                                                                                                          53
+                                                                                                      ],
+                                                                                        "interactions":  [
+
+                                                                                                         ],
+                                                                                        "contentReady":  {
+
+                                                                                                         },
+                                                                                        "scripts":  [
+                                                                                                        {
+                                                                                                            "path":  "/assets/index-AMR_KL-X.js",
+                                                                                                            "bytes":  188709,
+                                                                                                            "ms":  1262.8999999761581
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "requests":  [
+                                                                                                         "/api/news?limit=3",
+                                                                                                         "/api/tourism/festivities",
+                                                                                                         "/api/news?limit=3\u0026category=UPDATE",
+                                                                                                         "/api/services?limit=6",
+                                                                                                         "/api/staff/me"
+                                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                        "lcp":  6160,
+                                                                                        "cls":  0,
+                                                                                        "longTasks":  [
+                                                                                                          54,
+                                                                                                          802,
+                                                                                                          936,
+                                                                                                          1379,
+                                                                                                          98,
+                                                                                                          57,
+                                                                                                          53
+                                                                                                      ],
+                                                                                        "interactions":  [
+
+                                                                                                         ],
+                                                                                        "contentReady":  {
+
+                                                                                                         },
+                                                                                        "scripts":  [
+                                                                                                        {
+                                                                                                            "path":  "/assets/index-AMR_KL-X.js",
+                                                                                                            "bytes":  188709,
+                                                                                                            "ms":  1269.699999988079
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "requests":  [
+                                                                                                         "/api/news?limit=3",
+                                                                                                         "/api/tourism/festivities",
+                                                                                                         "/api/news?limit=3\u0026category=UPDATE",
+                                                                                                         "/api/services?limit=6",
+                                                                                                         "/api/staff/me"
+                                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                        "lcp":  6644,
+                                                                                        "cls":  0,
+                                                                                        "longTasks":  [
+                                                                                                          59,
+                                                                                                          812,
+                                                                                                          991,
+                                                                                                          1598,
+                                                                                                          165,
+                                                                                                          57,
+                                                                                                          67,
+                                                                                                          54
+                                                                                                      ],
+                                                                                        "interactions":  [
+
+                                                                                                         ],
+                                                                                        "contentReady":  {
+
+                                                                                                         },
+                                                                                        "scripts":  [
+                                                                                                        {
+                                                                                                            "path":  "/assets/index-AMR_KL-X.js",
+                                                                                                            "bytes":  188709,
+                                                                                                            "ms":  1251.2999999821186
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "requests":  [
+                                                                                                         "/api/news?limit=3",
+                                                                                                         "/api/tourism/festivities",
+                                                                                                         "/api/news?limit=3\u0026category=UPDATE",
+                                                                                                         "/api/services?limit=6",
+                                                                                                         "/api/staff/me"
+                                                                                                     ]
+                                                                                    },
+                                                                                    {
+                                                                                        "lcp":  6292,
+                                                                                        "cls":  0,
+                                                                                        "longTasks":  [
+                                                                                                          874,
+                                                                                                          1060,
+                                                                                                          1303,
+                                                                                                          96,
+                                                                                                          64,
+                                                                                                          74
+                                                                                                      ],
+                                                                                        "interactions":  [
+
+                                                                                                         ],
+                                                                                        "contentReady":  {
+
+                                                                                                         },
+                                                                                        "scripts":  [
+                                                                                                        {
+                                                                                                            "path":  "/assets/index-AMR_KL-X.js",
+                                                                                                            "bytes":  188709,
+                                                                                                            "ms":  1271.9000000059605
+                                                                                                        }
+                                                                                                    ],
+                                                                                        "requests":  [
+                                                                                                         "/api/news?limit=3",
+                                                                                                         "/api/tourism/festivities",
+                                                                                                         "/api/news?limit=3\u0026category=UPDATE",
+                                                                                                         "/api/services?limit=6",
+                                                                                                         "/api/staff/me"
+                                                                                                     ]
+                                                                                    }
+                                                                                ]
+                                                                },
+                                                       "navigation":  {
+                                                                          "firstNavigationMs":  1372.2000000178814,
+                                                                          "warmMs":  {
+                                                                                         "n":  40,
+                                                                                         "p50":  338.7000000178814,
+                                                                                         "p95":  382,
+                                                                                         "min":  236.30000001192093,
+                                                                                         "max":  413.60000002384186
+                                                                                     },
+                                                                          "samplesMs":  [
+                                                                                            348.40000000596046,
+                                                                                            347.40000000596046,
+                                                                                            236.30000001192093,
+                                                                                            352.19999998807907,
+                                                                                            353.40000000596046,
+                                                                                            302.30000001192093,
+                                                                                            367.59999999403954,
+                                                                                            306.40000000596046,
+                                                                                            371.19999998807907,
+                                                                                            327.2000000178814,
+                                                                                            340.7000000178814,
+                                                                                            308.39999997615814,
+                                                                                            301.90000000596046,
+                                                                                            332.90000000596046,
+                                                                                            413.60000002384186,
+                                                                                            330.59999999403954,
+                                                                                            395.90000000596046,
+                                                                                            323.2999999821186,
+                                                                                            297.5,
+                                                                                            322.09999999403954,
+                                                                                            331.69999998807907,
+                                                                                            350.40000000596046,
+                                                                                            288.7000000178814,
+                                                                                            332.2999999821186,
+                                                                                            334.7000000178814,
+                                                                                            327.69999998807907,
+                                                                                            338.7000000178814,
+                                                                                            346.90000000596046,
+                                                                                            313.19999998807907,
+                                                                                            370,
+                                                                                            368,
+                                                                                            336.59999999403954,
+                                                                                            339.80000001192093,
+                                                                                            366.80000001192093,
+                                                                                            357.69999998807907,
+                                                                                            351.7999999821186,
+                                                                                            382,
+                                                                                            340.39999997615814,
+                                                                                            352.59999999403954,
+                                                                                            317.59999999403954
+                                                                                        ],
+                                                                          "interactionDurationMs":  {
+                                                                                                        "n":  108,
+                                                                                                        "p50":  40,
+                                                                                                        "p95":  120,
+                                                                                                        "min":  16,
+                                                                                                        "max":  472
+                                                                                                    },
+                                                                          "apiRequests":  59
+                                                                      },
+                                                       "memory":  {
+                                                                      "warmupCycles":  5,
+                                                                      "checkpointsCycles":  [
+                                                                                                0,
+                                                                                                5,
+                                                                                                10,
+                                                                                                15,
+                                                                                                20
+                                                                                            ],
+                                                                      "heapBytes":  [
+                                                                                        5412076,
+                                                                                        5665760,
+                                                                                        5721312,
+                                                                                        5787456,
+                                                                                        5831368
+                                                                                    ],
+                                                                      "growthBytes":  419292,
+                                                                      "dom":  [
+                                                                                  {
+                                                                                      "documents":  2,
+                                                                                      "nodes":  403,
+                                                                                      "jsEventListeners":  211
+                                                                                  },
+                                                                                  {
+                                                                                      "documents":  2,
+                                                                                      "nodes":  403,
+                                                                                      "jsEventListeners":  211
+                                                                                  },
+                                                                                  {
+                                                                                      "documents":  2,
+                                                                                      "nodes":  403,
+                                                                                      "jsEventListeners":  211
+                                                                                  },
+                                                                                  {
+                                                                                      "documents":  2,
+                                                                                      "nodes":  403,
+                                                                                      "jsEventListeners":  211
+                                                                                  },
+                                                                                  {
+                                                                                      "documents":  2,
+                                                                                      "nodes":  403,
+                                                                                      "jsEventListeners":  211
+                                                                                  }
+                                                                              ]
+                                                                  },
+                                                       "staleRequests":  [
+                                                                             {
+                                                                                 "path":  "/api/about/profile",
+                                                                                 "error":  "net::ERR_ABORTED"
+                                                                             }
+                                                                         ]
+                                                   },
+                     "finalBundle":  {
+                                         "entry":  {
+                                                       "raw":  608887,
+                                                       "gzip":  188708,
+                                                       "brotli":  160804
+                                                   },
+                                         "total":  {
+                                                       "raw":  1398985,
+                                                       "gzip":  433711,
+                                                       "brotli":  367704
+                                                   },
+                                         "chunks":  53,
+                                         "entryFiles":  [
+                                                            {
+                                                                "file":  "assets/index-CRkDdBa7.js",
+                                                                "raw":  608887,
+                                                                "gzip":  188708,
+                                                                "brotli":  160804
+                                                            }
+                                                        ]
+                                     },
+                     "baselineSoak":  {
+                                          "label":  "baseline-repeat",
+                                          "measuredAt":  "2026-11-23T04:35:55.911Z",
+                                          "environment":  {
+                                                              "node":  "v22.16.0",
+                                                              "browser":  "158.0.4370.33",
+                                                              "cpuSlowdown":  4,
+                                                              "downloadMbps":  1.6,
+                                                              "latencyMs":  150,
+                                                              "apiFixtureDelayMs":  120,
+                                                              "viewport":  "390x844; navigation 1280x900",
+                                                              "compression":  "gzip HTML/JS/CSS/SVG",
+                                                              "cache":  "fresh contexts; Playwright routing disables HTTP cache; imported JS modules warm during navigation"
+                                                          },
+                                          "limitations":  "Controlled local lab. External fonts/images/video blocked in both revisions. API fixture data empty except profile/history. LCP and interaction duration are lab diagnostics, not field Web Vitals or hosted latency certification. Heap is forced-GC JavaScript heap, not total browser/video/GPU memory. CLS reported as full-session sum of shifts without recent input.",
+                                          "bundle":  {
+                                                         "entry":  {
+                                                                       "raw":  614623,
+                                                                       "gzip":  190081,
+                                                                       "brotli":  161816
+                                                                   },
+                                                         "total":  {
+                                                                       "raw":  1394093,
+                                                                       "gzip":  430382,
+                                                                       "brotli":  364795
+                                                                   },
+                                                         "chunks":  49,
+                                                         "entryFiles":  [
+                                                                            {
+                                                                                "file":  "assets/index-nxUa3VyE.js",
+                                                                                "raw":  614623,
+                                                                                "gzip":  190081,
+                                                                                "brotli":  161816
+                                                                            }
+                                                                        ]
+                                                     },
+                                          "cold":  {
+                                                       "lcpMs":  {
+                                                                     "n":  0
+                                                                 },
+                                                       "cls":  {
+                                                                   "n":  0
+                                                               },
+                                                       "longTaskMs":  {
+                                                                          "n":  0
+                                                                      },
+                                                       "samples":  [
+
+                                                                   ]
+                                                   },
+                                          "navigation":  {
+                                                             "firstNavigationMs":  3874.4000000059605,
+                                                             "warmMs":  {
+                                                                            "n":  200,
+                                                                            "p50":  500.2999999821186,
+                                                                            "p95":  614.8000000119209,
+                                                                            "min":  267.5,
+                                                                            "max":  763.5
+                                                                        },
+                                                             "samplesMs":  [
+                                                                               544.9000000059605,
+                                                                               550.7000000178814,
+                                                                               550.1000000238419,
+                                                                               469.30000001192093,
+                                                                               729.3000000119209,
+                                                                               476.5,
+                                                                               574.7000000178814,
+                                                                               548.2999999821186,
+                                                                               566.5,
+                                                                               560.7000000178814,
+                                                                               587.6000000238419,
+                                                                               504.2999999821186,
+                                                                               509,
+                                                                               570.1999999880791,
+                                                                               653.4000000059605,
+                                                                               549.5,
+                                                                               491.10000002384186,
+                                                                               489.2000000178814,
+                                                                               571.5999999940395,
+                                                                               483.2999999821186,
+                                                                               595.8000000119209,
+                                                                               605.5,
+                                                                               763.5,
+                                                                               539.1999999880791,
+                                                                               616.6999999880791,
+                                                                               576.9000000059605,
+                                                                               523.7999999821186,
+                                                                               501.59999999403954,
+                                                                               548.3000000119209,
+                                                                               487.5,
+                                                                               606.0999999940395,
+                                                                               553.6999999880791,
+                                                                               539.1999999880791,
+                                                                               555.8000000119209,
+                                                                               620.0999999940395,
+                                                                               509.90000000596046,
+                                                                               451.7000000178814,
+                                                                               503.59999999403954,
+                                                                               501.40000000596046,
+                                                                               506.5,
+                                                                               468.90000000596046,
+                                                                               390,
+                                                                               501,
+                                                                               568.7999999821186,
+                                                                               519.7999999821186,
+                                                                               463.40000000596046,
+                                                                               443.40000000596046,
+                                                                               477.10000002384186,
+                                                                               455.7999999821186,
+                                                                               383.89999997615814,
+                                                                               491.69999998807907,
+                                                                               418.2999999821186,
+                                                                               436.40000000596046,
+                                                                               514.8999999761581,
+                                                                               541,
+                                                                               556.8000000119209,
+                                                                               453.2000000178814,
+                                                                               461,
+                                                                               521.9000000059605,
+                                                                               533.5999999940395,
+                                                                               611.4000000059605,
+                                                                               583.1999999880791,
+                                                                               532.5,
+                                                                               416,
+                                                                               439.5,
+                                                                               505.2000000178814,
+                                                                               457.69999998807907,
+                                                                               412.09999999403954,
+                                                                               443.30000001192093,
+                                                                               286.80000001192093,
+                                                                               575.9000000059605,
+                                                                               635.7000000178814,
+                                                                               511.7000000178814,
+                                                                               585.0999999940395,
+                                                                               514.2000000178814,
+                                                                               456.5,
+                                                                               544.1999999880791,
+                                                                               533,
+                                                                               485.90000000596046,
+                                                                               436.90000000596046,
+                                                                               523.3000000119209,
+                                                                               449.19999998807907,
+                                                                               481.5,
+                                                                               376.09999999403954,
+                                                                               459.10000002384186,
+                                                                               474.5,
+                                                                               484.2000000178814,
+                                                                               453.69999998807907,
+                                                                               487.5,
+                                                                               473,
+                                                                               619,
+                                                                               563.0999999940395,
+                                                                               576.0999999940395,
+                                                                               522.5,
+                                                                               438,
+                                                                               387.5,
+                                                                               567.5,
+                                                                               387.90000000596046,
+                                                                               426.80000001192093,
+                                                                               404.5,
+                                                                               514.5,
+                                                                               475,
+                                                                               510.7999999821186,
+                                                                               475,
+                                                                               501,
+                                                                               427.40000000596046,
+                                                                               440.2000000178814,
+                                                                               382.7000000178814,
+                                                                               482.7999999821186,
+                                                                               402.7999999821186,
+                                                                               394.90000000596046,
+                                                                               328.90000000596046,
+                                                                               420.59999999403954,
+                                                                               383,
+                                                                               363.30000001192093,
+                                                                               396.40000000596046,
+                                                                               383,
+                                                                               379.80000001192093,
+                                                                               410.59999999403954,
+                                                                               423.90000000596046,
+                                                                               582.2999999821186,
+                                                                               398.69999998807907,
+                                                                               389.90000000596046,
+                                                                               470,
+                                                                               392.40000000596046,
+                                                                               409.7000000178814,
+                                                                               438.7000000178814,
+                                                                               435,
+                                                                               467,
+                                                                               674.3999999761581,
+                                                                               465.40000000596046,
+                                                                               493.09999999403954,
+                                                                               472.39999997615814,
+                                                                               440.09999999403954,
+                                                                               537.1999999880791,
+                                                                               408.60000002384186,
+                                                                               542.5999999940395,
+                                                                               408.5,
+                                                                               546.8000000119209,
+                                                                               507,
+                                                                               363.5,
+                                                                               327.69999998807907,
+                                                                               568.4000000059605,
+                                                                               267.5,
+                                                                               590.4000000059605,
+                                                                               585.2999999821186,
+                                                                               568.5999999940395,
+                                                                               537.3999999761581,
+                                                                               507.80000001192093,
+                                                                               506.89999997615814,
+                                                                               499.09999999403954,
+                                                                               502,
+                                                                               477.59999999403954,
+                                                                               504.80000001192093,
+                                                                               519.5999999940395,
+                                                                               522.4000000059605,
+                                                                               540.8999999761581,
+                                                                               421.19999998807907,
+                                                                               562.1999999880791,
+                                                                               655.5999999940395,
+                                                                               653.8000000119209,
+                                                                               500,
+                                                                               506.7000000178814,
+                                                                               549.3000000119209,
+                                                                               515.9000000059605,
+                                                                               614.8000000119209,
+                                                                               371.5,
+                                                                               334.7999999821186,
+                                                                               469.69999998807907,
+                                                                               500.2999999821186,
+                                                                               432.80000001192093,
+                                                                               355.69999998807907,
+                                                                               372.09999999403954,
+                                                                               586.6999999880791,
+                                                                               571.1999999880791,
+                                                                               559.3000000119209,
+                                                                               533.3999999761581,
+                                                                               559.5,
+                                                                               450.69999998807907,
+                                                                               517.3000000119209,
+                                                                               541.5,
+                                                                               518.0999999940395,
+                                                                               546.7999999821186,
+                                                                               406.19999998807907,
+                                                                               559,
+                                                                               489,
+                                                                               272,
+                                                                               450.7999999821186,
+                                                                               326.19999998807907,
+                                                                               414.5,
+                                                                               435.69999998807907,
+                                                                               469,
+                                                                               500.5,
+                                                                               523.7000000178814,
+                                                                               467.89999997615814,
+                                                                               512.5999999940395,
+                                                                               534.8000000119209,
+                                                                               478.19999998807907,
+                                                                               484.09999999403954,
+                                                                               433.7000000178814
+                                                                           ],
+                                                             "interactionDurationMs":  {
+                                                                                           "n":  444,
+                                                                                           "p50":  56,
+                                                                                           "p95":  72,
+                                                                                           "min":  16,
+                                                                                           "max":  872
+                                                                                       },
+                                                             "apiRequests":  219
+                                                         },
+                                          "memory":  {
+                                                         "warmupCycles":  5,
+                                                         "checkpointsCycles":  [
+                                                                                   0,
+                                                                                   10,
+                                                                                   20,
+                                                                                   30,
+                                                                                   40,
+                                                                                   50,
+                                                                                   60,
+                                                                                   70,
+                                                                                   80,
+                                                                                   90,
+                                                                                   100
+                                                                               ],
+                                                         "heapBytes":  [
+                                                                           5566408,
+                                                                           5736220,
+                                                                           5811080,
+                                                                           5884696,
+                                                                           5989144,
+                                                                           6026644,
+                                                                           6063956,
+                                                                           6096884,
+                                                                           6158372,
+                                                                           6176000,
+                                                                           6195764
+                                                                       ],
+                                                         "growthBytes":  629356,
+                                                         "dom":  [
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  232
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  232
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  232
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  232
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  232
+                                                                     },
+                                                                     {
+                                                                         "documents":  2,
+                                                                         "nodes":  403,
+                                                                         "jsEventListeners":  209
+                                                                     }
+                                                                 ]
+                                                     },
+                                          "staleRequests":  [
+
+                                                            ]
+                                      },
+                     "afterSoak":  {
+                                       "label":  "after-repeat",
+                                       "measuredAt":  "2026-11-23T04:40:57.418Z",
+                                       "environment":  {
+                                                           "node":  "v22.16.0",
+                                                           "browser":  "158.0.4370.33",
+                                                           "cpuSlowdown":  4,
+                                                           "downloadMbps":  1.6,
+                                                           "latencyMs":  150,
+                                                           "apiFixtureDelayMs":  120,
+                                                           "viewport":  "390x844; navigation 1280x900",
+                                                           "compression":  "gzip HTML/JS/CSS/SVG",
+                                                           "cache":  "fresh contexts; Playwright routing disables HTTP cache; imported JS modules warm during navigation"
+                                                       },
+                                       "limitations":  "Controlled local lab. External fonts/images/video blocked in both revisions. API fixture data empty except profile/history. LCP and interaction duration are lab diagnostics, not field Web Vitals or hosted latency certification. Heap is forced-GC JavaScript heap, not total browser/video/GPU memory. CLS reported as full-session sum of shifts without recent input.",
+                                       "bundle":  {
+                                                      "entry":  {
+                                                                    "raw":  608887,
+                                                                    "gzip":  188708,
+                                                                    "brotli":  160804
+                                                                },
+                                                      "total":  {
+                                                                    "raw":  1398985,
+                                                                    "gzip":  433711,
+                                                                    "brotli":  367704
+                                                                },
+                                                      "chunks":  53,
+                                                      "entryFiles":  [
+                                                                         {
+                                                                             "file":  "assets/index-CRkDdBa7.js",
+                                                                             "raw":  608887,
+                                                                             "gzip":  188708,
+                                                                             "brotli":  160804
+                                                                         }
+                                                                     ]
+                                                  },
+                                       "cold":  {
+                                                    "lcpMs":  {
+                                                                  "n":  0
+                                                              },
+                                                    "cls":  {
+                                                                "n":  0
+                                                            },
+                                                    "longTaskMs":  {
+                                                                       "n":  0
+                                                                   },
+                                                    "samples":  [
+
+                                                                ]
+                                                },
+                                       "navigation":  {
+                                                          "firstNavigationMs":  2042.2999999821186,
+                                                          "warmMs":  {
+                                                                         "n":  200,
+                                                                         "p50":  433,
+                                                                         "p95":  562.3000000119209,
+                                                                         "min":  274.59999999403954,
+                                                                         "max":  695.2000000178814
+                                                                     },
+                                                          "samplesMs":  [
+                                                                            569.9000000059605,
+                                                                            503.90000000596046,
+                                                                            513.0999999940395,
+                                                                            364.09999999403954,
+                                                                            488.19999998807907,
+                                                                            527.5999999940395,
+                                                                            482.90000000596046,
+                                                                            508.40000000596046,
+                                                                            503.90000000596046,
+                                                                            457.80000001192093,
+                                                                            616.0999999940395,
+                                                                            506.90000000596046,
+                                                                            532.9000000059605,
+                                                                            457.09999999403954,
+                                                                            534.2999999821186,
+                                                                            491.30000001192093,
+                                                                            345.40000000596046,
+                                                                            382,
+                                                                            380.40000000596046,
+                                                                            516,
+                                                                            535.3999999761581,
+                                                                            457.09999999403954,
+                                                                            432.5,
+                                                                            553.4000000059605,
+                                                                            488.30000001192093,
+                                                                            431.80000001192093,
+                                                                            501.40000000596046,
+                                                                            449.59999999403954,
+                                                                            563,
+                                                                            504.2000000178814,
+                                                                            562.5999999940395,
+                                                                            477.59999999403954,
+                                                                            470.5,
+                                                                            474.59999999403954,
+                                                                            539.5,
+                                                                            453.59999999403954,
+                                                                            562.3000000119209,
+                                                                            549.4000000059605,
+                                                                            522.5,
+                                                                            505.59999999403954,
+                                                                            518.3000000119209,
+                                                                            464.7000000178814,
+                                                                            577.2000000178814,
+                                                                            655.9000000059605,
+                                                                            518.2000000178814,
+                                                                            468.59999999403954,
+                                                                            495.39999997615814,
+                                                                            454.40000000596046,
+                                                                            551.6999999880791,
+                                                                            507.30000001192093,
+                                                                            486.2999999821186,
+                                                                            511.90000000596046,
+                                                                            499.2000000178814,
+                                                                            479.59999999403954,
+                                                                            504.09999999403954,
+                                                                            493.09999999403954,
+                                                                            548.8000000119209,
+                                                                            497.09999999403954,
+                                                                            496.09999999403954,
+                                                                            471,
+                                                                            586.2000000178814,
+                                                                            528.3000000119209,
+                                                                            551.0999999940395,
+                                                                            466.09999999403954,
+                                                                            461.09999999403954,
+                                                                            695.2000000178814,
+                                                                            612,
+                                                                            507.69999998807907,
+                                                                            508.09999999403954,
+                                                                            465.19999998807907,
+                                                                            487.19999998807907,
+                                                                            499.7000000178814,
+                                                                            403.80000001192093,
+                                                                            360.30000001192093,
+                                                                            276.90000000596046,
+                                                                            315.30000001192093,
+                                                                            339.09999999403954,
+                                                                            450.10000002384186,
+                                                                            436.90000000596046,
+                                                                            274.59999999403954,
+                                                                            386.80000001192093,
+                                                                            351.2999999821186,
+                                                                            403.30000001192093,
+                                                                            445.19999998807907,
+                                                                            372.39999997615814,
+                                                                            403.90000000596046,
+                                                                            363.40000000596046,
+                                                                            379.80000001192093,
+                                                                            454.69999998807907,
+                                                                            374.7999999821186,
+                                                                            425.59999999403954,
+                                                                            421.19999998807907,
+                                                                            433,
+                                                                            375.7999999821186,
+                                                                            395.40000000596046,
+                                                                            376.30000001192093,
+                                                                            415.80000001192093,
+                                                                            473.90000000596046,
+                                                                            430.59999999403954,
+                                                                            433,
+                                                                            546.9000000059605,
+                                                                            580.3000000119209,
+                                                                            415.80000001192093,
+                                                                            393.80000001192093,
+                                                                            384.19999998807907,
+                                                                            435.5,
+                                                                            408.09999999403954,
+                                                                            392.2999999821186,
+                                                                            430.2999999821186,
+                                                                            417,
+                                                                            404.5,
+                                                                            380.80000001192093,
+                                                                            434.59999999403954,
+                                                                            387.39999997615814,
+                                                                            404.30000001192093,
+                                                                            400.30000001192093,
+                                                                            426.7000000178814,
+                                                                            362.19999998807907,
+                                                                            412.40000000596046,
+                                                                            367.80000001192093,
+                                                                            385.09999999403954,
+                                                                            385.10000002384186,
+                                                                            429.80000001192093,
+                                                                            447.19999998807907,
+                                                                            451.2999999821186,
+                                                                            414.80000001192093,
+                                                                            427,
+                                                                            431.40000000596046,
+                                                                            393.09999999403954,
+                                                                            325.89999997615814,
+                                                                            426,
+                                                                            379.2000000178814,
+                                                                            400.90000000596046,
+                                                                            328.90000000596046,
+                                                                            402.40000000596046,
+                                                                            305,
+                                                                            472.09999999403954,
+                                                                            347.90000000596046,
+                                                                            315.2999999821186,
+                                                                            370.80000001192093,
+                                                                            527.7999999821186,
+                                                                            356.19999998807907,
+                                                                            399.59999999403954,
+                                                                            359.59999999403954,
+                                                                            382.30000001192093,
+                                                                            333.2999999821186,
+                                                                            279.80000001192093,
+                                                                            475.90000000596046,
+                                                                            371.80000001192093,
+                                                                            439.2999999821186,
+                                                                            470.09999999403954,
+                                                                            450.7999999821186,
+                                                                            492,
+                                                                            363.80000001192093,
+                                                                            415,
+                                                                            423.69999998807907,
+                                                                            393.09999999403954,
+                                                                            393.5,
+                                                                            417.80000001192093,
+                                                                            420.80000001192093,
+                                                                            372.2999999821186,
+                                                                            336.30000001192093,
+                                                                            351.09999999403954,
+                                                                            415.19999998807907,
+                                                                            457.90000000596046,
+                                                                            544.5,
+                                                                            475.2999999821186,
+                                                                            416.90000000596046,
+                                                                            371.2000000178814,
+                                                                            380.39999997615814,
+                                                                            380.40000000596046,
+                                                                            381.5,
+                                                                            308.19999998807907,
+                                                                            382.7999999821186,
+                                                                            398.19999998807907,
+                                                                            451.69999998807907,
+                                                                            485.60000002384186,
+                                                                            384.90000000596046,
+                                                                            421.2999999821186,
+                                                                            407.09999999403954,
+                                                                            493.7999999821186,
+                                                                            413.40000000596046,
+                                                                            409.10000002384186,
+                                                                            405.40000000596046,
+                                                                            518.6999999880791,
+                                                                            419.5,
+                                                                            425.80000001192093,
+                                                                            483.30000001192093,
+                                                                            456.40000000596046,
+                                                                            392.80000001192093,
+                                                                            376,
+                                                                            355.40000000596046,
+                                                                            462.2999999821186,
+                                                                            502.2000000178814,
+                                                                            473.80000001192093,
+                                                                            439.19999998807907,
+                                                                            521.4000000059605,
+                                                                            382.59999999403954,
+                                                                            473.5,
+                                                                            348.2999999821186
+                                                                        ],
+                                                          "interactionDurationMs":  {
+                                                                                        "n":  435,
+                                                                                        "p50":  56,
+                                                                                        "p95":  72,
+                                                                                        "min":  16,
+                                                                                        "max":  144
+                                                                                    },
+                                                          "apiRequests":  219
+                                                      },
+                                       "memory":  {
+                                                      "warmupCycles":  5,
+                                                      "checkpointsCycles":  [
+                                                                                0,
+                                                                                10,
+                                                                                20,
+                                                                                30,
+                                                                                40,
+                                                                                50,
+                                                                                60,
+                                                                                70,
+                                                                                80,
+                                                                                90,
+                                                                                100
+                                                                            ],
+                                                      "heapBytes":  [
+                                                                        5394572,
+                                                                        5717912,
+                                                                        5789888,
+                                                                        5861236,
+                                                                        5910988,
+                                                                        5995036,
+                                                                        6032652,
+                                                                        6058432,
+                                                                        6136196,
+                                                                        6158388,
+                                                                        6184768
+                                                                    ],
+                                                      "growthBytes":  790196,
+                                                      "dom":  [
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  },
+                                                                  {
+                                                                      "documents":  2,
+                                                                      "nodes":  403,
+                                                                      "jsEventListeners":  211
+                                                                  }
+                                                              ]
+                                                  },
+                                       "staleRequests":  [
+                                                             {
+                                                                 "path":  "/api/about/profile",
+                                                                 "error":  "net::ERR_ABORTED"
+                                                             }
+                                                         ]
+                                   },
+                     "note":  "Cold samples preceded the print-only selector correction. Final bundle and 100-cycle soak use the committed screen-equivalent build. Heap growth and total JS growth are not improvements.",
+                     "finalScrollCls":  [
+                                            {
+                                                "width":  390,
+                                                "cls":  0.0066059942218279011
+                                            },
+                                            {
+                                                "width":  1280,
+                                                "cls":  0.0071993986238235545
+                                            }
+                                        ]
+                 },
+    "backend":  {
+                    "measuredAt":  "2026-11-23T04:44:34.738Z",
+                    "environment":  {
+                                        "node":  "v22.16.0",
+                                        "postgres":  "18.6"
+                                    },
+                    "fixture":  {
+                                    "newsRows":  5000,
+                                    "publishedNewsRows":  4000,
+                                    "mediaRows":  100,
+                                    "poolMax":  2
+                                },
+                    "scope":  "identity-verified disposable PostgreSQL; unchanged existing R2.1 migrations; synthetic data; no hosted resources. Real rate limiting, staff guard and repository authorization; CMS session verification injected; no Better Auth/mail/storage/audit-write latency claim. Successful GETs do not write production HTTP audits.",
+                    "pairedComparison":  {
+                                             "baselineSha":  "d0242ffffa7449821537bd2b6f7c93c938b8eef8",
+                                             "conditions":  "40 alternating samples per version; same process, runtime pool, fixture and real guards; news HTTP uses alternating batches at concurrency 4 after warmup batches for both versions",
+                                             "service":  {
+                                                             "baseline":  {
+                                                                              "samples":  40,
+                                                                              "p50Ms":  67.57480000000032,
+                                                                              "p95Ms":  78.64229999999952,
+                                                                              "minMs":  57.99169999999867,
+                                                                              "maxMs":  78.88190000000031
+                                                                          },
+                                                             "after":  {
+                                                                           "samples":  40,
+                                                                           "p50Ms":  67.05199999999968,
+                                                                           "p95Ms":  76.48549999999886,
+                                                                           "minMs":  52.686799999999494,
+                                                                           "maxMs":  79.51790000000074
+                                                                       }
+                                                         },
+                                             "newsHttp":  {
+                                                              "baseline":  {
+                                                                               "samples":  40,
+                                                                               "p50Ms":  136.47260000000097,
+                                                                               "p95Ms":  187.08699999999953,
+                                                                               "minMs":  90.2439000000013,
+                                                                               "maxMs":  203.50220000000263
+                                                                           },
+                                                              "after":  {
+                                                                            "samples":  40,
+                                                                            "p50Ms":  119.17150000000038,
+                                                                            "p95Ms":  180.24309999999969,
+                                                                            "minMs":  86.81869999999981,
+                                                                            "maxMs":  184.58740000000034
+                                                                        }
+                                                          }
+                                         },
+                    "businessQueriesPerRequest":  {
+                                                      "baseline":  3,
+                                                      "after":  2
+                                                  },
+                    "serializedDbRowBytesPerRequest":  {
+                                                           "baseline":  37495,
+                                                           "after":  37959
+                                                       },
+                    "paginationChecks":  {
+                                             "exactTotals":  true,
+                                             "empty":  true,
+                                             "outOfRange":  true,
+                                             "lastPage":  true,
+                                             "slugFilter":  true,
+                                             "internalCountNotExposed":  true
+                                         },
+                    "cmsDiagnostic":  [
+                                          {
+                                              "endpoint":  "/api/admin/media?page=1",
+                                              "concurrency":  4,
+                                              "samples":  24,
+                                              "p50Ms":  68.02269999999771,
+                                              "p95Ms":  95.03379999999743,
+                                              "minMs":  47.57869999999821,
+                                              "maxMs":  99.05069999999978,
+                                              "responseBytes":  30871
+                                          }
+                                      ],
+                    "planProbes":  [
+                                       {
+                                           "name":  "published-news-page",
+                                           "executionMs":  49.372,
+                                           "temporaryWrittenBlocks":  0
+                                       },
+                                       {
+                                           "name":  "published-news-count",
+                                           "executionMs":  17.5,
+                                           "temporaryWrittenBlocks":  0
+                                       },
+                                       {
+                                           "name":  "rejected-window-count-page",
+                                           "executionMs":  120.182,
+                                           "temporaryWrittenBlocks":  877
+                                       },
+                                       {
+                                           "name":  "combined-count-page",
+                                           "executionMs":  60.507,
+                                           "temporaryWrittenBlocks":  0
+                                       },
+                                       {
+                                           "name":  "staff-media-page",
+                                           "executionMs":  0.554,
+                                           "temporaryWrittenBlocks":  0
+                                       }
+                                   ]
+                },
+    "assets":  {
+                   "asset":  "heritage-coast",
+                   "width":  2000,
+                   "height":  1330,
+                   "sourceBytes":  318360,
+                   "webpBytes":  181658,
+                   "quality":  85,
+                   "note":  "Existing image, unchanged dimensions; source JPEG retained."
+               },
+    "clock":  {
+                  "baseline":  {
+                                   "label":  "baseline",
+                                   "scope":  "jsdom React Profiler, ten one-second ticks, navigation links instrumented; no browser timing claim",
+                                   "initialLinks":  14,
+                                   "repeatedLinkRenders":  140,
+                                   "updateCommits":  11,
+                                   "totalReactDurationMs":  272.6651000000711,
+                                   "durationsMs":  [
+                                                       1.9302999999963504,
+                                                       16.07180000000153,
+                                                       50.074000000033266,
+                                                       19.15840000000935,
+                                                       24.770400000006703,
+                                                       14.023899999994683,
+                                                       38.37890000002153,
+                                                       32.49069999997664,
+                                                       25.025700000014695,
+                                                       30.8505000000132,
+                                                       19.890500000003158
+                                                   ]
+                               },
+                  "after":  {
+                                "label":  "after",
+                                "scope":  "jsdom React Profiler, ten one-second ticks, navigation links instrumented; no browser timing claim",
+                                "initialLinks":  14,
+                                "repeatedLinkRenders":  0,
+                                "updateCommits":  11,
+                                "totalReactDurationMs":  5.848900000004505,
+                                "durationsMs":  [
+                                                    1.7849000000041997,
+                                                    0.275099999991653,
+                                                    0.2375000000010914,
+                                                    0.25579999999536085,
+                                                    0.5294000000048982,
+                                                    0.3923999999988155,
+                                                    0.17450000000098953,
+                                                    0.7797000000027765,
+                                                    0.7703000000001339,
+                                                    0.4356000000007043,
+                                                    0.21370000000388245
+                                                ]
+                            }
+              },
+    "excludedExperiments":  [
+                                "Homepage lazy loading: median LCP 7668 -\u003e 8540 ms; reverted",
+                                "Window count: full-body buffering and 877 temporary blocks; reverted",
+                                "Timed-out benchmark excluded",
+                                "HTTP comparisons without both-version warmup superseded",
+                                "CMS diagnostic over real shared throttle budget corrected"
+                            ],
+    "sourceHashes":  [
+                         {
+                             "file":  "after-clock.json",
+                             "sha256":  "cd4dc40cdd4f9ba5d29c056a6da80992c28c33b9d5184b0145c9782d69df420b"
+                         },
+                         {
+                             "file":  "after-database.json",
+                             "sha256":  "68e848e028f9159acd662ac34ac4d93b398eddc6721a8e44ff8c80edd1b134fd"
+                         },
+                         {
+                             "file":  "after-frontend.json",
+                             "sha256":  "9c0aa9bfab74042201e7873f1c5fa4174b7e9eeba48666803149ef69b5b2822f"
+                         },
+                         {
+                             "file":  "after-repeat-frontend.json",
+                             "sha256":  "eae5a6d282eb3d5edcd855731c650e7677586b593fadfacaec240da858009b90"
+                         },
+                         {
+                             "file":  "assets.json",
+                             "sha256":  "995ae383937b5b2471ce72e4c1720f612dae155d90a2ebda721796a79002fa5b"
+                         },
+                         {
+                             "file":  "baseline-clock.json",
+                             "sha256":  "abc11f52ba7a3bbad4325db1bdc3b9785b072cf4c7ee9226bcad7c695dadf369"
+                         },
+                         {
+                             "file":  "baseline-database.json",
+                             "sha256":  "1069b501647f4f222c333437224a570bc6b56bc89a507e03074075d075e05fbf"
+                         },
+                         {
+                             "file":  "baseline-frontend.json",
+                             "sha256":  "b292d0453f33328c971abd6e8c15b2091a800574ea02a4fa19dd86074c5f3cc8"
+                         },
+                         {
+                             "file":  "baseline-repeat-frontend.json",
+                             "sha256":  "5d45f05123a06eb1130154e6228d158cbb45c1ece72020bb103693f9bbd8d3a1"
+                         },
+                         {
+                             "file":  "experiment-home-split-frontend.json",
+                             "sha256":  "d8a47736540033a58d128349d79b215a3057471dc9ec5cacee5dd90b526548c5"
+                         },
+                         {
+                             "file":  "rejected-window-database.json",
+                             "sha256":  "bebc49ab0ad744688f2db055d5bb0bdc6a7df244b20cd166f32ff1ec89a53cf2"
+                         }
+                     ]
+}

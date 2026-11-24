@@ -8,6 +8,55 @@ test.beforeEach(async ({ context }) => {
   await context.route('**/api/about/profile', route => route.fulfill({ json: { title: 'Brief Profile', content: 'Synthetic optimization profile.' } }));
 });
 
+test('header context updates and Home keyboard behavior survive inner route navigation', async ({ page }) => {
+  await page.goto('/about/profile');
+  await expect(page.getByRole('article', { name: 'Brief Profile text' })).toContainText('Synthetic optimization profile.');
+  const portrait = page.getByRole('img', { name: 'Pres. Carlos P. Garcia', exact: true });
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'CEB', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bahin', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'CEB', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'About', exact: true })).toBeVisible();
+  const home = page.getByRole('link', { name: 'GOVPH', exact: true });
+  await home.focus();
+  await home.press('Enter');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('#home h1')).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await home.focus();
+  await home.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('mobile menu closes on pathname changes and browser back, and can reopen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/api/about/history', route => route.fulfill({ json: { title: 'Brief History', content: 'Synthetic optimization history.' } }));
+  await page.goto('/about/profile');
+  await expect(page.getByRole('article', { name: 'Brief Profile text' })).toBeVisible();
+  const toggle = page.getByRole('button', { name: 'Open navigation', exact: true });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const menu = page.locator('#mobile-navigation');
+  await menu.getByRole('button', { name: 'About', exact: true }).click();
+  await menu.locator('a[href="/about/history"]').click();
+  await expect(page.locator('#main-content main')).toContainText('Synthetic optimization history.');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.goBack();
+  await expect(page.getByRole('article', { name: 'Brief Profile text' })).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(menu).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await menu.getByRole('button', { name: 'Close navigation', exact: true }).click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('search code stays off the homepage and delayed loading stays keyboard dismissible', async ({ page }) => {
   const scripts: string[] = [];
   page.on('request', request => { if (request.resourceType() === 'script') scripts.push(request.url()); });

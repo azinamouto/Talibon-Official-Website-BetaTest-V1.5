@@ -17,7 +17,7 @@ test('homepage keeps critical content and avoids secondary page chunks', async (
   await page.goto('/');
   await expect(page.locator('#home h1')).toBeVisible();
   await expect(page.getByRole('banner')).toBeVisible();
-  await expect(page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href$="fonts/google-fonts.css"]')).toHaveCount(1);
   expect(scripts.filter(url => /(?:StaffPortal|StaffLogin|ProfileView|GadIms|PublicMapCanvas|DownloadsPage)-/.test(url))).toEqual([]);
   await expect(page.locator('#tourism img')).toHaveCount(3);
   for (const image of await page.locator('#tourism img').all()) await expect(image).toHaveAttribute('loading', 'lazy');

@@ -1,0 +1,2 @@
+# Keep the measured upstream stylesheet byte-identical across Windows checkouts.
+public/fonts/google-fonts.css text eol=lf

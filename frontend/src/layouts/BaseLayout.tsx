@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -11,11 +11,17 @@ import { prefetchLink } from '../lib/routePrefetch';
 
 export default function BaseLayout() {
   const location = useLocation();
-  const { isOffline, notification, dismissNotification, setNavigationOpen } = useUI();
+  const { isOffline, isNavigationOpen, notification, dismissNotification, setNavigationOpen } = useUI();
+  const lastNavigationPath = useRef<string | null>(null);
   const isLogin = location.pathname === '/login';
   const isStaffLogin = isLogin || location.pathname === '/staff/login';
   const isStaffPortal = ['/admin', '/dashboard', '/cms', '/manage'].includes(location.pathname) || location.pathname.startsWith('/manage/');
-  useEffect(() => { setNavigationOpen(false); }, [location.pathname, setNavigationOpen]);
+  useEffect(() => {
+    if (lastNavigationPath.current === location.pathname) return;
+    lastNavigationPath.current = location.pathname;
+    // Repeated same-state dispatches otherwise accumulate in React's bailout queue.
+    if (isNavigationOpen) setNavigationOpen(false);
+  }, [location.pathname, isNavigationOpen, setNavigationOpen]);
   return <div className="min-h-screen bg-brand-bg font-sans text-brand-text" onPointerOver={prefetchLink} onFocusCapture={prefetchLink}>
     <a href="#main-content" className="ui-focus sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-control focus:bg-white focus:p-4">Skip to main content</a>
     {!isLogin && !isStaffLogin && !isStaffPortal && <Navbar />}

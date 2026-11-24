@@ -353,8 +353,9 @@ export default function Navbar() {
               />
               <div className="p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
                 <img 
-                  src="https://upload.wikimedia.org/wikipedia/commons/9/90/Carlos_P_Garcia_photo.jpg" 
+                  src={`${import.meta.env.BASE_URL}images/carlos-p-garcia.webp`}
                   alt="Pres. Carlos P. Garcia" 
+                  width="256" height="362" decoding="async"
                   className="object-cover object-[center_15%] transition-all duration-300 rounded-full group-hover:scale-105 w-11 h-11 sm:w-13 sm:h-13" 
                 />
               </div>

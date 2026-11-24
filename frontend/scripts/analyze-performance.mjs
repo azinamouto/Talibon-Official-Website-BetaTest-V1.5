@@ -4,8 +4,9 @@ import path from 'node:path';
 import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
 
 const [evidence, label, dist] = process.argv.slice(2);
+const tracePrefix = process.argv.includes('--first-navigation') ? '-first-navigation' : process.argv.includes('--navigation') ? '-navigation' : '';
 if (!evidence || !label || !dist) throw new Error('Usage: analyze-performance.mjs evidence label dist');
-const read = suffix => JSON.parse(fs.readFileSync(path.join(evidence, `${label}-${suffix}`), 'utf8'));
+const read = suffix => JSON.parse(fs.readFileSync(path.join(evidence, `${label}${tracePrefix}-${suffix}`), 'utf8'));
 const maps = new Map();
 function source(frame) {
   const file = path.join(dist, new URL(frame.url).pathname + '.map');
@@ -23,7 +24,19 @@ const cpu = profile.nodes.filter(node => node.callFrame.url.includes('/assets/')
   .sort((a, b) => (b.hitCount || 0) - (a.hitCount || 0)).slice(0, 20)
   .map(node => ({ samples: node.hitCount, sampledSelfMs: sampledTime.get(node.id) || 0, ...source(node.callFrame) }));
 const timeline = read('timeline.json').traceEvents;
-const renderer = timeline.find(event => event.name === 'thread_name' && event.args?.name === 'CrRendererMain');
+// Traces can include about:blank and iframe renderers. Use the measured page's
+// user-timing marker, or its module evaluation, rather than stream order.
+const rendererThreads = timeline.filter(event => event.name === 'thread_name' && event.args?.name === 'CrRendererMain');
+const pageMarker = timeline.find(event => event.name === 'navigation:dispatch')
+  || timeline.find(event => event.ph === 'X' && event.name === 'v8.evaluateModule' && event.args?.data?.url?.includes('/assets/'));
+const threadWork = new Map();
+for (const event of timeline) if (event.ph === 'X') {
+  const key = event.pid + ':' + event.tid;
+  threadWork.set(key, (threadWork.get(key) || 0) + (event.dur || 0));
+}
+const renderer = pageMarker ? rendererThreads.find(event => event.pid === pageMarker.pid && event.tid === pageMarker.tid)
+  : rendererThreads.sort((a, b) => (threadWork.get(b.pid + ':' + b.tid) || 0) - (threadWork.get(a.pid + ':' + a.tid) || 0))[0];
+if (!renderer) throw new Error('Measured renderer not found');
 const main = timeline.filter(event => event.ph === 'X' && event.pid === renderer.pid && event.tid === renderer.tid);
 const categories = ['Layout', 'UpdateLayoutTree', 'Paint', 'ParseHTML', 'v8.evaluateModule', 'v8.compileModule', 'FunctionCall'];
 const phases = categories.map(name => {
@@ -47,6 +60,53 @@ const layoutInitiators = main.filter(event => event.name === 'Layout').sort((a, 
     .sort((a, b) => a.dur - b.dur).slice(0, 4).map(parent => ({ name: parent.name, inclusiveMs: parent.dur / 1000, source: eventSource(parent) })),
 }));
 const output = { label, cpu, phases, longest, layoutInitiators, note: 'Timeline phase times are inclusive and overlap; do not add them together. Sample-weighted CPU time approximates self time at the profiler sampling interval.' };
+output.renderer = { pid: renderer.pid, tid: renderer.tid, selection: pageMarker ? pageMarker.name : 'Largest inclusive main-thread work; verify against source URLs' };
+if (tracePrefix === '-navigation') {
+  const report = JSON.parse(fs.readFileSync(path.join(evidence, label + '-frontend.json'), 'utf8'));
+  const observations = report.navigationObservations.slice(12);
+  const markers = timeline.filter(event => event.name === 'navigation:dispatch' && event.pid === renderer.pid && event.tid === renderer.tid).sort((a, b) => a.ts - b.ts);
+  if (markers.length !== observations.length) throw new Error('Navigation marker/sample mismatch');
+  const summaries = values => { const s = values.sort((a, b) => a - b); return s.length ? { n: s.length, p50: s[Math.ceil(s.length * .5) - 1], p95: s[Math.ceil(s.length * .95) - 1], min: s[0], max: s.at(-1) } : { n: 0 }; };
+  const windows = observations.map((row, i) => {
+    const start = markers[i].ts + (row.inputAt - row.dispatchAt) * 1000;
+    const end = markers[i].ts + (row.firstReady - row.dispatchAt) * 1000;
+    return { path: row.path, inputToFirstDomMs: (end - start) / 1000,
+      phases: Object.fromEntries(categories.map(name => [name, main.filter(event => event.name === name && event.ts < end && event.ts + event.dur > start)
+        .reduce((sum, event) => sum + Math.max(0, Math.min(end, event.ts + event.dur) - Math.max(start, event.ts)), 0) / 1000])) };
+  });
+  output.navigationWindows = { count: windows.length,
+    phases: Object.fromEntries(categories.map(name => [name, summaries(windows.map(row => row.phases[name]))])),
+    slowest: [...windows].sort((a, b) => b.inputToFirstDomMs - a.inputToFirstDomMs).slice(0, 10),
+    note: 'Clipped inclusive work inside input-to-first-content windows, before paint. Different categories overlap; do not sum. Trace sampling and probes are diagnostic overhead.' };
+}
+if (tracePrefix === '-first-navigation') {
+  const report = JSON.parse(fs.readFileSync(path.join(evidence, label + '-frontend.json'), 'utf8'));
+  const observation = report.navigationObservations[0];
+  const marker = timeline.filter(event => event.name === 'navigation:dispatch').sort((a, b) => a.ts - b.ts)[0];
+  const event = report.probes.eventEntries.filter(event => event.name === 'keydown' && event.startTime >= observation.dispatchAt && event.startTime <= observation.sampledAt)
+    .sort((a, b) => b.duration - a.duration)[0];
+  if (marker && event) {
+    const start = marker.ts + (event.processingStart - observation.dispatchAt) * 1000;
+    const end = marker.ts + (event.processingEnd - observation.dispatchAt) * 1000;
+    const samples = new Map(); let time = profile.startTime;
+    for (let i = 0; i < profile.samples.length; i++) {
+      time += profile.timeDeltas[i];
+      if (time >= start && time < end) {
+        const id = profile.samples[i], value = samples.get(id) || { count: 0, ms: 0 };
+        value.count++; value.ms += profile.timeDeltas[i] / 1000; samples.set(id, value);
+      }
+    }
+    output.firstInput = { event, processingMs: (end - start) / 1000,
+      cpu: profile.nodes.filter(node => samples.has(node.id)).sort((a, b) => samples.get(b.id).ms - samples.get(a.id).ms).slice(0, 20)
+        .map(node => ({ samples: samples.get(node.id).count, sampledSelfMs: samples.get(node.id).ms,
+          ...(node.callFrame.url.startsWith('http') ? source(node.callFrame) : node.callFrame) })),
+      phases: categories.map(name => {
+        const events = main.filter(event => event.name === name && event.ts < end && event.ts + event.dur > start);
+        return { name, count: events.length, clippedInclusiveMs: events.reduce((sum, event) => sum + Math.max(0, Math.min(end, event.ts + event.dur) - Math.max(start, event.ts)), 0) / 1000 };
+      }),
+      note: 'CPU sample window aligned from navigation user-timing mark and observed input processing timestamps. Approximate self time; inclusive phases overlap. Diagnostic tracing/sampling changes costs; this identifies work and cannot replace production timing results.' };
+  }
+}
 
 const startFile = path.join(evidence, `${label}-heap-0.heapsnapshot`);
 const endFile = path.join(evidence, `${label}-heap-100.heapsnapshot`);
@@ -126,5 +186,5 @@ if (fs.existsSync(startFile) && fs.existsSync(endFile)) {
 }
 // Source strings can contain entire bundles. Keep diagnostic labels bounded.
 const serialized = JSON.stringify(output, (key, value) => key === 'name' && typeof value === 'string' && value.length > 250 ? value.slice(0, 250) + ' [truncated]' : value, 2);
-fs.writeFileSync(path.join(evidence, `${label}-analysis.json`), serialized + '\n');
+fs.writeFileSync(path.join(evidence, `${label}${tracePrefix}-analysis.json`), serialized + '\n');
 console.log(serialized);

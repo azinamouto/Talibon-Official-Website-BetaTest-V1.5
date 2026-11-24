@@ -4,6 +4,9 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
 const [evidence, label, dist] = process.argv.slice(2);
+const lastCycleIndex = process.argv.indexOf('--last-cycle');
+const lastCycle = lastCycleIndex < 0 ? 100 : Number(process.argv[lastCycleIndex + 1]);
+assert.ok(Number.isInteger(lastCycle) && lastCycle > 0);
 if (!evidence || !label) throw new Error('Usage: analyze-heap-retention.mjs evidence label [dist]');
 const read = name => JSON.parse(fs.readFileSync(path.join(evidence, name), 'utf8'));
 const sourceMaps = new Map();
@@ -59,6 +62,7 @@ function analyze(snapshot) {
   const outgoing = Array.from({ length: count }, () => []), incoming = Array.from({ length: count }, () => []);
   const nodes = [], groups = new Map();
   let edge = 0;
+  const stateProperties = new Map();
   for (let i = 0; i < count; i++) {
     const base = i * stride, type = types[snapshot.nodes[base + field('type')]], name = snapshot.strings[snapshot.nodes[base + field('name')]];
     const node = { index: i, id: snapshot.nodes[base + field('id')], type, name,
@@ -68,6 +72,13 @@ function analyze(snapshot) {
     group.count++; group.shallowBytes += node.shallowBytes; groups.set(key, group);
     for (let n = 0; n < snapshot.nodes[base + field('edge_count')]; n++, edge++) {
       const edgeBase = edge * edgeStride, edgeType = edgeTypes[snapshot.edges[edgeBase + edgeFields.indexOf('type')]];
+      if (edgeType === 'property') {
+        const name = snapshot.strings[snapshot.edges[edgeBase + edgeFields.indexOf('name_or_index')]];
+        if (['pending', 'lastRenderedState', 'dispatch', 'action', 'hasEagerState', 'eagerState', 'next'].includes(name)) {
+          if (!stateProperties.has(i)) stateProperties.set(i, new Map());
+          stateProperties.get(i).set(name, snapshot.edges[edgeBase + edgeFields.indexOf('to_node')] / stride);
+        }
+      }
       if (edgeType === 'weak' || edgeType === 'shortcut') continue;
       const target = snapshot.edges[edgeBase + edgeFields.indexOf('to_node')] / stride;
       outgoing[i].push(target); incoming[target].push(i);
@@ -82,11 +93,22 @@ function analyze(snapshot) {
     while (!visited.has(i) && i >= 0) { visited.add(i); result.push(describe(i)); if (i === 0) break; i = parent[i]; }
     return result.reverse();
   };
-  return { nodes, groups, retained, describe, chain, parent, iterations, reachable: order.length,
+  const stateQueues = [...stateProperties].filter(([, props]) => props.has('pending') && props.has('lastRenderedState') && props.has('dispatch')).map(([index, props]) => {
+    let next = props.get('pending'); const visited = new Set(); let pendingShallowBytes = 0, eagerFalseRecords = 0;
+    while (next !== undefined && nodes[next].name !== 'null' && !visited.has(next)) {
+      visited.add(next); pendingShallowBytes += nodes[next].shallowBytes;
+      const update = stateProperties.get(next);
+      if (nodes[update?.get('action')]?.name === 'false' && nodes[update?.get('eagerState')]?.name === 'false' && nodes[update?.get('hasEagerState')]?.name === 'true') eagerFalseRecords++;
+      next = update?.get('next');
+    }
+    return { queueId: nodes[index].id, state: nodes[props.get('lastRenderedState')].name.slice(0, 100), pendingRecords: visited.size,
+      pendingShallowBytes, eagerFalseRecords, dispatcher: nodes[props.get('dispatch')].name };
+  });
+  return { nodes, groups, retained, describe, chain, parent, iterations, stateQueues, reachable: order.length,
     shallowBytes: nodes.reduce((sum, node) => sum + node.shallowBytes, 0), modelRootRetainedBytes: retained[0] };
 }
 const before = analyze(read(label + '-heap-0.heapsnapshot'));
-const after = analyze(read(label + '-heap-100.heapsnapshot'));
+const after = analyze(read(label + '-heap-' + lastCycle + '.heapsnapshot'));
 const beforeById = new Map(before.nodes.map(node => [node.id, node]));
 const net = [...new Set([...before.groups.keys(), ...after.groups.keys()])].map(key => {
   const a = before.groups.get(key), b = after.groups.get(key);
@@ -100,6 +122,7 @@ const output = { label,
   before: { nodes: before.nodes.length, reachable: before.reachable, shallowBytes: before.shallowBytes, modelRootRetainedBytes: before.modelRootRetainedBytes, detachedNativeNodes: detached(before).length },
   after: { nodes: after.nodes.length, reachable: after.reachable, shallowBytes: after.shallowBytes, modelRootRetainedBytes: after.modelRootRetainedBytes, detachedNativeNodes: detached(after).length },
   netGroups: net.sort((a, b) => b.shallowByteDelta - a.shallowByteDelta).slice(0, 25),
+  stateQueues: { before: before.stateQueues, after: after.stateQueues, note: 'React-shaped state queues by snapshot properties; circular pending update count and shallow bytes, not total retained heap. Root paths are needed to attribute a queue to application code.' },
   lifecycle: net.filter(group => ['object', 'native'].includes(group.type) && /^(AbortController|AbortSignal|IntersectionObserver|ResizeObserver|MutationObserver|EventListener|Timeout|DOMTimer|Timer|blink::RegisteredEventListener)$/.test(group.name)),
   newDetached: newDetached.slice(0, 12).map(node => ({ ...after.describe(node.index), dominatorChain: after.chain(node.index) })),
   largestNewRetainers: after.nodes.filter(node => !beforeById.has(node.id) && after.parent[node.index] >= 0 && ['object', 'array', 'closure', 'native'].includes(node.type))

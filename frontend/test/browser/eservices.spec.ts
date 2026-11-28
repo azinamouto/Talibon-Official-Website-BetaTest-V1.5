@@ -35,10 +35,9 @@ for (const url of routes) test(`R2 entry point cannot submit, track or confirm: 
 for (const width of [375, 1280]) test(`current services navigation and direct placeholder fit at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 850 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const notice = page.getByRole('region', { name: 'Electronic services', exact: true });
-  await expect(notice.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
-  await notice.getByRole('link', { name: 'See how to get services today' }).click();
-  await expect(page).toHaveURL(/\/transparency\/charter$/);
+  const notice = page.getByRole('region', { name: 'E-services', exact: true });
+  await expect(notice.getByText('Coming soon')).toBeVisible();
+  await expect(notice.locator('a, button, input, form')).toHaveCount(0);
   // The shortcut was removed; old bookmarked e-services routes remain informational.
   await page.goto('/e-services', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/\/e-services$/);

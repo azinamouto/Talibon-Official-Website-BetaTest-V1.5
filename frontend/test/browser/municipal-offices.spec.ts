@@ -9,7 +9,7 @@ for (const width of [320, 375, 768, 1024, 1280, 1920]) test(`office logo grid at
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const section = page.locator('#offices');
   await section.scrollIntoViewIfNeeded();
   const cards = section.locator('[data-office-card]');

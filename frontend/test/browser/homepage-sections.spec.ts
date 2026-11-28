@@ -9,7 +9,7 @@ for (const width of [375, 1440]) {
       updatedAt: '2026-11-04T00:00:00Z',
       posts: [1, 2, 3].map(id => ({ id: String(id), title: `Preview layout fixture ${id}`, date: '2026-11-03T00:00:00Z', url: `https://www.facebook.com/posts/${id}`, image: null })),
     } }));
-    await page.goto('/');
+    await page.goto('/test/fixtures/retained-components/index.html');
     const social = page.locator('#social-updates');
     await social.scrollIntoViewIfNeeded();
     await expect(social.locator('article')).toHaveCount(3);

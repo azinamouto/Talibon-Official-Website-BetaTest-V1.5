@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const artifacts = resolve('node_modules/.cache/barangay-cards');
@@ -9,7 +9,7 @@ test.beforeEach(async ({ context }) => {
 for (const width of [320, 375, 768, 1280, 1920]) test(`barangay cards and location filters at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   const section = page.getByRole('region', { name: 'Barangays of Talibon' });
   await section.scrollIntoViewIfNeeded();

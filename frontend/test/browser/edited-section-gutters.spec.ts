@@ -19,7 +19,7 @@ for (const width of [375, 768, 769, 1280, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
     await context.route('**/api/**', route => route.fulfill({ json: route.request().url().includes('/about/barangays') ? barangays : [] }));
-    await page.goto('/');
+    await page.goto('/test/fixtures/retained-components/index.html');
     const gutter = width <= 768 ? 16 : 24;
     for (const selector of contentSelectors) {
       const content = page.locator(selector);

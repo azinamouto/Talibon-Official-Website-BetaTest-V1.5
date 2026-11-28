@@ -18,7 +18,10 @@ test('mobile direct links remain informational', async ({ page }) => {
 test('home shortcuts no longer advertise applications, tracking or payment', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: /Pay Online|Track My Request|Apply for Permit|Access FiliPizen/ })).toHaveCount(0);
-  const notice = page.getByRole('region', { name: 'Electronic services', exact: true });
+  const notice = page.getByRole('region', { name: 'E-services', exact: true });
+  await expect(notice.getByText('Coming soon')).toBeVisible();
+  await expect(notice.locator('a, button, input, form')).toHaveCount(0);
+});
   await expect(notice.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
   const currentServices = notice.getByRole('link', { name: 'See how to get services today' });
   await expect(currentServices).toHaveAttribute('href', '/transparency/charter');

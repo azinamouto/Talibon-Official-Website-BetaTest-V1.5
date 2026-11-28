@@ -11,7 +11,7 @@ for (const width of [375, 1280]) test(`quiet homepage services, retry and headin
     expect(new URL(route.request().url()).searchParams.get('limit')).toBe('6');
     return fail ? route.fulfill({ status: 503, json: {} }) : route.fulfill({ json: listing });
   });
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const section = page.getByRole('region', { name: 'Municipal services', exact: true });
   const barangays = page.getByRole('region', { name: 'Barangays of Talibon' });
   const error = section.getByRole('alert');
@@ -76,7 +76,7 @@ test('municipal services displays skeletons while the unchanged request is pendi
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
   await context.route('**/api/services?**', async route => { await pending; await route.fulfill({ json: listing }); });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/test/fixtures/retained-components/index.html', { waitUntil: 'domcontentloaded' });
   const section = page.getByRole('region', { name: 'Municipal services', exact: true });
   await expect(section.getByRole('status', { name: 'Loading municipal services' })).toBeVisible();
   await expect(section.locator('[class*="skeletonCard_"]')).toHaveCount(6);

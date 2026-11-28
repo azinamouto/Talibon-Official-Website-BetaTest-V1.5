@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ page, context }) => {
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
 });
 
 test('office grid supports keyboard navigation through all six office links', async ({ page }) => {

@@ -18,16 +18,10 @@ test('mobile direct links remain informational', async ({ page }) => {
 test('home shortcuts no longer advertise applications, tracking or payment', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: /Pay Online|Track My Request|Apply for Permit|Access FiliPizen/ })).toHaveCount(0);
-  const notice = page.getByRole('region', { name: 'Electronic services', exact: true });
-  await expect(notice.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
-  const currentServices = notice.getByRole('link', { name: 'See how to get services today' });
-  await expect(currentServices).toHaveAttribute('href', '/transparency/charter');
-  await currentServices.focus();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/transparency/charter');
-  await expect(page.getByRole('banner')).toBeVisible();
+  const notice = page.getByRole('region', { name: 'E-services', exact: true });
+  await expect(notice.getByText('Coming soon')).toBeVisible();
+  await expect(notice.locator('a, button, input, form')).toHaveCount(0);
 });
-
 test('authenticated staff cannot reopen disabled workflow UI', async ({ page }) => {
   await page.route('**/api/staff/me', route => route.fulfill({ json: { id: 'test-staff', role: 'admin' } }));
   const requests: string[] = [];

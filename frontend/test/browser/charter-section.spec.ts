@@ -9,7 +9,7 @@ test.beforeEach(async ({ context }) => {
 for (const width of [320, 360, 768, 1280, 1920]) {
   test(`charter task tiles, office rows and search at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto('/');
+    await page.goto('/test/fixtures/retained-components/index.html');
     await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
     const section = page.getByRole('region', { name: 'What do you need to do today?', exact: true });
     const tasks = section.getByRole('list', { name: 'Start with a task', exact: true });

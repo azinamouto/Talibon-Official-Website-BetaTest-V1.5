@@ -1,4 +1,4 @@
-﻿import { expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
 for (const width of [360, 768, 1280, 1920]) test(`Mayor message, real assets and reduced motion at ${width}px`, async ({ page, context }) => {
@@ -6,7 +6,7 @@ for (const width of [360, 768, 1280, 1920]) test(`Mayor message, real assets and
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const section = page.getByRole('region', { name: 'A message from the Mayor' });
   await section.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   const portrait = section.getByRole('img', { name: 'Mayor Janette Aurestila-Garcia' });
@@ -56,7 +56,7 @@ test('Mayor reveals stay readable, finish promptly and do not replay', async ({ 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const section = page.locator('#about');
   await section.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await expect(section).toHaveAttribute('data-welcome-entered', 'true');

@@ -1,6 +1,6 @@
 import { ABOUT_NAV_LINKS } from "../data/aboutNavigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Globe, ChevronDown, ArrowUpRight, Phone, Mail, MapPin, Search, Bell, Clock, LogIn, LayoutDashboard, LogOut, User, Volume2, VolumeX } from "lucide-react";
+import { Menu, X, Globe, ChevronDown, ArrowUpRight, Phone, MapPin, Search, Bell, Clock, LayoutDashboard, LogOut, User, Volume2, VolumeX } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
@@ -150,14 +150,6 @@ export default function Navbar() {
           <div className="flex items-center gap-2 sm:gap-4 xl:gap-6 divide-x divide-brand-border/60">
             <div className="flex items-center gap-2 sm:gap-3">
               <Link to="/" onClick={handleHomeClick} className="font-extrabold text-brand-text hover:text-brand-primary transition-colors tracking-tight text-[10px] sm:text-xs">GOVPH</Link>
-              <a 
-                href="mailto:official@talibon.gov.ph" 
-                className="hidden sm:flex items-center gap-1 text-brand-text hover:text-brand-primary font-semibold transition-colors text-[9px] sm:text-[11px]"
-                title="Official Municipal Contact Email"
-              >
-                <Mail size={11} className="text-brand-primary shrink-0" />
-                <span>official@talibon.gov.ph</span>
-              </a>
             </div>
             
             <nav className="hidden lg:flex items-center gap-4 xl:gap-8 pl-2 sm:pl-4 xl:pl-6">
@@ -225,9 +217,8 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="hidden sm:flex items-center gap-3 pl-2 sm:pl-4 xl:pl-6 border-l border-brand-border/60">
-              {isUserAuthenticated && staff ? (
-                <div className="flex items-center gap-3">
+            {isUserAuthenticated && staff && (
+                <div className="hidden sm:flex items-center gap-3 pl-2 sm:pl-4 xl:pl-6 border-l border-brand-border/60">
                   {/* Administrator Identity Badge */}
                   <div className="flex items-center gap-1.5">
                     <div className="w-6 h-6 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-extrabold flex items-center justify-center text-[10px] shadow-sm">
@@ -252,13 +243,7 @@ export default function Navbar() {
                     LOGOUT
                   </button>
                 </div>
-              ) : (
-                <Link to="/login" className="flex items-center gap-1 sm:gap-1.5 text-red-600 font-black uppercase tracking-wider hover:opacity-80 transition-all text-[9px] sm:text-[10px]">
-                  <LogIn size={12} className="shrink-0" />
-                  <span>ADMIN LOGIN</span>
-                </Link>
               )}
-            </div>
           </div>
 
           <div className="flex items-center justify-self-end gap-2 sm:gap-3 text-brand-text font-semibold text-[9px] sm:text-[10px]">

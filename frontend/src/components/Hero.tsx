@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Globe, Smartphone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Globe } from "lucide-react";
 
 interface HeroProps {
   overrideTitle?: string;
@@ -357,7 +356,7 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* Main Heading */}
             <h1
-              className="text-5xl sm:text-6xl md:text-[4.25rem] lg:text-[5.5rem] xl:text-[6.5rem] font-display font-black text-white leading-[0.95] tracking-tighter mb-6 sm:mb-8 uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]"
+              className="text-5xl sm:text-6xl md:text-[4.25rem] lg:text-[5.5rem] xl:text-[6.5rem] font-display font-black text-white leading-[0.95] tracking-tighter mb-4 sm:mb-5 uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]"
               style={{
                 fontFamily: "'Outfit', sans-serif",
               }}
@@ -376,96 +375,15 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* Description */}
             <p
-              className="text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed sm:leading-8 max-w-2xl mb-8 sm:mb-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-wide"
+              className="text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed sm:leading-8 max-w-[54ch] text-pretty drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-wide"
               style={{
                 fontFamily:
                   "'Plus Jakarta Sans', sans-serif",
               }}
             >
               {overrideSubtitle ||
-                "Talibon stands as Bohol's premier center for seafood & fisheries, eco-agricultural development, and vibrant municipal tourism — committed to innovation, environmental stewardship, and citizen service."}
+                "Fishing and farming shape daily life here on the northern coast of Bohol. From the reefs of Danajon Bank to Holy Trinity Cathedral, there is plenty to discover in Talibon."}
             </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-8 sm:mb-10">
-
-              <a
-                href="https://talibon-citizen-stg.multisyscorp.io/e-services"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 h-10 bg-gradient-to-r from-[#00a852] to-[#008c44] hover:from-[#00b85a] hover:to-[#00964a] text-white font-bold text-xs tracking-wider rounded-xl transition-all duration-300 uppercase shadow-md hover:shadow-green-500/20 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap font-display"
-                style={{
-                  fontFamily: "'Outfit', sans-serif",
-                }}
-              >
-                <ArrowRight
-                  size={15}
-                  className="stroke-[2.5] shrink-0"
-                />
-
-                <span>
-                  eGovSuite Portal
-                </span>
-              </a>
-
-              <Link
-                to="/about/profile"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 h-10 bg-black/50 hover:bg-black/70 backdrop-blur-xl text-white font-bold text-xs tracking-wider rounded-xl transition-all duration-300 uppercase shadow-md hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap font-display"
-                style={{
-                  fontFamily: "'Outfit', sans-serif",
-                }}
-              >
-                <Smartphone
-                  size={15}
-                  className="stroke-[2] shrink-0"
-                />
-
-                <span>
-                  Municipal Profile
-                </span>
-              </Link>
-
-            </div>
-
-            {/* Quick Links */}
-            <div className="w-full max-w-3xl pt-6 border-t border-white/15">
-
-              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-
-                {[
-                  {
-                    name: "Permit",
-                    path: "/forms/business",
-                  },
-                  {
-                    name: "Charter",
-                    path: "/transparency/charter",
-                  },
-                  {
-                    name: "IMS",
-                    path: "/executive/gad-ims",
-                  },
-                  {
-                    name: "News",
-                    path: "/news/articles",
-                  },
-                ].map((item) => (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    className="inline-flex items-center justify-center px-4 py-1.5 h-8 bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 hover:border-white/40 text-white/90 hover:text-white rounded-full text-[11px] font-bold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 shadow-sm whitespace-nowrap font-display"
-                    style={{
-                      fontFamily:
-                        "'Outfit', sans-serif",
-                    }}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-
-              </div>
-
-            </div>
 
           </motion.div>
 

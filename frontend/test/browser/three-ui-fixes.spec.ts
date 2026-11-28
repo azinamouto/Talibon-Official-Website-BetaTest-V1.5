@@ -5,7 +5,7 @@ for (const width of [375, 768, 1280, 1920]) test(`three scoped UI fixes at ${wid
   await context.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.fulfill({ json: [] }));
   await context.route('**/api/executive/directory', route => route.fulfill({ json: [{ department: "Mayor's Office", contact: '038-123-4567' }, { department: "Treasurer's Office", contact: '038-123-4568' }] }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const electronic = page.locator('#popular-services');
   await electronic.scrollIntoViewIfNeeded();
   await expect(electronic).toHaveCSS('background-color', 'rgb(255, 255, 255)');

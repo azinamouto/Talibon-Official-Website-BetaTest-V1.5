@@ -18,7 +18,7 @@ for (const width of [360, 768, 1280, 1920]) for (const size of [0, 1, 2, 3, 6]) 
     expect(new URL(route.request().url()).searchParams.get('limit')).toBe('3');
     return route.fulfill({ json: { data: Array.from({ length: count }, (_, i) => fixture(i)), pagination: { page: 1, limit: 3, total: count, totalPages: 1 } } });
   });
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} header{opacity:0!important} [style*="opacity"]{opacity:1!important} [style*="transform"]{transform:none!important}' });
   const section = page.locator('#news-today');
   await section.scrollIntoViewIfNeeded();

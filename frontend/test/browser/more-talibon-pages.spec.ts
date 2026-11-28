@@ -5,7 +5,7 @@ for (const width of [1440, 768, 375]) test(`visible page links and barangay card
   await context.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
   await context.route('**/api/**', r => r.fulfill({ json: [] }));
   await context.route('**/data/social-updates.json', r => r.fulfill({ json: { posts: [] } }));
-  await page.goto('/');
+  await page.goto('/test/fixtures/retained-components/index.html');
   const pages = page.getByRole('navigation', { name: 'More Talibon pages' });
   await expect(pages.getByRole('listitem')).toHaveCount(6);
   await expect(pages.getByRole('link')).toHaveCount(7);

@@ -9,7 +9,7 @@ for (const width of [360, 768, 1280, 1920]) {
   test(`transparency cards, logos and keyboard access at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/test/fixtures/retained-components/index.html');
     await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' });
     const section = page.getByRole('region', { name: 'Transparency and accountability' });
     await section.evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));

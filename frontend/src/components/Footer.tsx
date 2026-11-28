@@ -1,4 +1,3 @@
-import solidTheme from "../styles/SolidTheme.module.css";
 import { motion } from "motion/react";
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, ArrowUpRight, Globe, ArrowRight, LogIn } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -18,11 +17,11 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="contact" className="bg-brand-bg border-t border-brand-border pt-32 pb-16 relative overflow-hidden">
-      <div className="site-container relative z-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12 mb-12 lg:mb-16">
+    <footer id="contact" className="mt-8 bg-[#0032a0] text-white">
+      <div className="mx-auto max-w-[1440px] px-6 pt-12 pb-6 sm:px-8 lg:px-12 lg:pt-16">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] lg:gap-x-14">
           {/* Branding */}
-          <div className="space-y-8">
+          <div className="space-y-3">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12">
                 <img 
@@ -38,15 +37,15 @@ export default function Footer() {
               </div>
               <div>
                 <h2 className="text-xl font-extrabold tracking-tight font-display">TALIBON</h2>
-                <p className="text-[10px] font-extrabold text-brand-primary tracking-[0.3em] uppercase">Province of Bohol</p>
+                <p className="text-[10px] font-extrabold text-white tracking-[0.3em] uppercase">Province of Bohol</p>
               </div>
             </div>
-            <p className="text-brand-muted text-sm font-medium leading-relaxed max-w-xs">
+            <p className="text-white/85 text-sm font-medium leading-relaxed max-w-xs">
               The official digital gateway of the Municipality of Talibon. Committed to transparency, innovation, and service.
             </p>
             <div className="flex gap-4">
               {[Facebook, Twitter, Instagram].map((Icon, i) => (
-                <a key={`social-icon-${i}`} href="#" className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all text-brand-primary">
+                <a key={`social-icon-${i}`} href="#" className="w-10 h-10 rounded-full bg-white/10 border border-white/25 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all text-white">
                   <Icon size={18} />
                 </a>
               ))}
@@ -54,43 +53,43 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className={solidTheme.section}>
-            <span className="text-[10px] font-bold tracking-[0.4em] uppercase mb-8 block text-brand-primary">Contact Us</span>
-            <div className="space-y-6">
+          <div>
+            <span className="block mb-4 font-mono text-xs font-semibold tracking-widest uppercase text-white">Contact Us</span>
+            <div className="space-y-3">
               <div className="flex items-start gap-4">
-                <MapPin size={18} className="text-brand-primary mt-1" />
-                <p className="text-sm font-medium text-brand-text leading-relaxed">Municipal Hall, Poblacion, Talibon, Bohol, 6325, Philippines</p>
+                <MapPin size={18} className="text-white mt-1" />
+                <p className="text-sm font-medium text-white leading-relaxed">Municipal Hall, Poblacion, Talibon, Bohol, 6325, Philippines</p>
               </div>
               <div className="flex items-center gap-4">
-                <Phone size={18} className="text-brand-primary" />
-                <p className="text-sm font-medium text-brand-text leading-relaxed">(038) 422-2895</p>
+                <Phone size={18} className="text-white" />
+                <p className="text-sm font-medium text-white leading-relaxed">(038) 422-2895</p>
               </div>
               <div className="flex items-center gap-4">
-                <Mail size={18} className="text-brand-primary" />
-                <p className="text-sm font-medium text-brand-text leading-relaxed">talibonofficial@gmail.com</p>
+                <Mail size={18} className="text-white" />
+                <p className="text-sm font-medium text-white leading-relaxed">talibonofficial@gmail.com</p>
               </div>
             </div>
           </div>
 
           {/* Hotlines */}
-          <div className={solidTheme.section}>
-            <span className="text-[10px] font-bold tracking-[0.4em] uppercase mb-8 block text-brand-primary">Emergency</span>
-            <div className="space-y-4">
+          <div>
+            <span className="block mb-4 font-mono text-xs font-semibold tracking-widest uppercase text-white">Emergency</span>
+            <div className="space-y-3">
               {hotlines.map((hotline, i) => (
                 <div key={`hotline-${i}`} className="flex justify-between items-center group">
-                  <span className="text-xs font-bold text-brand-muted group-hover:text-brand-text transition-colors uppercase tracking-widest">{hotline.name}</span>
-                  <span className="text-xs font-bold text-brand-primary tracking-widest">{hotline.number}</span>
+                  <span className="text-sm text-white/85">{hotline.name}</span>
+                  <span className="text-sm tabular-nums text-white">{hotline.number}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Gov Links */}
-          <div className={solidTheme.section}>
-            <span className="text-[10px] font-bold tracking-[0.4em] uppercase mb-8 block text-brand-primary">Government</span>
-            <div className="space-y-4">
+          <div>
+            <span className="block mb-4 font-mono text-xs font-semibold tracking-widest uppercase text-white">Government</span>
+            <div className="space-y-3">
               {govLinks.map((link, i) => (
-                <a key={`gov-link-${i}`} href={link.href} className="flex items-center gap-2 text-xs font-bold text-brand-muted hover:text-brand-primary transition-colors uppercase tracking-widest group">
+                <a key={`gov-link-${i}`} href={link.href} className="flex items-center gap-2 text-sm text-white/85 hover:text-white hover:underline group">
                   {link.name}
                   <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-all" />
                 </a>
@@ -100,29 +99,27 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="pt-12 border-t border-brand-border flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-[10px] font-bold text-brand-muted tracking-[0.2em] uppercase">
+        <div className="mt-10 border-t border-white/15 pt-5 flex flex-col items-start gap-4 lg:mt-14 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+          <p className="text-[10px] font-bold text-white/85 tracking-[0.2em] uppercase">
             © 2024 Municipality of Talibon. All Rights Reserved.
           </p>
-          <div className="flex items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold text-brand-muted uppercase tracking-widest">Powered by</span>
-              <span className="text-[10px] font-extrabold text-brand-text uppercase">Felji</span>
+              <span className="text-[10px] font-bold text-white/85 uppercase tracking-widest">Powered by</span>
+              <span className="text-[10px] font-extrabold text-white uppercase">Felji</span>
             </div>
-            <Link to="/privacy-policy" className="text-[10px] font-bold text-brand-muted hover:text-brand-primary uppercase tracking-widest transition-colors flex items-center gap-1.5">
+            <Link to="/privacy-policy" className="text-[10px] font-bold text-white/85 hover:text-white uppercase tracking-widest transition-colors flex items-center gap-1.5">
               Privacy Policy
             </Link>
-            <Link to="/login" className="text-[10px] font-bold text-brand-muted hover:text-brand-primary uppercase tracking-widest transition-colors flex items-center gap-2">
+            <a href="mailto:official@talibon.gov.ph" className="flex items-center gap-2 text-sm text-white hover:text-white">
+              <Mail size={14} aria-hidden="true" />official@talibon.gov.ph
+            </a>
+            <Link to="/login" className="text-[10px] font-bold text-white/85 hover:text-white uppercase tracking-widest transition-colors flex items-center gap-2">
               <LogIn size={10} />
-              Portal Access
+              Admin Login
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* Background Text - Embossment */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25vw] font-black text-brand-primary/[0.02] select-none pointer-events-none leading-none font-display tracking-tighter">
-        TALIBON
       </div>
     </footer>
   );

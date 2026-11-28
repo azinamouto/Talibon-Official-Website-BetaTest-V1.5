@@ -7,6 +7,7 @@ import { HashLink } from "react-router-hash-link";
 import { useStaffAuth } from "../contexts/StaffAuthContext";
 import { useLanguage } from "../contexts/LanguageContext";
 import GlobalSearch from "./GlobalSearch";
+import EmergencyHotlines from "./EmergencyHotlines";
 import { useUI } from "../contexts/UIContext";
 import { useIsScrolled } from "../hooks/useIsScrolled";
 
@@ -140,6 +141,8 @@ export default function Navbar() {
       {/* Immersive Overlay */}
       <div className="absolute inset-0 bg-brand-bg/92 backdrop-blur-[1.5px] -z-10" />
 
+      <EmergencyHotlines />
+
       {/* Tier 1: Utility Navigation */}
       <div className="bg-brand-bg/50 border-b border-brand-border backdrop-blur-md relative z-30">
         <div className="site-container h-7 sm:h-8 flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] items-center text-[9px] sm:text-[11px]">
@@ -205,7 +208,7 @@ export default function Navbar() {
                     <HashLink 
                       to={link.href} 
                       scroll={(el) => {
-                        const yOffset = -130;
+                        const yOffset = -(document.querySelector('header')?.getBoundingClientRect().height ?? 174);
                         const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
                         window.scrollTo({ top: y, behavior: 'smooth' });
                       }}
@@ -513,7 +516,7 @@ export default function Navbar() {
                       <HashLink 
                         to={link.href} 
                         scroll={(el) => {
-                          const yOffset = -160;
+                          const yOffset = -(document.querySelector('header')?.getBoundingClientRect().height ?? 204);
                           const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
                           window.scrollTo({ top: y, behavior: 'smooth' });
                         }}

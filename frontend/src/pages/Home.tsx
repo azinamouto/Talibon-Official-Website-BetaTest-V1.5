@@ -8,7 +8,6 @@ import BarangaySelector from "../components/BarangaySelector";
 import CitizensCharterSection from "../components/CitizensCharterSection";
 import TransparencyGovernance from "../components/TransparencyGovernance";
 import ConnectWithTalibon from "../components/ConnectWithTalibon";
-import EmergencyHotlines from "../components/EmergencyHotlines";
 import ServiceNavigator from "../components/ServiceNavigator";
 import NewsTodaySection from "../components/NewsTodaySection";
 import LguEventsSection from "../components/LguEventsSection";
@@ -31,7 +30,6 @@ export default function Home() {
       <TransparencyGovernance />
       <Tourism />
       <ConnectWithTalibon />
-      <EmergencyHotlines />
     </main>
   );
 }

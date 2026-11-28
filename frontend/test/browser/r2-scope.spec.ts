@@ -22,15 +22,6 @@ test('home shortcuts no longer advertise applications, tracking or payment', asy
   await expect(notice.getByText('Coming soon')).toBeVisible();
   await expect(notice.locator('a, button, input, form')).toHaveCount(0);
 });
-  await expect(notice.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
-  const currentServices = notice.getByRole('link', { name: 'See how to get services today' });
-  await expect(currentServices).toHaveAttribute('href', '/transparency/charter');
-  await currentServices.focus();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/transparency/charter');
-  await expect(page.getByRole('banner')).toBeVisible();
-});
-
 test('authenticated staff cannot reopen disabled workflow UI', async ({ page }) => {
   await page.route('**/api/staff/me', route => route.fulfill({ json: { id: 'test-staff', role: 'admin' } }));
   const requests: string[] = [];

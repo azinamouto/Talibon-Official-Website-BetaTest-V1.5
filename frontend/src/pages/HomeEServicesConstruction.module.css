@@ -1,0 +1,13 @@
+.esvc-illustration { display: block; width: 100%; height: auto; }
+.esvc-g1,.esvc-g2{transform-box:fill-box;transform-origin:center;animation:esvc-spin 10s linear infinite}
+.esvc-g2{animation-duration:7.5s;animation-direction:reverse}
+@keyframes esvc-spin{to{transform:rotate(360deg)}}
+.esvc-prog{transform-box:fill-box;transform-origin:left center;animation:esvc-grow 4.5s ease-in-out infinite}
+@keyframes esvc-grow{0%{transform:scaleX(.06)}85%,100%{transform:scaleX(1)}}
+.esvc-hat{animation:esvc-bob 2.6s ease-in-out infinite}
+@keyframes esvc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.esvc-arm{transform-origin:66px 208px;animation:esvc-hit 1.1s ease-in-out infinite}
+@keyframes esvc-hit{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(11deg)}}
+.esvc-tw{animation:esvc-tw 2.4s ease-in-out infinite}.esvc-t2{animation-delay:.8s}.esvc-t3{animation-delay:1.5s}
+@keyframes esvc-tw{0%,100%{opacity:.2}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.esvc-g1,.esvc-g2,.esvc-hat,.esvc-arm,.esvc-tw,.esvc-prog{animation:none}.esvc-prog{transform:scaleX(.62)}.esvc-tw{opacity:.7}}

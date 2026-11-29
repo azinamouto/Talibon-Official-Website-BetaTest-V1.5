@@ -1,13 +1,13 @@
 import { useRef, type ReactNode } from "react";
-import { Mail, Phone, Users, MapPin, Award, Ruler } from "lucide-react";
+import { Mail, Phone, Users, MapPin, Ruler } from "lucide-react";
 import HomeScrollControls from "./HomeScrollControls";
 import HomeWeatherCard from "./HomeWeatherCard";
-import MayorQuote from "./MayorQuote";
+import HomeMayorSection from "./HomeMayorSection";
 import { Link } from "react-router-dom";
 import HomeStat from "./HomeStat";
 import HomeEServices from "./HomeEServices";
 import HomeInvestment from "./HomeInvestment";
-import HomeTouristSpots from "./HomeTouristSpots";
+import HomeTouristGallery from "./HomeTouristGallery";
 import PublicMapCanvas from "../components/PublicMapCanvas";
 import s from "./HomeSections.module.css";
 
@@ -37,26 +37,12 @@ function Band({ id, title, description, link, children }: {
 export default function HomeSections() {
   const bands = useRef<HTMLDivElement>(null);
   return <div id={s.bands} className={s.home} ref={bands}>
-    <section id="about" aria-labelledby="mayor-heading"><div className={s.inner}>
-      <div className={s.mayor}>
-        <img src={import.meta.env.BASE_URL + "images/mayor-janette.webp"} alt="Municipal Mayor Janette Aurestila-Garcia" loading="lazy" />
-        <div><h2 id="mayor-heading">A message from the Mayor</h2>
-          <MayorQuote>As the home of the late President Carlos P. Garcia, we carry a legacy of greatness. As Bohol’s Seafood Capital, we invite you to experience the bounty of our seas and the warmth of our community. Together, let us continue to build a brighter, more prosperous future for every Talibongnon.</MayorQuote>
-          <strong>{mayor}</strong><p>Municipal Mayor of Talibon, Bohol</p>
-          <Link to="/about/history">Read Talibon’s history</Link>
-        </div>
-      </div>
-      <div className={s.pair}>
-        <article className={s.panel}><h3>Vision</h3><p>To be a premier center of commerce and eco-tourism in Northern Bohol.</p></article>
-        <article className={s.panel}><h3>Mission</h3><p>Empowering citizens through sustainable development and digital governance.</p></article>
-      </div>
-    </div></section>
+    <HomeMayorSection />
     <HomeEServices />
-    <Band id="glance" title="Talibon at a glance" link={<Link to="/about/profile">View Statistics</Link>}>
+    <Band id="glance" title="Talibon in numbers">
       <div className={s.stats}>
         <HomeStat target={71450} label="Population" detail="2024 Census" icon={<Users size={22} />} />
         <HomeStat target={25} label="Barangays" detail="Administrative Units" icon={<MapPin size={22} />} />
-        <HomeStat target="1st Class" label="Municipality" detail="Income Classification" icon={<Award size={22} />} />
         <HomeStat target={140.46} label="Land Area" detail="Total Municipal Area" icon={<Ruler size={22} />} digits={2} unit=" km²" />
       </div>
     </Band>
@@ -85,7 +71,7 @@ export default function HomeSections() {
         <Link key={title} to={path} className={s.panel}><h3>{title}</h3><p>{description}</p><span>View documents</span></Link>)}</div>
     </Band>
     <HomeInvestment />
-    <HomeTouristSpots />
+    <HomeTouristGallery />
     <Band id="social-updates" title="Latest updates" link={<FacebookLink>View all</FacebookLink>}>
       <div className={s.updates}><div><h3>Real-time updates, straight from our page</h3>
         <p>Follow the Talibon Official Page for the latest announcements, advisories, events, and community updates as they happen.</p>

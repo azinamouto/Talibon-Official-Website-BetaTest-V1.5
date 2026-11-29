@@ -16,7 +16,10 @@ for (const width of [375, 1280]) test(`homepage map supports zoom, drag and keyb
   await page.goto('/');
   await expect(page.locator('#glance')).toHaveCSS('background-color', 'rgb(248, 249, 250)');
   await expect(page.locator('#weather')).toHaveCSS('background-color', 'rgb(248, 249, 250)');
-  await expect(page.locator('#glance [class*="statCard"]')).toHaveCount(4);
+  await expect(page.locator('#glance [class*="statCard"]')).toHaveCount(3);
+  await expect(page.locator('#glance').getByRole('heading', { level: 2 })).toHaveText('Talibon in numbers');
+  await expect(page.locator('#glance').getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#glance')).not.toContainText('1st Class');
   const map = page.getByRole('region', { name: 'Explore Talibon map' });
   await map.scrollIntoViewIfNeeded();
   await expect(map.getByText('Loading map...')).toHaveCount(0);

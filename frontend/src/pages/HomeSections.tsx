@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, Users, MapPin, Award, Ruler } from "lucide-react";
 import HomeScrollControls from "./HomeScrollControls";
 import HomeWeatherCard from "./HomeWeatherCard";
 import MayorQuote from "./MayorQuote";
@@ -8,6 +8,7 @@ import HomeStat from "./HomeStat";
 import HomeEServices from "./HomeEServices";
 import HomeInvestment from "./HomeInvestment";
 import HomeTouristSpots from "./HomeTouristSpots";
+import PublicMapCanvas from "../components/PublicMapCanvas";
 import s from "./HomeSections.module.css";
 
 const facebook = "https://www.facebook.com/TalibonOfficialPage";
@@ -51,12 +52,22 @@ export default function HomeSections() {
       </div>
     </div></section>
     <HomeEServices />
-    <Band id="glance" title="Talibon at a glance" description="Key facts about the municipality." link={<Link to="/about/profile">Municipal profile</Link>}>
+    <Band id="glance" title="Talibon at a glance" link={<Link to="/about/profile">View Statistics</Link>}>
       <div className={s.stats}>
-        <HomeStat target={71450} label="Total population (2024 census)" />
-        <HomeStat target={25} label="Barangays" />
-        <HomeStat target={140.46} label="Land area" digits={2} unit=" km²" />
+        <HomeStat target={71450} label="Population" detail="2024 Census" icon={<Users size={22} />} />
+        <HomeStat target={25} label="Barangays" detail="Administrative Units" icon={<MapPin size={22} />} />
+        <HomeStat target="1st Class" label="Municipality" detail="Income Classification" icon={<Award size={22} />} />
+        <HomeStat target={140.46} label="Land Area" detail="Total Municipal Area" icon={<Ruler size={22} />} digits={2} unit=" km²" />
       </div>
+    </Band>
+    <Band id="weather" title="Weather and map of Talibon">
+      <div className={s.location}><HomeWeatherCard />
+      <figure id="location" className={s.map}>
+        <PublicMapCanvas points={[{ id: 'talibon', name: 'Talibon, Bohol', position: [10.1506, 124.3323] }]} className={s.interactiveMap} label="Explore Talibon map" />
+        <figcaption><MapPin size={14} aria-hidden="true" />
+          <a href={maps} target="_blank" rel="noopener noreferrer" aria-label="Open in Maps">Municipal Hall, Poblacion, Talibon, Bohol 6325</a>
+        </figcaption>
+      </figure></div>
     </Band>
     <Band id="leadership" title="Municipal leadership" link={<Link to="/executive/chart">View all officials</Link>}>
       <div className={s.pair}>
@@ -75,13 +86,6 @@ export default function HomeSections() {
     </Band>
     <HomeInvestment />
     <HomeTouristSpots />
-    <Band id="weather" title="Weather and map of Talibon">
-      <div className={s.location}><HomeWeatherCard />
-      <figure id="location" className={s.map}><iframe id="talibon-interactive-map" src={maps + "&output=embed"} loading="eager" referrerPolicy="no-referrer-when-downgrade" title="Google Maps: Talibon Municipal Hall" />
-        <a href={maps} target="_blank" rel="noopener noreferrer">Open in Maps</a>
-        <figcaption>Municipal Hall, Poblacion, Talibon, Bohol 6325</figcaption>
-      </figure></div>
-    </Band>
     <Band id="social-updates" title="Latest updates" link={<FacebookLink>View all</FacebookLink>}>
       <div className={s.updates}><div><h3>Real-time updates, straight from our page</h3>
         <p>Follow the Talibon Official Page for the latest announcements, advisories, events, and community updates as they happen.</p>

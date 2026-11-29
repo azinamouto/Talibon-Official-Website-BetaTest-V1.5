@@ -12,7 +12,7 @@ class MapBoundary extends Component<{ children: ReactNode; fallback: ReactNode }
   static getDerivedStateFromError() { return { failed: true }; }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
-export default function PublicMapCanvas({ points }: { points: MapPoint[] }) {
+export default function PublicMapCanvas({ points, className, label = 'Public locations map' }: { points: MapPoint[]; className?: string; label?: string }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -27,9 +27,9 @@ export default function PublicMapCanvas({ points }: { points: MapPoint[] }) {
   </div>;
   if (failed) return fallback;
   return <MapBoundary key={attempt} fallback={fallback}>
-    <div aria-label="Public locations map" className="relative h-[450px] overflow-hidden rounded-2xl border">
+    <div role="region" aria-label={label} className={className ?? 'relative h-[450px] overflow-hidden rounded-2xl border'}>
       {!loaded && <p role="status">Loading map...</p>}
-      <MapContainer center={points[0]?.position ?? [10.1506, 124.3323]} zoom={13} scrollWheelZoom={false} className="h-full w-full">
+      <MapContainer center={points[0]?.position ?? [10.1506, 124.3323]} zoom={13} zoomControl dragging touchZoom keyboard scrollWheelZoom={false} className="h-full w-full">
         <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           eventHandlers={{ tileerror: () => setFailed(true), tileload: () => setLoaded(true) }} />

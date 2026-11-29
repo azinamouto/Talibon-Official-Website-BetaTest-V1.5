@@ -1,39 +1,105 @@
-/* FRONTEND_THEME.md: scope the palette to the standalone charter page. */
-.section {
-  composes: section from "../styles/SolidTheme.module.css";
-  --charter-sky: var(--talweb-primary);
-  --charter-sky-light: var(--talweb-background);
-  /* Match Downloadables' accessible blue for icons, links, and focus. */
-  --color-brand-primary: var(--talweb-deep);
-  --color-brand-text: #171717;
-  --color-brand-muted: #404040;
-  --color-brand-border: #e5e7eb;
+﻿.page {
+  --blue: #0032a0;
+  --navy: #001f6b;
+  --tint: #eef3fc;
+  --ink: #111;
+  --muted: #5b6472;
+  --border: #e3e6ee;
+  font: 400 16px/1.6 Inter, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  /* Compensate locally for the fixed header beyond BaseLayout's route offset. */
+  margin-block-start: 74px;
 }
-
-.pdfButton {
-  background-color: var(--talweb-deep);
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+@media (min-width: 1024px) { .page { margin-block-start: 41px; } }
+.page h1, .page h2, .page h3 { font-family: Inter, sans-serif; text-transform: none; }
+.page a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.inner { width: 100%; max-width: 1120px; padding-inline: 24px; margin-inline: auto; }
+.hero {
+  padding: 56px 0 72px;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 24px 24px, var(--navy);
 }
-
-.pdfButton:hover,
-.pdfButton:active {
-  background-color: var(--talweb-deep);
-  filter: brightness(.92);
+.hero a:focus-visible { outline-color: #fff; }
+.heroGrid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 48px; align-items: center; }
+.breadcrumb { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 14px; }
+.breadcrumb a { color: inherit; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.heroCopy h1 { margin: 0 0 16px; font-size: clamp(36px,5vw,54px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; color: #fff; }
+.edition { display: inline-block; border-radius: 999px; padding: 4px 12px; background: #fff; color: var(--blue); font-size: 13px; font-weight: 600; }
+.intro { margin: 18px 0 28px; max-width: 54ch; font-size: 18px; line-height: 1.65; color: rgba(255,255,255,.9); }
+.pdfButton { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 10px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: background-color 220ms; }
+.pdfButton:hover { background: #e6edfb; }
+.pdfButton svg { transition: transform 220ms; }
+.pdfButton:hover svg { transform: translate(2px,-2px); }
+.heroCopy > *, .coverEntrance { animation: enter 700ms both; }
+.heroCopy > :nth-child(2) { animation-delay: 80ms; }
+.heroCopy > :nth-child(3) { animation-delay: 140ms; }
+.heroCopy > :nth-child(4), .coverEntrance { animation-delay: 200ms; }
+.heroCopy > :nth-child(5) { animation-delay: 280ms; }
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.coverStage { display: flex; justify-content: center; perspective: 1000px; padding-block: 0 16px; }
+.coverLink { display: block; position: relative; width: min(300px,70%); aspect-ratio: 3 / 3.9; text-decoration: none; transform: rotateY(var(--cover-y,0deg)) rotateX(var(--cover-x,0deg)); transition: transform 250ms ease-out; border-radius: 14px; }
+.sheet, .frontSheet { position: absolute; inset: 0; border-radius: 14px; }
+.sheet { background: #dfe7f7; }
+.backSheet { opacity: .5; transform: translate(18px,16px) rotate(4deg); }
+.middleSheet { opacity: .8; transform: translate(9px,8px) rotate(2deg); }
+.frontSheet { display: flex; flex-direction: column; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 24px 50px rgba(0,0,0,.35); animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.coverHeader { display: flex; align-items: center; gap: 10px; padding: 16px 18px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; }
+.coverHeader img { flex: none; width: 34px; height: 34px; object-fit: contain; border-radius: 50%; background: #fff; }
+.coverBody { display: block; padding: 24px 20px; flex: 1; }
+.coverEdition { display: block; color: var(--blue); font-size: 13px; font-weight: 600; }
+.coverTitle { display: block; margin-bottom: 16px; font-size: 24px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; }
+.coverLines { display: grid; gap: 10px; }
+.coverLines span { display: block; height: 7px; border-radius: 8px; background: #e4eaf5; width: 90%; }
+.coverLines span:nth-child(2) { width: 75%; }
+.coverLines span:nth-child(3) { width: 84%; }
+.coverLines span:nth-child(4) { width: 55%; }
+.coverFooter { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding: 14px 20px; color: var(--muted); font-size: 12px; }
+.coverHint { position: absolute; top: calc(100% + 30px); left: 50%; width: max-content; padding: 5px 14px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 13px; font-weight: 600; opacity: 0; transform: translate(-50%,6px); transition: opacity 220ms, transform 220ms; pointer-events: none; }
+.coverLink:is(:hover,:focus-visible) .coverHint { opacity: 1; transform: translate(-50%,0); }
+.coverLink { container-type: inline-size; }
+.coverHeader, .coverFooter { flex-shrink: 0; }
+.coverBody { min-height: 0; }
+@container (width < 240px) {
+  .coverHeader { padding: 10px; gap: 8px; }
+  .coverHeader img { width: 28px; height: 28px; }
+  .coverBody { padding: 12px; }
+  .coverTitle { font-size: 18px; margin-bottom: 12px; }
+  .coverLines { gap: 7px; }
+  .coverLines span { height: 5px; }
+  .coverFooter { padding: 10px; }
 }
-
-.pdfButton:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 3px;
+.infoSection { padding-block: 72px; background: #fff; }
+.page h2 { margin: 0; font-size: clamp(28px,3.2vw,34px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.lead { max-width: 62ch; margin: 8px 0 32px; color: var(--muted); }
+.cardGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.card { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: #fff; transition: background-color 220ms, color 220ms, transform 220ms, box-shadow 220ms; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(17,24,39,.14); }
+.iconChip { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: var(--tint); color: var(--blue); margin-bottom: 16px; transition: color 220ms, background-color 220ms; }
+.page h3 { margin: 0 0 8px; color: inherit; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; transition: color 220ms; }
+.principles { background: radial-gradient(rgba(0,50,160,.14) 1px,transparent 1px) 0 0 / 22px 22px, var(--tint); }
+.principleGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.principles .card:is(:hover,:focus-within) { background: var(--blue); color: #fff; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,50,160,.28); }
+.principles .card:is(:hover,:focus-within) p { color: rgba(255,255,255,.9); }
+.principles .card:is(:hover,:focus-within) .iconChip { background: rgba(255,255,255,.18); color: #fff; }
+.reveal { opacity: 1; transform: none; transition: opacity 700ms, transform 700ms; }
+.reveal[data-reveal='pending'] { opacity: 0; transform: translateY(16px); }
+@media (width < 900px) { .cardGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .principleGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (width < 860px) {
+  .heroGrid { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  .heroCopy { max-width: 620px; }
 }
-
-/* The existing PDF tile fills on group hover; keep its explicit SVG color readable. */
-.section :global(.group):hover > div:first-child { background-color: var(--talweb-deep); }
-.section :global(.group):hover > div:first-child svg { color: #ffffff; }
-
-/* Audit correction: the approved title was clipped by the fixed header. */
-@media (max-width: 1023px) {
-  .section {
-    margin-block-start: 24px;
-  }
+@media (width < 700px) {
+  .cardGrid { grid-template-columns: minmax(0,1fr); }
+  .infoSection { padding-block: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; }
+  .heroCopy > *, .coverEntrance, .reveal[data-reveal='pending'] { opacity: 1; transform: none; }
+  .coverLink, .frontSheet, .card:hover, .principles .card:is(:hover,:focus-within), .pdfButton:hover svg { transform: none; }
+  .coverHint, .coverLink:is(:hover,:focus-visible) .coverHint { transform: translateX(-50%); }
 }

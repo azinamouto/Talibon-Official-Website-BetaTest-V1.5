@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { Cloud } from "lucide-react";
-import { Link } from "react-router-dom";
+﻿import { CloudRain, Droplets, MapPin, Wind } from "lucide-react";
 import s from "./HomeSections.module.css";
 
 type WeatherReadings = {
@@ -11,19 +9,21 @@ type WeatherReadings = {
 };
 
 export default function HomeWeatherCard({ temperatureC, humidity, windKmh, hourly }: WeatherReadings) {
-  const [unit, setUnit] = useState<"C" | "F">("C");
-  const temperature = (c: number) => Math.round(unit === "F" ? c * 9 / 5 + 32 : c) + "°" + unit;
-  return <article className={s.conditions}>
-    <div className={s.units} role="group" aria-label="Weather units">
-      {(["C", "F"] as const).map(value => <button type="button" key={value}
-        aria-pressed={unit === value} onClick={() => setUnit(value)}>°{value}</button>)}
+  const hours = hourly?.slice(0, 4) ?? Array.from({ length: 4 }, () => ({ time: "—", temperatureC: undefined }));
+  return <article className={s.conditions} aria-label="Talibon weather">
+    <div className={s.weatherCurrent}>
+      <CloudRain size={48} aria-hidden="true" />
+      <div><strong className={s.temperature}>{temperatureC === undefined ? "—°C" : Math.round(temperatureC) + "°C"}</strong>
+        <p className={s.weatherSummary}>{temperatureC === undefined ? "Weather unavailable" : "Current temperature"}</p>
+        <p className={s.weatherPlace}><MapPin size={12} aria-hidden="true" />Talibon, Bohol</p>
+      </div>
     </div>
-    <div><Cloud size={56} aria-hidden="true" /><div>
-      <h3>{temperatureC === undefined ? "Weather unavailable" : temperature(temperatureC)}</h3>
-      <p>Talibon, Bohol</p>
-    </div></div>
-    <p className={s.readings}>Humidity {humidity === undefined ? "unavailable" : humidity + "%"} · Wind {windKmh === undefined ? "unavailable" : unit === "F" ? Math.round(windKmh * 0.621) + " mph" : windKmh + " km/h"}</p>
-    {hourly?.length ? <ul>{hourly.map(hour => <li key={hour.time}>{hour.time} {temperature(hour.temperatureC)}</li>)}</ul> : <p>Hourly forecast unavailable</p>}
-    <Link to="/news/advisories">View public advisories</Link>
+    <div className={s.readings}>
+      <span><Droplets size={15} aria-hidden="true" />{humidity === undefined ? "—" : humidity + "%"}<span className="sr-only"> humidity{humidity === undefined ? " unavailable" : ""}</span></span>
+      <span><Wind size={15} aria-hidden="true" />{windKmh === undefined ? "— km/h" : windKmh + " km/h"}<span className="sr-only"> wind{windKmh === undefined ? " unavailable" : ""}</span></span>
+    </div>
+    <ul className={s.hourlyForecast} aria-label={hourly?.length ? "Hourly forecast" : "Hourly forecast unavailable"}>
+      {hours.map((hour, index) => <li key={index}><time>{hour.time}</time><CloudRain size={18} aria-hidden="true" /><strong>{hour.temperatureC === undefined ? "—" : Math.round(hour.temperatureC) + "°"}</strong></li>)}
+    </ul>
   </article>;
 }

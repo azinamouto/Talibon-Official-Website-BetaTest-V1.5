@@ -1,4 +1,5 @@
-import { Shield, Heart, Flame, Building, TriangleAlert, Truck } from "lucide-react";
+import { Shield, Heart, Flame, Building, TriangleAlert, Truck, Pause, Play } from "lucide-react";
+import { useState } from "react";
 import styles from "./EmergencyHotlines.module.css";
 
 const hotlines = [
@@ -11,16 +12,24 @@ const hotlines = [
 ];
 
 export default function EmergencyHotlines() {
+  const [paused, setPaused] = useState(false);
   return (
-    <section id="emergency" aria-label="Emergency hotlines" className={styles.bar}>
+    <section id="emergency" aria-label="Emergency hotlines" className={styles.bar} data-paused={paused}>
+      <div className={styles.viewport}>
       <div className={styles.list}>
+        {[false, true].map(copy => <div key={String(copy)} className={styles.group} aria-hidden={copy || undefined}>
         {hotlines.map(({ name, number, icon: Icon }) => (
-          <a key={name} href={`tel:${number.replace(/\D/g, "")}`} className={styles.hotline} aria-label={`Call ${name} at ${number}`}>
+          <a key={name} href={`tel:${number.replace(/\D/g, "")}`} className={styles.hotline} tabIndex={copy ? -1 : undefined} aria-label={`Call ${name} at ${number}`}>
             <Icon size={13} aria-hidden="true" />
             <span>{name}: {number}</span>
           </a>
         ))}
+        </div>)}
       </div>
+      </div>
+      <button type="button" className={styles.toggle} aria-label={paused ? 'Resume scrolling emergency contacts' : 'Pause scrolling emergency contacts'} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+        {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+      </button>
     </section>
   );
 }

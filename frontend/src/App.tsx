@@ -47,7 +47,7 @@ const ProfileView = lazy(() => import("./pages/about/ProfileView"));
 const HistoryView = lazy(() => import("./pages/about/HistoryView"));
 const MayorsView = lazy(() => import("./pages/about/MayorsView"));
 const DepartmentsView = lazy(() => import("./pages/about/DepartmentsView"));
-const BarangaysView = lazy(() => import("./pages/about/BarangaysView"));
+const BarangayProfilesPage = lazy(() => import("./pages/about/BarangayProfilesPage"));
 const DemographicsView = lazy(() => import("./pages/about/DemographicsView"));
 const LocationView = lazy(() => import("./pages/about/LocationView"));
 const VicinityView = lazy(() => import("./pages/about/VicinityView"));
@@ -57,7 +57,7 @@ const HymnView = lazy(() => import("./pages/about/HymnView"));
 const ExecutiveMandateView = lazy(() => import("./pages/executive/MandateView"));
 const VisionMissionView = lazy(() => import("./pages/executive/VisionMissionView"));
 const DirectoryView = lazy(() => import("./pages/executive/DirectoryView"));
-const GadImsView = lazy(() => import("./pages/executive/GadImsView"));
+const GadSddPage = lazy(() => import("./pages/gad-sdd/GadSddPage"));
 const LegislativeMandateView = lazy(() => import("./pages/legislative/MandateView"));
 const LegislativeStructureView = lazy(() => import("./pages/legislative/StructureView"));
 const InfrastructureView = lazy(() => import("./pages/transparency/InfrastructureView"));
@@ -65,11 +65,10 @@ const FinanceView = lazy(() => import("./pages/transparency/FinanceView"));
 const OrdersView = lazy(() => import("./pages/transparency/OrdersView"));
 const BudgetView = lazy(() => import("./pages/transparency/BudgetView"));
 const BiddingsView = lazy(() => import("./pages/transparency/BiddingsView"));
-const SpotsView = lazy(() => import("./pages/tourism/SpotsView"));
+const TouristSpotsPage = lazy(() => import("./pages/tourism/TouristSpotsPage"));
 const FestivitiesView = lazy(() => import("./pages/tourism/FestivitiesView"));
 const PublishedEvents = lazy(() => import('./components/PublishedEvents'));
 const DelicaciesView = lazy(() => import("./pages/tourism/DelicaciesView"));
-const GadImsHeader = lazy(() => import("./components/GadImsSystem").then(module => ({ default: module.GadImsHeader })));
 
 const router = createBrowserRouter(createRoutesFromElements(
   <Route element={<><ScrollToTop /><Outlet /></>}>
@@ -100,7 +99,7 @@ const router = createBrowserRouter(createRoutesFromElements(
                       <Route path="/about/history" element={<ContentPage standardLayout title="Brief History" fetchData={aboutApi.getHistory} renderContent={(data) => <HistoryView data={data} />} />} />
                       <Route path="/about/mayors" element={<ContentPage standardLayout title="List of Mayors" fetchData={aboutApi.getMayors} renderContent={(data) => <MayorsView data={data} />} />} />
                       <Route path="/about/departments" element={<ContentPage standardLayout title="Departments" fetchData={aboutApi.getDepartments} renderContent={(data) => <DepartmentsView data={data} />} />} />
-                      <Route path="/about/barangays" element={<ContentPage standardLayout pageHeader={<></>} title="Barangay Profiles" fetchData={aboutApi.getBarangays} renderContent={(data) => <BarangaysView data={data} />} />} />
+                      <Route path="/about/barangays" element={<BarangayProfilesPage />} />
                       <Route path="/about/demographics" element={<ContentPage standardLayout title="Demographics" fetchData={aboutApi.getDemographics} renderContent={(data) => <DemographicsView data={data} />} />} />
                       <Route path="/about/location" element={<ContentPage standardLayout title="Location" fetchData={aboutApi.getLocation} renderContent={(data) => <LocationView data={data} />} />} />
                       <Route path="/about/vicinity" element={<ContentPage standardLayout title="Vicinity Map" fetchData={aboutApi.getVicinityMap} renderContent={(data) => <VicinityView data={data} />} />} />
@@ -113,7 +112,8 @@ const router = createBrowserRouter(createRoutesFromElements(
                       <Route path="/executive/vision-mission" element={<ContentPage title="Vision & Mission" fetchData={executiveApi.getVisionMission} renderContent={(data) => <VisionMissionView data={data} />} />} />
                       <Route path="/executive/chart" element={<OrganizationalChartPage />} />
                       <Route path="/executive/directory" element={<div className={directoryStyles.page}><ContentPage standardLayout title="Directory of departments" fetchData={executiveApi.getDirectory} renderContent={(data) => <DirectoryView data={data} />} /></div>} />
-                      <Route path="/executive/gad-ims" element={<ContentPage standardLayout pageHeader={<GadImsHeader />} title="Talibon GAD-IMS" fetchData={executiveApi.getGadIms} renderContent={(data) => <GadImsView data={data} />} />} />
+                      <Route path="/gad-sdd" element={<GadSddPage />} />
+                      <Route path="/executive/gad-ims" element={<Navigate to="/gad-sdd" replace />} />
 
                       {/* Legislative */}
                       <Route path="/legislative/mandate" element={<ContentPage title="Legislative Mandate" fetchData={legislativeApi.getMandate} renderContent={(data) => <LegislativeMandateView data={data} />} />} />
@@ -137,7 +137,7 @@ const router = createBrowserRouter(createRoutesFromElements(
                       <Route path="/transparency/biddings" element={<ContentPage spacingLayout title="Biddings" fetchData={transparencyApi.getBiddings} renderContent={(data) => <BiddingsView data={data} />} />} />
 
                       {/* Tourism */}
-                      <Route path="/tourism/spots" element={<ContentPage spacingLayout title="Tourist Spots" fetchData={tourismApi.getSpots} renderContent={(data) => <><SpotsView data={data} /><PublishedCollections category="tourism" title="Tourism galleries" /></>} />} />
+                      <Route path="/tourism/spots" element={<TouristSpotsPage />} />
                       <Route path="/tourism/festivities" element={<ContentPage spacingLayout title="Festivities" fetchData={tourismApi.getFestivities} renderContent={(data) => <FestivitiesView data={data} />} />} />
                       <Route path="/tourism/delicacies" element={<ContentPage spacingLayout title="Local Delicacies" fetchData={tourismApi.getDelicacies} renderContent={(data) => <DelicaciesView data={data} />} />} />
 

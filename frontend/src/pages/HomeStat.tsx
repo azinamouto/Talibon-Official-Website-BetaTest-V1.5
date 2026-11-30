@@ -1,8 +1,10 @@
 ﻿import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./HomeSections.module.css";
+import { Link } from "react-router-dom";
 
-export default function HomeStat({ target, label, digits = 0, unit = "", icon, detail }: {
+export default function HomeStat({ target, label, digits = 0, unit = "", icon, detail, link }: {
   target: number | string; label: string; digits?: number; unit?: string; icon?: ReactNode; detail?: string;
+  link?: { to: string; label: string };
 }) {
   const card = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(target);
@@ -40,6 +42,7 @@ export default function HomeStat({ target, label, digits = 0, unit = "", icon, d
     minimumFractionDigits: digits, maximumFractionDigits: digits
   }) + unit;
   return <div className={styles.statCard} ref={card}>
+    {link && <Link className={styles.statLink} to={link.to}>{link.label}<span aria-hidden="true"> &rarr;</span></Link>}
     <span className={styles.statIcon} aria-hidden="true">{icon}</span>
     <div><strong className={styles.stat} aria-hidden="true">{format(value)}</strong>
     <span className="sr-only">{format(target)} </span><p>{label}</p>{detail && <small>{detail}</small>}</div>

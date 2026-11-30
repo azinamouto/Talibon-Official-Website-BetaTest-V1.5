@@ -1,8 +1,9 @@
 import layout from "../../styles/InnerPageLayout.module.css";
-import React, { useState, useEffect } from "react";
-import { MapPin, Clock, Phone, ExternalLink, X, Eye, ArrowLeft, Search, Compass, Sparkles } from "lucide-react";
-
-interface Spot {
+import React, { useState, useEffect, useRef } from "react";
+import { Link } from 'react-router-dom';
+import { MapPin, Clock, Phone, ExternalLink, X, Eye, ArrowLeft, ArrowRight, Search, Compass, Sparkles } from "lucide-react";
+import s from './SpotsView.module.css';
+export interface Spot {
   id: string;
   name: string;
   description?: string;
@@ -16,53 +17,55 @@ interface Spot {
   highlights?: string[];
 }
 
-interface SpotsViewProps {
-  data: Spot[];
+interface SpotsViewProps { data: Spot[]; loading?: boolean; error?: string | null; onRetry?: () => void }
+function SpotImage({ spot }: { spot: Spot }) {
+  const [failed, setFailed] = useState<string>();
+  return <div className={s.image}>
+    {spot.featured_image && spot.featured_image !== failed && <img src={spot.featured_image} alt={spot.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(spot.featured_image)} />}
+    {spot.category && <span className={s.tag}>{spot.category}</span>}
+  </div>;
 }
-
-export default function SpotsView({ data }: SpotsViewProps) {
+function publishedDate(spot: Spot) {
+  const value = Reflect.get(spot, 'created_at') || Reflect.get(spot, 'date') || Reflect.get(spot, 'updated_at');
+  const stamp = typeof value === 'string' ? Date.parse(value) : NaN;
+  return Number.isFinite(stamp) ? stamp : 0;
+}
+export default function SpotsView({ data, loading = false, error, onRetry }: SpotsViewProps) {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sort, setSort] = useState('az');
+  const search = useRef<HTMLInputElement>(null);
   const spots = Array.isArray(data) ? data : [];
-
-  // Scroll to top and listen for Escape key when spot is selected
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedSpot(null);
-      }
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedSpot(null);
+      const target = event.target as HTMLElement | null;
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || target?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]') || !search.current) return;
+      event.preventDefault(); search.current.focus();
     };
-    if (selectedSpot) {
-      window.addEventListener("keydown", handleKeyDown);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    window.addEventListener('keydown', keydown);
+    return () => window.removeEventListener('keydown', keydown);
+  }, []);
+  useEffect(() => {
+    if (selectedSpot) window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [selectedSpot]);
-
-  // Extract available categories dynamically
-  const categories = ["ALL", ...Array.from(new Set(spots.map(s => s.category).filter(Boolean) as string[]))];
-
-  // Filter spots by category and search query
-  const filteredSpots = spots.filter((spot) => {
-    const matchesCategory = selectedCategory === "ALL" || spot.category === selectedCategory;
-    const matchesSearch = searchQuery.trim() === "" ||
-      spot.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (spot.location && spot.location.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (spot.description && spot.description.toLowerCase().includes(searchQuery.toLowerCase()));
-
+  const categories = ['ALL', ...Array.from(new Set(spots.map(spot => spot.category).filter(Boolean) as string[]))];
+  const filteredSpots = spots.filter(spot => {
+    const matchesCategory = selectedCategory === 'ALL' || spot.category === selectedCategory;
+    const term = searchQuery.trim().toLowerCase();
+    const matchesSearch = !term || spot.name.toLowerCase().includes(term) || spot.location?.toLowerCase().includes(term) || spot.description?.toLowerCase().includes(term);
     return matchesCategory && matchesSearch;
-  });
-
+  }).sort((a,b) => sort === 'newest' ? publishedDate(b) - publishedDate(a) : a.name.localeCompare(b.name,'en'));
+  const reset = () => { setSearchQuery(''); setSelectedCategory('ALL'); search.current?.focus(); };
+  const nothingPublished = !loading && !error && spots.length === 0;
+  const sampleData = spots.some(spot => Reflect.get(spot,'is_sample') === true || Reflect.get(spot,'is_placeholder') === true);
   // If a spot is selected, render the detail page directly inline (full-width layout without dark modal backdrop)
   if (selectedSpot) {
     const formattedDescription = selectedSpot.description || '';
 
     return (
-      <div className={`${layout.flow} animate-fadeIn w-full`}>
+      <div className={`${s.view} ${s.detailRoot} ${layout.flow}`}>
         {/* Top Navigation & Breadcrumb Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <button
@@ -249,138 +252,31 @@ export default function SpotsView({ data }: SpotsViewProps) {
     );
   }
 
-  return (
-    <div className={layout.flow}>
-      {/* Search & Filter Header Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-        {/* Search Input */}
-        <div className="relative flex-1 max-w-md">
-          <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search destination, island, or spot..."
-            className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary transition-all text-slate-800 placeholder:text-slate-400 font-medium"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
-            >
-              <X size={14} />
-            </button>
-          )}
-        </div>
-
-        {/* Category Filter Pills */}
-        {categories.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                  selectedCategory === cat
-                    ? "bg-brand-primary text-white shadow-sm shadow-brand-primary/20 scale-[1.02]"
-                    : "bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200/80 border border-slate-200/60"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
+  return <div className={s.view}>
+    <div className={s.hero}><div className={`${s.container} ${s.heroGrid}`}>
+      <div>
+        <nav className={s.breadcrumb} aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><Link to="/#tourism">Tourism</Link><span aria-hidden="true"> / </span><span aria-current="page">Tourist Spots</span></nav>
+        <h1>Tourist Spots</h1><span className={s.badge}>Bohol's Seafood Capital</span>
+        <p className={s.intro}>Discover beaches, islands, and landmarks across Talibon. Browse places to visit and plan your next trip.</p>
+        <div className={s.search}><Search size={20} aria-hidden="true" /><label htmlFor="tourist-spots-query" className={s.srOnly}>Search tourist spots</label><input id="tourist-spots-query" ref={search} type="search" placeholder="Search tourist spots" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} /><kbd aria-hidden="true">/</kbd></div>
       </div>
-
-      {/* Grid of Tourist Spots */}
-      {filteredSpots.length === 0 ? (
-        <div className="civic-card p-12 text-center space-y-3 bg-white rounded-2xl border border-slate-200">
-          <Compass size={36} className="mx-auto text-slate-300" />
-          <p className="text-slate-600 font-semibold text-sm">
-            No tourist destinations match your filter criteria.
-          </p>
-          {(searchQuery || selectedCategory !== "ALL") && (
-            <button
-              onClick={() => { setSearchQuery(""); setSelectedCategory("ALL"); }}
-              className="text-xs font-bold text-brand-primary hover:underline cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className={layout.cards}>
-          {filteredSpots.map((spot: Spot, idx: number) => (
-            <div
-              key={`${spot.id}-${idx}`}
-              className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full overflow-hidden group"
-            >
-              <div className="aspect-[16/10] bg-slate-100 relative overflow-hidden">
-                <img
-                  src={spot.featured_image || undefined}
-                  alt={spot.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
-
-                {spot.category && (
-                  <span className="absolute top-3.5 left-3.5 bg-brand-primary/95 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md">
-                    {spot.category}
-                  </span>
-                )}
-
-                <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
-                  <h3 className="text-lg font-black font-display uppercase tracking-tight drop-shadow-xs line-clamp-1">
-                    {spot.name}
-                  </h3>
-                  {spot.location && (
-                    <div className="flex items-center gap-1.5 text-xs text-slate-200 font-medium">
-                      <MapPin size={13} className="text-sky-400 shrink-0" />
-                      <span className="truncate">{spot.location}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="p-5 flex flex-col flex-1 justify-between space-y-4">
-                <p className="text-slate-600 text-xs sm:text-sm font-normal leading-relaxed line-clamp-3">
-                  {spot.description && !spot.description.startsWith("SAMPLE")
-                    ? spot.description
-                    : `Discover ${spot.name}, a prominent tourist attraction in Talibon, Bohol known for its scenic views and rich coastal heritage.`
-                  }
-                </p>
-
-                <div className="pt-3 flex items-center justify-between border-t border-slate-100">
-                  <button
-                    onClick={() => setSelectedSpot(spot)}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-primary/10 hover:bg-brand-primary text-brand-primary hover:text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer group-hover:shadow-sm"
-                  >
-                    <Eye size={15} />
-                    <span>Explore Details</span>
-                  </button>
-
-                  {spot.google_maps_link && (
-                    <a
-                      href={spot.google_maps_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 text-slate-400 hover:text-brand-primary hover:bg-slate-100 rounded-full transition-colors"
-                      title="View on Google Maps"
-                    >
-                      <ExternalLink size={16} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* End of Tourist Spots List */}
-    </div>
-  );
+      <div className={s.illustration} aria-hidden="true"><div className={s.paper}>
+        <div className={s.paperHeader}><span>T</span>Municipality of Talibon</div><div className={s.paperBody}><span className={s.destination}>Destination</span><strong>Tourist Spots</strong><div className={s.paperImage}><MapPin size={32} fill="white" strokeWidth={1.5} /></div><i /><i /></div><div className={s.paperFooter}><span>Talibon, Bohol</span><span>Explore</span></div>
+      </div></div>
+    </div></div>
+    {!nothingPublished && <div className={s.toolbar}><div className={`${s.container} ${s.toolbarInner}`}>
+      <div className={s.filters} role="group" aria-label="Tourist spot categories">{categories.map(category => <button type="button" key={category} aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category === 'ALL' ? 'All spots' : category} <span>{category === 'ALL' ? spots.length : spots.filter(spot => spot.category === category).length}</span></button>)}</div>
+      <label className={s.sort}><span className={s.srOnly}>Sort tourist spots</span><select aria-label="Sort tourist spots" value={sort} onChange={event => setSort(event.target.value)}><option value="az">A to Z</option><option value="newest">Newest first</option></select></label>
+    </div></div>}
+    <div className={nothingPublished ? s.emptyBand : s.resultsBand}><div className={s.container}>
+      {loading ? <div role="status" aria-label="Loading tourist spots" className={s.grid}><span className={s.srOnly}>Loading tourist spots</span>{[0,1,2,3,4,5].map(index => <div key={index} className={s.skeleton} aria-hidden="true"><div /><div><span /><span /><span /></div></div>)}</div>
+        : error ? <section className={s.emptyPanel} role="alert"><h2>Tourist spots are temporarily unavailable</h2><p>{error}</p><button className={s.outline} type="button" onClick={onRetry}>Try again</button></section>
+        : nothingPublished ? <section className={s.emptyPanel} aria-labelledby="spots-empty-heading"><span className={s.iconTile}><Compass size={30} aria-hidden="true" /></span><h2 id="spots-empty-heading">No tourist spots published yet</h2><p>Beaches, islands, and landmarks will appear here once they are added. Check back soon.</p><Link className={s.outline} to="/#tourism">Back to Tourism</Link></section>
+        : <><p className={s.resultMeta} aria-live="polite" aria-atomic="true">{sampleData && <span className={s.sample}>Sample data</span>}Showing {filteredSpots.length} of {spots.length} spots</p>
+          {filteredSpots.length ? <div className={s.grid}>{filteredSpots.map(spot => <a key={spot.id} href="/tourism/spots" className={s.card} aria-label={spot.name} onClick={event => { if(event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); setSelectedSpot(spot); }}>
+            <SpotImage spot={spot} /><div className={s.cardBody}><h2>{spot.name}</h2>{spot.location && <p className={s.location}>{spot.location}</p>}{spot.description && <p className={s.description}>{spot.description}</p>}<span className={s.detailsLink}>View details <ArrowRight size={17} aria-hidden="true" /></span></div>
+          </a>)}</div> : <section className={s.emptyPanel} aria-labelledby="spots-no-matches"><span className={s.iconTile}><Search size={30} aria-hidden="true" /></span><h2 id="spots-no-matches">No spots match your search</h2><button className={s.outline} type="button" onClick={reset}>Clear filters</button></section>}
+        </>}
+    </div></div>
+  </div>;
 }
-

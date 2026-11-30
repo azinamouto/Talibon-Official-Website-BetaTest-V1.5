@@ -11,9 +11,9 @@ for (const width of [375, 1280]) {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     for (const [path, heading, endpoint] of [
-      ['profile', 'Brief Profile', 'about/profile'], ['history', 'Brief History', 'about/history'],
+      ['profile', 'Brief profile', 'about/profile'], ['history', 'Brief history', 'about/history'],
       ['mayors', 'List of Mayors', 'about/mayors'], ['departments', 'Departments', 'about/departments'],
-      ['barangays', 'Barangay Profiles', 'about/barangays'], ['demographics', 'Demographics', 'about/demographics'],
+      ['barangays', 'Barangay profiles', 'public-content/barangays?page=1&limit=100'], ['demographics', 'Demographics', 'about/demographics'],
       ['location', 'Location', 'about/location'], ['vicinity', 'Vicinity Map', 'about/vicinity-map'],
       ['industry', 'Industry', 'about/industry'], ['services', 'Government Services', 'services?limit=100'],
       ['hymn', 'Talibon Hymn', 'about/hymn'], ['seal', 'Official Seal', 'about/seal'],

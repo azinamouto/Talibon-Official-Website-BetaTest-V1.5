@@ -246,7 +246,12 @@
 }
 .home :global(#glance) header a { font-size: 14px; font-weight: 400; text-decoration: none; }
 .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.statCard { display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 124px; padding: 24px; border: 1px solid #e0e3e8; border-radius: 12px; background: #fff; }
+.statCard { position: relative; display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 124px; padding: 24px; border: 1px solid #e0e3e8; border-radius: 12px; background: #fff; }
+.home .statCard .statLink { position: absolute; top: 8px; right: 14px; display: inline-flex; align-items: center; gap: 3px; min-height: 24px; color: var(--blue); font-size: 12px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.home .statCard .statLink:hover { text-decoration: underline; }
+.home .statCard .statLink:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+.statCard:has(.statLink) { padding-top: 36px; }
+@media (max-width:768px) { .statCard:has(.statLink) { padding-top: 48px; } .home .statCard .statLink { min-height: 44px; top: 0; } }
 .statIcon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 10px; background: #f8f9fa; color: var(--blue); }
 .statCard > div { min-width: 0; }
 .statCard .stat { color: var(--blue); font-size: 24px; line-height: 1.25; white-space: nowrap; }

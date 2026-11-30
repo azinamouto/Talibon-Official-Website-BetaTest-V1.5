@@ -21,7 +21,7 @@ for (const width of [375, 768, 1280, 1920]) test(`About container and mayoral er
   for(const path of ['profile','seal','history','demographics','location','vicinity','industry','services','hymn','departments','barangays']) {
     // Wait for lazy route chunks and the mocked API before measuring the page.
     await page.goto(`/about/${path}`, { waitUntil: 'networkidle' });
-    const heading = page.locator('main h1');
+    const heading = page.getByRole('main').getByRole('heading',{level:1});
     await expect(heading).toBeVisible();
     await expect(page.getByRole('status', { name:'Loading content' })).toHaveCount(0);
     // Lazy content can suspend the route after its loading skeleton disappears.
@@ -31,7 +31,7 @@ for (const width of [375, 768, 1280, 1920]) test(`About container and mayoral er
       expect(r).not.toBeNull();
       const headerBottom = await page.locator('header').first().evaluate(el => el.getBoundingClientRect().bottom);
       expect(r!.y).toBeGreaterThan(headerBottom);
-      expect(Math.round(r!.x)).toBe(width <= 768 ? 16 : 24);
+      if(!['profile','history','barangays'].includes(path)) expect(Math.round(r!.x)).toBe(width <= 768 ? 16 : 24);
     }).toPass({ timeout: 5000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if(path==='profile') {
@@ -42,7 +42,7 @@ for (const width of [375, 768, 1280, 1920]) test(`About container and mayoral er
   }
   await page.goto('/executive/directory');
   await expect(page.locator('main article')).toHaveCount(19);
-  expect(Math.round((await page.locator('main h1').boundingBox())!.x)).toBe(width <= 768 ? 16 : 24);
+  expect(Math.round((await page.getByRole('main').getByRole('heading',{level:1}).boundingBox())!.x)).toBe(width <= 768 ? 16 : 24);
   await page.goto('/about/mayors');
   const eras = page.locator('main section[aria-labelledby]');
   await expect(eras).toHaveCount(mayors.length, { timeout: 15000 });

@@ -1,0 +1,92 @@
+/* This shell adjustment applies only while Brief history is mounted. */
+:global(#root) main:has(.history) { padding: max(0px,calc(var(--navbar-height-mobile) - 125px)) 0 0; overflow: clip; background: #fff; }
+:global(#root) main:has(.history) > div { max-width: none; padding: 0; }
+:global(#root) main:has(.history) > div > div { transform: none !important; opacity: 1 !important; }
+:global(#root) main:has(.history) > div > div > div:first-child { display: none; }
+.history { --blue: #0032a0; --navy: #001f6b; --tint: #eef3fc; --ink: #111; --muted: #5b6472; --line: #e3e6ee; --history-header-height: var(--navbar-height-mobile); --history-subnav-height: 70px; --history-chips-height: 66px; font: 400 17px/1.65 Inter,sans-serif; background: #fff; color: var(--ink); }
+.history *, .history *::before, .history *::after { box-sizing: border-box; }
+.history .container { width: min(100%,1168px); margin-inline: auto; padding-inline: 24px; }
+.history p { margin: 0; max-inline-size: none; }
+.history :is(h1,h2,h3) { font-family: Inter,sans-serif; text-transform: none; letter-spacing: normal; }
+.history a { text-decoration: none; color: inherit; }
+.history :is(a,[tabindex]):focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.history .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.hero { padding: 52px 0 60px; color: #fff; background: var(--navy) radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px); background-size: 24px 24px; }
+.hero .container > * { animation: fadeUp 600ms both; }
+.hero .breadcrumb { font-size: 14px; color: rgba(255,255,255,.8); }
+.hero h1 { margin: 16px 0; color: #fff; font-size: clamp(36px,5vw,54px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; animation-delay: 70ms; }
+.hero .intro { max-width: 56ch; font-size: 19px; color: rgba(255,255,255,.92); animation-delay: 140ms; }
+.hero .byline { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.75); animation-delay: 210ms; }
+.hero a:focus-visible { outline-color: #fff; }
+.subnav { position: sticky; top: var(--history-header-height); z-index: 30; border-bottom: 1px solid var(--line); background: #fff; }
+.navInner { display: flex; gap: 6px; width: min(100%,1168px); margin-inline: auto; padding: 12px 24px; overflow-x: auto; scrollbar-width: thin; }
+.navInner a { flex: none; padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.navInner a:hover { background: var(--tint); color: var(--blue); }
+.navInner a[aria-current="page"] { background: var(--blue); color: #fff; }
+.navInner a[aria-current="page"]:focus-visible, .yearNav a[aria-current="true"]:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
+.band { padding: 72px 0; }
+/* Specificity keeps this page's requested scale above the shared compact rules. */
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) h2 { margin: 0; color: inherit; font-size: clamp(28px,3vw,36px) !important; font-weight: 700 !important; line-height: 1.25 !important; }
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) h3 { margin: 0; color: inherit; font-size: 21px !important; font-weight: 700 !important; line-height: 1.4 !important; }
+.history .lead { margin: 10px 0 34px; font-size: 17px; color: var(--muted); }
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) .card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--history-card-bg,#fff); }
+.card p { color: var(--muted); font-size: 15px; }
+.facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.number { display: block; color: var(--blue); font-size: clamp(32px,4vw,44px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; margin-bottom: 6px; }
+.name { font-size: clamp(22px,2.6vw,28px); line-height: 1.5; padding-top: 7px; margin-bottom: 12px; }
+.tint { background: var(--tint) radial-gradient(rgba(0,50,160,.14) 1px,transparent 1px); background-size: 22px 22px; }
+.yearNav { position: sticky; top: calc(var(--history-header-height) + var(--history-subnav-height) + 8px); z-index: 20; display: flex; gap: 6px; width: max-content; max-width: 100%; padding: 10px 12px; margin-bottom: 40px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); overflow-x: auto; scrollbar-width: thin; }
+.yearNav a { display: flex; align-items: center; justify-content: center; flex: none; min-height: 40px; padding: 6px 16px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--muted); }
+.yearNav a:hover { background: var(--tint); color: var(--blue); }
+.yearNav a[aria-current="true"] { background: var(--blue); color: #fff; }
+.timeline { position: relative; margin: 0; padding: 0; list-style: none; isolation: isolate; }
+.timeline::before, .timeline::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 1.5px); width: 3px; border-radius: 999px; background: #cfd9ee; z-index: -1; }
+.timeline::after { background: var(--blue); transform: scaleY(var(--timeline-progress,0)); transform-origin: top; }
+.milestone { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); align-items: center; min-height: 150px; margin-bottom: 20px; padding: 16px 0; scroll-margin-top: calc(var(--history-header-height) + var(--history-subnav-height) + var(--history-chips-height) + 32px); }
+.milestone:last-child { margin-bottom: 0; }
+.milestoneHeading { grid-column: 1; grid-row: 1; text-align: right; padding-right: 14px; }
+.year { display: block; color: #9fb2dc; font-size: clamp(36px,4.6vw,52px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; transition: color 400ms; }
+.milestone[data-reached="true"] .year { color: var(--blue); }
+.dot { grid-column: 2; grid-row: 1; justify-self: center; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #9fb2dc; background: #fff; }
+.milestone[data-reached="true"] .dot { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 6px rgba(0,50,160,.18); }
+.storyCard { grid-column: 3; grid-row: 1; margin-left: 14px; transition: transform 200ms,box-shadow 200ms,opacity 600ms,translate 600ms; }
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) .storyCard { padding: 22px 24px; border-radius: 14px; }
+.storyCard p { color: var(--ink); font-size: 17px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.storyCard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(17,24,39,.14); }
+.milestone[data-side="right"] .milestoneHeading { grid-column: 3; text-align: left; padding: 0 0 0 14px; }
+:global(#root) main .history .milestone[data-side="right"] .storyCard { grid-column: 1; margin: 0 14px 0 0; }
+.milestoneHeading, .milestone .storyCard { opacity: 1; transition: opacity 600ms,translate 600ms; }
+.milestone[data-visible="false"] .milestoneHeading, .milestone[data-visible="false"] .storyCard { opacity: 0; translate: -28px 0; }
+.milestone[data-side="right"][data-visible="false"] .milestoneHeading, .milestone[data-side="right"][data-visible="false"] .storyCard { translate: 28px 0; }
+.history [data-reveal]:not(.milestone) { transition: opacity 600ms,translate 600ms; }
+.history [data-reveal][data-visible="false"]:not(.milestone) { opacity: 0; translate: 0 20px; }
+.leaders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.leader { transition: color 200ms,background 200ms; }
+.avatar { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 50%; background: var(--tint); color: var(--blue); font-size: 18px; font-weight: 700; }
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) .leader h3 { font-size: 20px !important; margin-bottom: 8px; }
+:global(#root) main .history .leader:hover { --history-card-bg: var(--blue); color: #fff; }.leader:hover p { color: #fff; }
+.history .mayorsLink { display: inline-block; margin-top: 24px; color: var(--blue); font-size: 17px; font-weight: 600; }.mayorsLink:hover { text-decoration: underline; }
+.explore { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.exploreLink { display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: color 200ms,background 200ms; }
+:global(#root) main .history:not(:global(#home)):not(:global(#weather)):not(:global(#emergency)) .exploreLink h3 { font-size: 18px !important; margin-bottom: 4px; }
+.exploreLink svg { flex: none; color: var(--blue); transition: transform 200ms; }
+:global(#root) main .history .exploreLink:hover { --history-card-bg: var(--blue); color: #fff; }.exploreLink:hover :is(p,svg) { color: #fff; }.exploreLink:hover svg { transform: translateX(4px); }
+.exploreLink:hover:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
+.empty { color: var(--muted); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1024px) { :global(#root) main:has(.history) { padding-top: max(0px,calc(var(--navbar-height-desktop) - 142px)); } }
+@media (max-width: 899px) { .facts,.leaders,.explore { grid-template-columns: 1fr; }.band { padding-block: 52px; } }
+@media (max-width: 759px) {
+  .timeline::before,.timeline::after { left: 8.5px; }
+  .milestone { grid-template-columns: 20px minmax(0,1fr); gap: 0 18px; padding-block: 16px; }
+  .dot { grid-column: 1; grid-row: 1; align-self: start; margin-top: 14px; }
+  .milestone .milestoneHeading,.milestone[data-side="right"] .milestoneHeading { grid-column: 2; grid-row: 1; text-align: left; padding: 0; }
+  :global(#root) main .history .milestone .storyCard, :global(#root) main .history .milestone[data-side="right"] .storyCard { grid-column: 2; grid-row: 2; margin: 12px 0 0; }
+  .milestone[data-visible="false"] .milestoneHeading,.milestone[data-visible="false"] .storyCard,.milestone[data-side="right"][data-visible="false"] .milestoneHeading,.milestone[data-side="right"][data-visible="false"] .storyCard { translate: 0 16px; }
+}
+@media (max-width: 559px) { .history .container { padding-inline: 20px; }.hero { padding: 44px 0 48px; }.yearNav a { padding-inline: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .history *,.history *::before,.history *::after { animation: none !important; transition: none !important; }
+  .history [data-reveal][data-visible="false"],.history .milestone[data-visible="false"] .milestoneHeading,.history .milestone[data-visible="false"] .storyCard { opacity: 1; translate: none; }
+  .history .storyCard:hover,.history .exploreLink:hover svg { transform: none; }
+}

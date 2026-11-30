@@ -1,13 +1,12 @@
 import PublishedAttachments from '../components/PublishedAttachments';
-import ReportingChart, { validReportingChart } from '../components/ReportingChart';
+import { validReportingChart } from '../components/ReportingChart';
 import type { OfficialEntry } from '../components/admin/OfficialEditor';
 import type { PublicAttachment } from '../services/publicApi';
-import sectionTheme from "../styles/SectionTheme.module.css";
-import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { User, Users, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Users } from 'lucide-react';
 import { executiveApi } from '../services/api';
-
+import s from './OrganizationalChartPage.module.css';
 interface Official {
   name: string;
   role: string;
@@ -63,12 +62,61 @@ const DEPARTMENT_LOGOS: Record<string, string> = {
   "Municipal Tourism Office": "https://talibon.gov.ph/wp-content/uploads/2022/01/Tourism-Office.png",
 };
 
-const OrganizationalChartPage: React.FC = () => {
+type DisplayNode = Official & { id: string; office?: string; children: DisplayNode[] };
+function structure(data: OrganizationalChart): DisplayNode[] {
+  if (data.nodes) {
+    const entries = new Map(data.nodes.map(node => [node.id, { id: node.id, name: node.name, role: node.role, office: node.office, image_url: node.image_url, children: [] } as DisplayNode]));
+    const roots: DisplayNode[] = [];
+    data.nodes.forEach(node => { const entry = entries.get(node.id)!; if (node.reportsTo) entries.get(node.reportsTo)!.children.push(entry); else roots.push(entry); });
+    return roots;
+  }
+  // Legacy records do not identify individual parents for the two office arrays.
+  // Keep every supplied office under the executive without inventing those links.
+  return [{ ...data.mayor, id: 'legacy-executive', children: [...data.level2, ...data.departments].map((office, index) => ({ ...office, id: `legacy-office-${index}`, children: [] })) }];
+}
+function Avatar({ node, root = false }: { node: DisplayNode; root?: boolean }) {
+  const [failed, setFailed] = useState<string>();
+  const source = node.image_url || (!root ? DEPARTMENT_LOGOS[node.role] : undefined);
+  const initials = (node.name.trim() || node.role.trim()).split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
+  return <span className={`${s.avatar} ${root ? s.rootAvatar : ''}`}>
+    {source && source !== failed ? <img src={source} alt={node.image_url ? `${node.name} portrait` : `${node.role} logo`} referrerPolicy="no-referrer" loading="lazy" onError={() => setFailed(source)} /> : <span aria-hidden="true">{initials || <Users size={23} />}</span>}
+  </span>;
+}
+function OfficeIdentity({ node, root = false }: { node: DisplayNode; root?: boolean }) {
+  return <><Avatar node={node} root={root} /><h3>{root ? node.role : node.office || node.role}</h3>{node.office && node.office !== node.role && <p className={s.position}>{root ? node.office : node.role}</p>}<p className={s.person}>{node.name}</p></>;
+}
+function SubUnits({ entries }: { entries: DisplayNode[] }) {
+  return <ul className={s.subunits}>{entries.map(entry => <li key={entry.id}>
+    <div className={s.subunit}><Avatar node={entry} /><div><strong>{entry.office || entry.role}</strong>{entry.office && entry.office !== entry.role && <span>{entry.role}</span>}<span>{entry.name}</span></div></div>
+    {entry.children.length > 0 && <SubUnits entries={entry.children} />}
+  </li>)}</ul>;
+}
+function ChartTree({ roots }: { roots: DisplayNode[] }) {
+  return <ul className={s.tree} aria-label="Organizational reporting relationships">{roots.map(root => <li key={root.id} className={s.rootBranch}>
+    <article className={s.rootNode} data-has-children={root.children.length > 0}><OfficeIdentity node={root} root /></article>
+    {root.children.length > 0 && <ul className={s.branches}>{root.children.map(child => <li key={child.id}>
+      <article className={s.officeNode}><OfficeIdentity node={child} />{child.children.length > 0 && <SubUnits entries={child.children} />}</article>
+    </li>)}</ul>}
+  </li>)}</ul>;
+}
+function ChartSkeleton() {
+  return <div role="status" aria-label="Loading organizational chart" className={s.chartScroll}>
+    <span className={s.srOnly}>Loading organizational chart</span>
+    <div className={s.skeletonTree} aria-hidden="true"><div className={`${s.skeleton} ${s.skeletonRoot}`}><span /><i /><i /></div><div className={s.skeletonBranches}>{[0, 1, 2, 3, 4].map(index => <div className={s.skeleton} key={index}><span /><i /><i /><i /></div>)}</div></div>
+  </div>;
+}
+function chartDocument(data: OrganizationalChart | null) {
+  return data?.attachments?.find(attachment => {
+    if (attachment.kind !== 'document' || !attachment.download_url.trim() || attachment.download_url.trim() === '#') return false;
+    try { return ['http:', 'https:'].includes(new URL(attachment.download_url, window.location.origin).protocol); } catch { return false; }
+  });
+}
+
+const OrganizationalChartPage = () => {
   const [data, setData] = useState<OrganizationalChart | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -88,153 +136,27 @@ const OrganizationalChartPage: React.FC = () => {
     return () => controller.abort();
   }, [attempt]);
 
-  if (loading) {
-    return (
-      <div className={`${sectionTheme.section} pb-20 flex items-center justify-center min-h-screen bg-brand-bg`}>
-        <Loader2 className="w-12 h-12 text-brand-primary animate-spin" />
+  const roots = data ? structure(data) : [];
+  const document = chartDocument(data);
+  const sample = !!data && (Reflect.get(data, 'is_sample') === true || Reflect.get(data, 'is_placeholder') === true);
+  return <main className={s.page}>
+    <div className={s.hero}><div className={`${s.container} ${s.heroGrid}`}>
+      <div>
+        <nav className={s.breadcrumb} aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><span>About</span><span aria-hidden="true"> / </span><span aria-current="page">Organizational Chart</span></nav>
+        <h1>Organizational Chart</h1><span className={s.badge}>Municipal Government of Talibon</span>
+        <p className={s.intro}>See how the Municipal Government is organized, from the Local Chief Executive to each office and department that serves the community.</p>
+        {document ? <a className={s.download} href={document.download_url} target="_blank" rel="noopener noreferrer" aria-label="Download chart (PDF), opens in a new tab">Download chart (PDF) <ArrowUpRight size={17} aria-hidden="true" /></a> : !data && <button type="button" className={s.download} disabled aria-disabled="true">Chart coming soon</button>}
       </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className={`${sectionTheme.section} pb-20 px-4 max-w-7xl mx-auto min-h-screen bg-brand-bg pt-6`}>
-        <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-2xl font-bold">
-          {error}
-        </div>
-        <button className="mt-4 underline" onClick={() => setAttempt(value => value + 1)}>Retry</button>
-      </div>
-    );
-  }
-
-  if (!data) {
-    return (
-      <div className={`${sectionTheme.section} pb-20 px-4 max-w-7xl mx-auto min-h-screen bg-brand-bg pt-6 flex flex-col items-center justify-center text-center`}>
-        <Users className="w-16 h-16 text-brand-muted/30 mb-4" />
-        <h2 className="text-2xl font-bold text-brand-text mb-2">Structure Not Found</h2>
-        <p className="text-brand-muted max-w-md">The organizational chart is currently being updated. Please check back later.</p>
-      </div>
-    );
-  }
-
-  if(data.nodes)return <div className={`${sectionTheme.section} ${sectionTheme.headerClearance} pb-12 px-4 md:px-6 max-w-6xl mx-auto min-h-screen bg-brand-bg`}><h1 className="text-2xl font-bold">Organizational Chart</h1><ReportingChart nodes={data.nodes}/><PublishedAttachments attachments={data.attachments}/></div>;
-  return (
-    <div className={`${sectionTheme.section} ${sectionTheme.headerClearance} pb-12 px-4 md:px-6 max-w-6xl mx-auto min-h-screen bg-brand-bg relative overflow-hidden`}>
-      <div className="relative z-10">
-        <div className="mb-6 text-center">
-          <span className="section-label">Executive Structure</span>
-          <h1 className="text-2xl sm:text-3xl font-black text-brand-text font-display uppercase tracking-tight">
-            Organizational Chart
-          </h1>
-          <p className="text-xs sm:text-sm text-brand-muted font-medium max-w-xl mx-auto mt-1 leading-relaxed">
-            Administrative hierarchy of the Municipality of Talibon showcasing executive leadership and departmental offices.
-          </p>
-        </div>
-
-        <PublishedAttachments attachments={data.attachments} />
-        <div className="flex flex-col items-center space-y-4 py-2">
-          {/* Level 1: Mayor */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center"
-          >
-            <div className="p-4 sm:p-5 bg-brand-primary text-white rounded-2xl shadow-lg text-center min-w-[260px] sm:min-w-[300px] relative flex flex-col items-center border border-brand-primary/30">
-              {data.mayor.image_url && (
-                <div className="w-16 h-16 rounded-full border-2 border-white/30 overflow-hidden mb-2 bg-white/10 flex items-center justify-center">
-                  <img 
-                    src={data.mayor.image_url} 
-                    alt={`${data.mayor.name} Portrait`} 
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-              )}
-              <h3 className="text-lg sm:text-xl font-bold mb-0.5 font-display uppercase tracking-tight">{data.mayor.name}</h3>
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/80">{data.mayor.role}</p>
-            </div>
-            <div className="w-px h-6 bg-brand-border" />
-          </motion.div>
-
-          {/* Level 2: Vice Mayor & SB */}
-          <div className="w-full max-w-3xl relative">
-            {/* Horizontal connector bar */}
-            <div className="hidden sm:block absolute top-0 left-12 right-12 h-px bg-brand-border" />
-            
-            <div className={`grid grid-cols-1 sm:grid-cols-${Math.min(data.level2.length, 3)} gap-3 pt-4 sm:pt-6`}>
-              {data.level2.map((item: any, idx: number) => (
-                <motion.div 
-                  key={`${item.role}-${idx}`}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + idx * 0.05 }}
-                  className="flex flex-col items-center relative"
-                >
-                  {/* Vertical connector up to horizontal line */}
-                  <div className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-px h-6 bg-brand-border -translate-y-6" />
-                  
-                  <div className="p-3.5 bg-brand-surface text-brand-text rounded-xl text-center w-full border border-brand-border hover:border-brand-primary/30 transition-all flex flex-col items-center justify-center shadow-xs">
-                    {item.image_url && (
-                      <div className="w-12 h-12 rounded-full border border-brand-border overflow-hidden mb-2 bg-brand-surface/50 flex items-center justify-center">
-                        <img 
-                          src={item.image_url} 
-                          alt={`${item.name} Portrait`} 
-                          className="w-full h-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                    )}
-                    <h4 className="text-xs sm:text-sm font-bold mb-0.5 font-display uppercase tracking-tight">{item.name}</h4>
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-brand-primary">{item.role}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="w-px h-6 bg-brand-border hidden sm:block" />
-
-          {/* Level 3: Departments */}
-          <div className="w-full relative">
-            {/* Horizontal connector for departments */}
-            <div className="hidden sm:block absolute top-0 left-8 right-8 h-px bg-brand-border" />
-            
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pt-4 sm:pt-6">
-              {data.departments.map((dept: any, idx: number) => (
-                <motion.div 
-                  key={`${dept.role}-${idx}`}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + idx * 0.03 }}
-                  className="flex flex-col items-center relative"
-                >
-                  {/* Vertical connector to horizontal line */}
-                  <div className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-px h-6 bg-brand-border -translate-y-6" />
-                  
-                  <div className="p-3 bg-white border border-brand-border rounded-xl hover:shadow-md hover:border-brand-primary/30 transition-all text-center w-full group h-full flex flex-col items-center justify-center">
-                    <div className="w-8 h-8 bg-brand-surface rounded-lg mx-auto mb-2 flex items-center justify-center overflow-hidden shrink-0">
-                      {dept.image_url || DEPARTMENT_LOGOS[dept.role] ? (
-                        <img 
-                          src={dept.image_url || DEPARTMENT_LOGOS[dept.role]} 
-                          alt={`${dept.role} Logo`} 
-                          className={`w-full h-full ${dept.image_url ? 'object-cover' : 'object-contain p-1.5'}`}
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : (
-                        <User className="w-4 h-4 text-brand-muted/40" />
-                      )}
-                    </div>
-                    <h5 className="text-xs font-bold text-brand-text mb-0.5 leading-tight font-display uppercase tracking-tight">{dept.name}</h5>
-                    <p className="text-[8.5px] font-bold uppercase tracking-wider text-brand-muted">{dept.role}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+      <div className={s.illustration} aria-hidden="true"><div className={s.paper}>
+        <div className={s.paperHeader}><span>T</span>Municipality of Talibon</div><div className={s.paperBody}><span className={s.structureLabel}>Structure</span><strong>Organizational Chart</strong><div className={s.miniTree}><span className={s.miniRoot} /><div><span /><span /><span /></div></div></div><div className={s.paperFooter}><span>Official structure</span><span>Updated</span></div>
+      </div></div>
+    </div></div>
+    <div className={s.sectionHeading}><div className={s.container}><h2 id="municipal-offices-heading">Municipal offices</h2><p>The Local Chief Executive and the offices that deliver municipal services.</p>{sample && <span className={s.sample}>Sample data</span>}</div></div>
+    {loading ? <div className={s.chartBand}><div className={s.container}><ChartSkeleton /></div></div> : error ? <div className={s.emptyBand}><div className={s.container}><div className={s.emptyPanel} role="alert"><span className={s.iconTile}><Users size={30} aria-hidden="true" /></span><h2>Organizational chart unavailable</h2><p>{error}</p><button className={s.outline} type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button></div></div></div> : !data ? <div className={s.emptyBand}><div className={s.container}><section className={s.emptyPanel} aria-labelledby="chart-unpublished-heading"><span className={s.iconTile}><Users size={30} aria-hidden="true" /></span><h2 id="chart-unpublished-heading">Organizational chart not published yet</h2><p>The municipal structure is currently being updated. Please check back later.</p><Link className={s.outline} to="/">Back to home</Link></section></div></div> : <section className={s.chartBand} aria-labelledby="municipal-offices-heading"><div className={s.container}>
+      <div className={s.chartScroll} role="region" aria-label="Organizational chart. Scroll horizontally to explore all offices." tabIndex={0}><ChartTree roots={roots} /></div>
+      <div className={s.legend}><span><i className={s.executiveSwatch} aria-hidden="true" />Chief Executive</span><span><i className={s.officeSwatch} aria-hidden="true" />Office / Department</span><span className={s.mobileHint}>Scroll sideways on small screens <span aria-hidden="true">&rarr;</span></span></div>
+    </div></section>}
+    {!!data?.attachments?.length && <div className={`${s.container} ${s.attachments}`}><PublishedAttachments attachments={data.attachments} /></div>}
+  </main>;
 };
-
 export default OrganizationalChartPage;

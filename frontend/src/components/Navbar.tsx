@@ -107,7 +107,7 @@ export default function Navbar() {
       ])
     },
     { name: "BARANGAY PROFILES", href: "/about/barangays" },
-    { name: "GAD-IMS", href: "/executive/gad-ims" },
+    { name: "GAD-SDD", href: "/gad-sdd" },
     { name: "DOWNLOADABLES", href: "/downloads" },
     { 
       name: t('tourism'), 

@@ -9,8 +9,8 @@ const mayors=JSON.parse(readFileSync(resolve('test/fixtures/about-mayors.json'),
 const baseline=process.env.TALWEB_PROFILE_BASELINE==='1';
 const artifacts=resolve('node_modules/.cache/profile-review');
 // Barangay Profiles now has its own intentional redesign and responsive tests.
-const unchanged=['history','seal','demographics','location','industry','services','hymn','mayors','vicinity','departments'];
-for(const width of [375,768,1024,1280,1920]) test(`profile sidebar and unchanged About pages at ${width}px`,async({page,context})=>{
+const unchanged=['seal','demographics','location','industry','services','hymn','mayors','vicinity','departments'];
+for(const width of [375,768,1024,1280,1920]) test(`profile navigation and unchanged About pages at ${width}px`,async({page,context})=>{
   test.setTimeout(180000);
   await page.setViewportSize({width,height:1000});
   await page.clock.setFixedTime(new Date('2026-11-06T06:00:00Z'));
@@ -31,7 +31,7 @@ for(const width of [375,768,1024,1280,1920]) test(`profile sidebar and unchanged
     await page.goto(`/about/${path}`);
     await page.addStyleTag({content:'html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}[style*="opacity"]{opacity:1!important}[style*="transform"]{transform:none!important}'});
     await expect(page.getByRole('status',{name:'Loading content',exact:true})).toHaveCount(0);
-    await page.locator('#main-content h1').waitFor();
+    await page.getByRole('main').getByRole('heading',{level:1}).waitFor();
     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>(img as HTMLImageElement).decode().catch(()=>{}))));
     const buffer=await page.screenshot({animations:'disabled'});
     const file=resolve(artifacts,`before-${path}-${width}.png`);
@@ -58,15 +58,11 @@ for(const width of [375,768,1024,1280,1920]) test(`profile sidebar and unchanged
       expect(await article.locator('p').allTextContents()).toEqual(blocks);
       await expect(article.locator('h2,h3')).toHaveCount(0);
       await expect(page.getByRole('navigation',{name:'On this page'})).toHaveCount(0);
-      const sidebar=page.getByRole('complementary',{name:'About Talibon'});
-      await expect(sidebar).toBeVisible();
-      const links=sidebar.getByRole('link');await expect(links).toHaveCount(10);
+      const navigation=page.getByRole('navigation',{name:'About Talibon',exact:true});
+      await expect(navigation).toBeVisible();
+      const links=navigation.getByRole('link');await expect(links).toHaveCount(10);
       await expect(links.first()).toHaveAttribute('aria-current','page');
-      const p=await article.boundingBox(),s=await sidebar.boundingBox();
-      if(width>=1024){expect(s!.width).toBe(320);expect(s!.x).toBeGreaterThan(p!.x+p!.width);}
-      else {expect(s!.y).toBeGreaterThan(p!.y+p!.height);expect(Math.round(s!.width)).toBe(width-(width<=768?32:48));}
       await links.first().focus();await expect(links.first()).toHaveCSS('outline-style','solid');
-      if(width>=1024){await page.evaluate(()=>scrollTo(0,1000));const sticky=await sidebar.boundingBox();const headerBottom=await page.locator('header').first().evaluate(el=>el.getBoundingClientRect().bottom);expect(sticky!.y).toBeGreaterThanOrEqual(headerBottom);expect(sticky!.y).toBeLessThan(300);}
       await page.evaluate(()=>scrollTo(0,0));
       await page.screenshot({path:resolve(artifacts,`after-profile-${width}.png`)});
     }

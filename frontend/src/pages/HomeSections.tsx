@@ -3,6 +3,7 @@ import { Mail, Phone, Users, MapPin, Ruler } from "lucide-react";
 import HomeScrollControls from "./HomeScrollControls";
 import HomeWeatherCard from "./HomeWeatherCard";
 import HomeMayorSection from "./HomeMayorSection";
+import HomeGadSdd from "./HomeGadSdd";
 import { Link } from "react-router-dom";
 import HomeStat from "./HomeStat";
 import HomeEServices from "./HomeEServices";
@@ -38,12 +39,13 @@ export default function HomeSections() {
   const bands = useRef<HTMLDivElement>(null);
   return <div id={s.bands} className={s.home} ref={bands}>
     <HomeMayorSection />
+    <HomeGadSdd />
     <HomeEServices />
     <Band id="glance" title="Talibon in numbers">
       <div className={s.stats}>
         <HomeStat target={71450} label="Population" detail="2024 Census" icon={<Users size={22} />} />
-        <HomeStat target={25} label="Barangays" detail="Administrative Units" icon={<MapPin size={22} />} />
-        <HomeStat target={140.46} label="Land Area" detail="Total Municipal Area" icon={<Ruler size={22} />} digits={2} unit=" km²" />
+        <HomeStat target={25} label="Barangays" detail="Administrative Units" icon={<MapPin size={22} />} link={{ to: '/about/barangays', label: 'View barangay' }} />
+        <HomeStat target={140.46} label="Land Area" detail="Total Municipal Area" icon={<Ruler size={22} />} link={{ to: '/about/vicinity', label: 'View land area' }} digits={2} unit=" km²" />
       </div>
     </Band>
     <Band id="weather" title="Weather and map of Talibon">

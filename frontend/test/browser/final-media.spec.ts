@@ -15,8 +15,8 @@ for (const width of [375, 1280]) test(`published documents and photo gallery at 
   await page.goto('/downloads');
   await expect(page.getByText('Published test document')).toBeVisible();
   await expect(page.getByText('Library test document')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Download File' })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'Download File' })).toHaveAttribute('href','/api/media/doc-test/download');
+  await expect(page.getByRole('link', { name: 'Download Published test document' })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Download Published test document' })).toHaveAttribute('href','/api/media/doc-test/download');
   await expect(page.getByRole('img', { name: 'Test image' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
@@ -38,7 +38,7 @@ test('malformed municipal listings show recoverable errors without replacing pub
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await page.route('**/api/media?**', route => route.fulfill({ json: { data: [], hasMore: false } }));
   for (const [path, heading, section] of [
-    ['/downloads', 'DOWNLOADABLES', 'Photo collections'],
+    ['/downloads', 'Downloadables', 'Photo collections'],
     ['/transparency/disclosure', 'Full Disclosure', 'Full Disclosure Policy publications'],
   ]) {
     // A successful HTTP response still needs the municipal listing envelope.

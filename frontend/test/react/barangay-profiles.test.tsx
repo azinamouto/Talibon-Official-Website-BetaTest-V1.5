@@ -1,63 +1,59 @@
-import {fireEvent,render,screen,within} from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {expect,it} from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, expect, it, vi } from 'vitest';
 import BarangaysView from '../../src/pages/about/BarangaysView';
-import BarangayLogo from '../../src/components/BarangayLogo';
-
-it.each(['Zamora','Burgos','Suba','San Pedro','San Jose','San Isidro','San Carlos',
-  'San Agustin','Sag','Rizal','Poblacion','Nocnocan','Mahanay','Magsaysay',
-  'Calituban','Busalian','Balintawak','Bagacay'])('shows the supplied seal for %s', name=>{
-  render(<BarangaysView data={[{id:name,name}]}/>);
-  expect(screen.getByRole('img',{name:`Barangay ${name} official seal`})).toHaveAttribute('src',
-    expect.stringContaining(`${name.toLowerCase().replace(/ /g,'-')}.png`));
+import { BARANGAY_REFERENCE } from '../../src/data/barangayDirectory';
+import { directoryWithPublished, profilesFrom } from '../../src/pages/about/barangays/barangayPresentation';
+beforeEach(() => { vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })); });
+function mount(data = BARANGAY_REFERENCE) { return render(<MemoryRouter><BarangaysView data={data} /></MemoryRouter>); }
+it.each(['Zamora','Burgos','Suba','San Pedro','San Jose','San Isidro','San Carlos','San Agustin','Sag','Rizal','Poblacion','Nocnocan','Mahanay','Magsaysay','Calituban','Busalian','Balintawak','Bagacay'])('reuses the existing seal for %s',name => {
+  mount([{ name, location: 'Mainland' }]);
+  expect(screen.getByRole('img',{name:`Barangay ${name} official seal`})).toHaveAttribute('src',expect.stringContaining(`${name.toLowerCase().replace(/ /g,'-')}.png`));
 });
-
-it('uses a fallback for missing or failed seals and loads the next selection',()=>{
-  const {rerender}=render(<BarangayLogo name="Cataban" fallback={<span>Photo placeholder</span>}/>);
-  expect(screen.getByText('Photo placeholder')).toBeVisible();
-  rerender(<BarangayLogo name="Zamora" fallback={<span>Photo placeholder</span>}/>);
-  fireEvent.error(screen.getByRole('img'));
-  expect(screen.queryByRole('img')).not.toBeInTheDocument();
-  expect(screen.getByText('Photo placeholder')).toBeVisible();
-  rerender(<BarangayLogo name="Poblacion" fallback={<span>Photo placeholder</span>}/>);
-  expect(screen.getByRole('img',{name:'Barangay Poblacion official seal'})).toBeVisible();
+it('derives the 25/17/8 counts from verified data without sample officials', () => {
+  mount();
+  expect(screen.getByRole('img',{name:'17 mainland and 8 island barangays'})).toBeInTheDocument();
+  expect(screen.getAllByRole('button',{name:/^View profile of /})).toHaveLength(6);
+  expect(screen.getAllByText('Not yet available')).toHaveLength(12);
+  expect(screen.queryByText(/Hon\./)).not.toBeInTheDocument();
+  expect(profilesFrom(BARANGAY_REFERENCE)).toHaveLength(25);
 });
-
-it('paginates the supplied records and resets to page one after a search',async()=>{
+it('combines name search and type filtering and resets show more',async () => {
+  const user=userEvent.setup();mount();
+  await user.click(screen.getByRole('button',{name:'Show more'}));
+  expect(screen.getAllByRole('button',{name:/^View profile of /})).toHaveLength(12);
+  await user.click(screen.getByRole('button',{name:'Island 8'}));
+  await user.type(screen.getByRole('searchbox'),'CAL');
+  expect(screen.getAllByRole('button',{name:/^View profile of /})).toHaveLength(1);
+  expect(document.querySelector('mark')).toHaveTextContent('Cal');
+  await user.clear(screen.getByRole('searchbox'));await user.type(screen.getByRole('searchbox'),'not found');
+  expect(screen.getByText('No barangay matches "not found" in island')).toBeVisible();
+  await user.click(screen.getByRole('button',{name:'Clear search and filters'}));
+  expect(screen.getByRole('searchbox')).toHaveValue('');
+  expect(screen.getAllByRole('button',{name:/^View profile of /})).toHaveLength(6);
+});
+it('preserves published fields and restores focus after closing the profile',async () => {
   const user=userEvent.setup();
-  const data=Array.from({length:25},(_,index)=>({id:String(index),name:`Barangay ${index+1}`}));
-  render(<BarangaysView data={data}/>);
-  expect(screen.getByRole('status')).toHaveTextContent('25 barangays');
-  expect(screen.getAllByRole('article')).toHaveLength(6);
-  expect(screen.getByRole('button',{name:'Previous'})).toBeDisabled();
-  await user.click(screen.getByRole('button',{name:'Page 5'}));
-  expect(screen.getAllByRole('article')).toHaveLength(1);
-  expect(screen.getByRole('button',{name:'Page 5'})).toHaveAttribute('aria-current','page');
-  expect(screen.getByRole('button',{name:'Next'})).toBeDisabled();
-  await user.click(screen.getByRole('button',{name:'Previous'}));
-  expect(screen.getByRole('button',{name:'Page 4'})).toHaveAttribute('aria-current','page');
-  await user.type(screen.getByRole('searchbox'),'BARANGAY 25');
-  expect(screen.getByRole('status')).toHaveTextContent('1 barangay');
-  expect(screen.getByRole('heading',{name:'Barangay 25'})).toBeVisible();
-  expect(screen.queryByRole('navigation',{name:'Barangay results pages'})).not.toBeInTheDocument();
-  expect(data).toHaveLength(25);
+  const records=directoryWithPublished([{id:'published',name:'Bagacay',captain_name:'Published captain',office_hours:'Published hours',contact_number:'Published contact',office_address:'Published address',population:123}]);
+  render(<MemoryRouter><BarangaysView data={records} /></MemoryRouter>);
+  const card=screen.getByRole('button',{name:'View profile of Bagacay'});await user.click(card);
+  const dialog=screen.getByRole('dialog',{name:'Bagacay'});
+  expect(within(dialog).getByRole('button',{name:'Close barangay profile'})).toHaveFocus();
+  ['Published captain','Published hours','Published contact','Published address','123','Mainland barangay of Talibon'].forEach(value=>expect(within(dialog).getByText(value)).toBeVisible());
+  await user.click(within(dialog).getByRole('button',{name:'Back to all barangays'}));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(card).toHaveFocus();
 });
-
-it('keeps real supplied metadata and supports captain aliases and an empty state',async()=>{
-  const user=userEvent.setup();
-  render(<BarangaysView data={[
-    {id:'one',barangay_name:'Bagacay',captain_name:'Published captain',office_hours:'Published hours',population:100,contact_number:'Published number',office_address:'Published address'},
-    {id:'two',name:'Balintawak',captain:null,office_hours:null}
-  ]}/>);
-  const cards=screen.getAllByRole('article');
-  ['Published captain','Published hours','100','Published number','Published address'].forEach(text=>expect(within(cards[0]).getByText(text)).toBeVisible());
-  expect(within(cards[1]).getAllByText('Not specified')).toHaveLength(2);
-  expect(document.querySelector('svg')).toBeNull();
-  await user.type(screen.getByRole('searchbox'),'PUBLISHED CAPTAIN');
-  expect(screen.getAllByRole('article')).toHaveLength(1);
-  await user.clear(screen.getByRole('searchbox'));
-  await user.type(screen.getByRole('searchbox'),'zzz');
-  expect(screen.getByRole('status')).toHaveTextContent('0 barangays');
-  expect(screen.getByText('No barangays match your search')).toBeVisible();
-  expect(screen.queryByRole('article')).not.toBeInTheDocument();
+it('renders the empty design without inventing names or summary figures', () => {
+  mount([]);
+  expect(screen.getByRole('searchbox')).toBeDisabled();
+  expect(screen.getByRole('button',{name:'All 0'})).toBeDisabled();
+  expect(screen.getAllByText('—')).toHaveLength(3);
+  expect(screen.getByText('No content available at this time.')).toBeVisible();
+  expect(screen.queryByRole('button',{name:/^View profile of /})).not.toBeInTheDocument();
+});
+it('does not manufacture metadata or an unknown location',()=>{
+  const profiles=profilesFrom([{name:'Published place',captain:'Not specified',office_hours:'N/A'}]);
+  expect(profiles[0].location).toBeUndefined();expect(profiles[0].captain).toBeUndefined();expect(profiles[0].officeHours).toBeUndefined();
+  expect(directoryWithPublished([])).toHaveLength(25);
 });

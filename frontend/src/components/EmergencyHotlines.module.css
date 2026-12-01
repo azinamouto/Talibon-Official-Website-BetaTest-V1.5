@@ -1,10 +1,10 @@
-.bar { display: flex; width: 100%; height: 44px; flex: none; background: #ed0000; color: #fff; overflow: hidden; }
+.bar { display: flex; width: 100%; height: 32px; flex: none; background: #ed0000; color: #fff; overflow: hidden; }
 .viewport { flex: 1; min-width: 0; overflow: hidden; }
 .list { display: flex; width: max-content; height: 100%; animation: hotline-scroll 40s linear infinite; }
-.group { display: flex; align-items: center; justify-content: center; gap: 16px; min-width: calc(100vw - 44px); height: 100%; padding: 0 16px; flex: none; }
+.group { display: flex; align-items: center; justify-content: center; gap: 16px; min-width: calc(100vw - 36px); height: 100%; padding: 0 16px; flex: none; }
 .bar:is(:hover, [data-paused="true"]) .list,
 .list:has(.hotline:focus) { animation-play-state: paused; }
-.toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-left: 1px solid #ffffff40; background: #ed0000; color: #fff; cursor: pointer; }
+.toggle { display: grid; place-items: center; flex: none; width: 36px; height: 32px; border: 0; border-left: 1px solid #ffffff40; background: #ed0000; color: #fff; cursor: pointer; }
 .toggle:hover { background: #c90000; }
 .toggle:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 @keyframes hotline-scroll { to { transform: translateX(-50%); } }
@@ -14,7 +14,7 @@
   .group { min-width: 100vw; }
   .group[aria-hidden="true"], .toggle { display: none; }
 }
-.hotline { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 6px 10px; border-radius: 999px; background: #ffffff26; color: #fff; font-size: 14px; font-weight: 600; line-height: 18px; text-decoration: none; white-space: nowrap; }
+.hotline { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 2px 10px; border-radius: 999px; background: #ffffff26; color: #fff; font-size: 14px; font-weight: 600; line-height: 18px; text-decoration: none; white-space: nowrap; }
 .hotline svg { flex: none; }
 .hotline:hover { background: #ffffff40; }
 .hotline:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Globe } from "lucide-react";
+import styles from "./Hero.module.css";
 
 interface HeroProps {
   overrideTitle?: string;
@@ -15,257 +16,98 @@ const Hero: React.FC<HeroProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const [isMuted, setIsMuted] = useState(true);
-
-  const userWantsAudioRef = useRef(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const userWantsAudioRef = useRef(true);
   const isHeroInViewRef = useRef(true);
+  const playbackRequestRef = useRef(0);
 
-  useEffect(() => {
-    const video = videoRef.current;
-
-    if (!video) return;
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-
-    const startVideo = async () => {
-      try {
-        await video.play();
-        console.log("[Hero] Video started");
-      } catch (error) {
-        console.warn("[Hero] Autoplay blocked:", error);
-      }
-    };
-
-    startVideo();
-
-    const handleCanPlay = () => {
-      startVideo();
-    };
-
-    const handleFirstInteraction = () => {
-      startVideo();
-
-      window.removeEventListener(
-        "click",
-        handleFirstInteraction
-      );
-
-      window.removeEventListener(
-        "touchstart",
-        handleFirstInteraction
-      );
-    };
-
-    video.addEventListener(
-      "canplay",
-      handleCanPlay
-    );
-
-    window.addEventListener(
-      "click",
-      handleFirstInteraction,
-      {
-        passive: true,
-      }
-    );
-
-    window.addEventListener(
-      "touchstart",
-      handleFirstInteraction,
-      {
-        passive: true,
-      }
-    );
-
-    return () => {
-      video.removeEventListener(
-        "canplay",
-        handleCanPlay
-      );
-
-      window.removeEventListener(
-        "click",
-        handleFirstInteraction
-      );
-
-      window.removeEventListener(
-        "touchstart",
-        handleFirstInteraction
-      );
-    };
+  const syncAudio = useCallback((muted: boolean) => {
+    setIsMuted(muted);
+    window.dispatchEvent(new CustomEvent("hero-audio-sync", { detail: { muted } }));
   }, []);
 
-  useEffect(() => {
+  const startVideo = useCallback(async () => {
     const video = videoRef.current;
-
     if (!video) return;
 
-    video.muted = isMuted;
-  }, [isMuted]);
+    const request = ++playbackRequestRef.current;
+    const muted = !userWantsAudioRef.current || !isHeroInViewRef.current;
+    video.muted = muted;
+    syncAudio(muted);
+
+    try {
+      await video.play();
+      if (request === playbackRequestRef.current) syncAudio(video.muted);
+    } catch {
+      if (request !== playbackRequestRef.current) return;
+      // Keep the video playing if the browser requires a gesture for sound.
+      // Retain the audio preference so the next interaction can enable it.
+      video.muted = true;
+      syncAudio(true);
+      if (!muted) await video.play().catch(() => {});
+    }
+  }, [syncAudio]);
 
   useEffect(() => {
+    const video = videoRef.current;
     const section = sectionRef.current;
+    if (!video || !section) return;
 
-    if (!section) return;
+    video.defaultMuted = false;
+    video.playsInline = true;
+    void startVideo();
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const isVisible = entry.isIntersecting;
-
-        isHeroInViewRef.current = isVisible;
-
-        const video = videoRef.current;
-
-        if (!video) return;
-
-        if (!isVisible) {
-          video.muted = true;
-          setIsMuted(true);
-
-          window.dispatchEvent(
-            new CustomEvent("hero-audio-sync", {
-              detail: {
-                muted: true,
-              },
-            })
-          );
-
-          return;
-        }
-
-        if (userWantsAudioRef.current) {
-          video.muted = false;
-
-          video
-            .play()
-            .then(() => {
-              setIsMuted(false);
-
-              window.dispatchEvent(
-                new CustomEvent("hero-audio-sync", {
-                  detail: {
-                    muted: false,
-                  },
-                })
-              );
-            })
-            .catch(() => {
-              video.muted = true;
-              setIsMuted(true);
-            });
-        } else {
-          video.muted = true;
-          video.play().catch(() => {});
-        }
-      },
-      {
-        threshold: 0.15,
+    const handleCanPlay = () => { void startVideo(); };
+    const handleInteraction = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest("[data-hero-audio-control]")) return;
+      if (userWantsAudioRef.current && isHeroInViewRef.current && video.muted) {
+        void startVideo();
       }
-    );
+    };
+    const handleAudioToggle = (event: Event) => {
+      const muted = (event as CustomEvent<{ muted?: boolean }>).detail?.muted;
+      if (typeof muted !== "boolean") return;
+      userWantsAudioRef.current = !muted;
+      void startVideo();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      if (visible === isHeroInViewRef.current) return;
+      isHeroInViewRef.current = visible;
+      if (visible) {
+        void startVideo();
+      } else {
+        ++playbackRequestRef.current;
+        video.muted = true;
+        syncAudio(true);
+      }
+    }, { threshold: 0.15 });
 
     observer.observe(section);
+    video.addEventListener("canplay", handleCanPlay);
+    window.addEventListener("click", handleInteraction);
+    window.addEventListener("touchend", handleInteraction, { passive: true });
+    window.addEventListener("keydown", handleInteraction);
+    window.addEventListener("hero-audio-toggle", handleAudioToggle);
 
     return () => {
+      ++playbackRequestRef.current;
       observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleAudioToggle = (event: Event) => {
-      const customEvent = event as CustomEvent<{
-        muted?: boolean;
-      }>;
-
-      const requestedMutedState =
-        customEvent.detail?.muted;
-
-      if (
-        typeof requestedMutedState !== "boolean"
-      ) {
-        return;
-      }
-
-      const video = videoRef.current;
-
-      if (!video) return;
-
-      if (
-        requestedMutedState === false &&
-        isHeroInViewRef.current
-      ) {
-        userWantsAudioRef.current = true;
-
-        video.muted = false;
-
-        video
-          .play()
-          .then(() => {
-            setIsMuted(false);
-
-            window.dispatchEvent(
-              new CustomEvent("hero-audio-sync", {
-                detail: {
-                  muted: false,
-                },
-              })
-            );
-          })
-          .catch((error) => {
-            console.warn(
-              "[Hero] Browser blocked audio:",
-              error
-            );
-
-            video.muted = true;
-            userWantsAudioRef.current = false;
-            setIsMuted(true);
-
-            window.dispatchEvent(
-              new CustomEvent("hero-audio-sync", {
-                detail: {
-                  muted: true,
-                },
-              })
-            );
-          });
-
-        return;
-      }
-
-      userWantsAudioRef.current = false;
+      video.removeEventListener("canplay", handleCanPlay);
+      window.removeEventListener("click", handleInteraction);
+      window.removeEventListener("touchend", handleInteraction);
+      window.removeEventListener("keydown", handleInteraction);
+      window.removeEventListener("hero-audio-toggle", handleAudioToggle);
       video.muted = true;
-
-      setIsMuted(true);
-
-      window.dispatchEvent(
-        new CustomEvent("hero-audio-sync", {
-          detail: {
-            muted: true,
-          },
-        })
-      );
+      window.dispatchEvent(new CustomEvent("hero-audio-sync", { detail: { muted: true } }));
     };
-
-    window.addEventListener(
-      "hero-audio-toggle",
-      handleAudioToggle
-    );
-
-    return () => {
-      window.removeEventListener(
-        "hero-audio-toggle",
-        handleAudioToggle
-      );
-    };
-  }, []);
+  }, [startVideo, syncAudio]);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen w-full overflow-hidden flex flex-col items-start justify-center pt-[156px] sm:pt-[188px] lg:pt-[204px] pb-0 px-0"
+      className={styles.hero}
     >
       {/* BACKGROUND VIDEO */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-black">
@@ -311,7 +153,7 @@ const Hero: React.FC<HeroProps> = ({
           Your browser does not support HTML5 video.
         </video>
 
-        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
+        <div className="absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(100deg,rgba(2,15,38,0.82)_0%,rgba(2,15,38,0.5)_55%,rgba(2,15,38,0.12)_100%)]" />
       </div>
 
       {/* HERO CONTENT */}
@@ -330,10 +172,10 @@ const Hero: React.FC<HeroProps> = ({
             transition={{
               duration: 0.8,
             }}
-            className="lg:col-span-12 flex flex-col items-start"
+            className={`lg:col-span-12 flex flex-col items-start ${styles.content}`}
           >
             {/* Tagline */}
-            <div className="inline-flex items-center gap-2.5 text-white text-xs sm:text-sm font-semibold uppercase tracking-widest mb-4 sm:mb-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            <div className={styles.eyebrow}>
               <Globe
                 size={16}
                 className="text-[#4FA8D8] shrink-0 filter drop-shadow"
@@ -346,7 +188,7 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* TALIBOOM */}
             <h2
-              className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white tracking-tighter leading-none mb-3 sm:mb-4 uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+              className={styles.tagline}
               style={{
                 fontFamily: "'Outfit', sans-serif",
               }}
@@ -356,7 +198,7 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* Main Heading */}
             <h1
-              className="text-5xl sm:text-6xl md:text-[4.25rem] lg:text-[5.5rem] xl:text-[6.5rem] font-display font-black text-white leading-[0.95] tracking-tighter mb-4 sm:mb-5 uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]"
+              className={styles.title}
               style={{
                 fontFamily: "'Outfit', sans-serif",
               }}
@@ -366,7 +208,7 @@ const Hero: React.FC<HeroProps> = ({
                   Seafood Terminal
                   <br />
 
-                  <span className="bg-gradient-to-r from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent filter drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                  <span className={styles.accent}>
                     & Eco-Agri Hub.
                   </span>
                 </>
@@ -375,7 +217,7 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* Description */}
             <p
-              className="text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed sm:leading-8 max-w-[54ch] text-pretty drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-wide"
+              className={styles.description}
               style={{
                 fontFamily:
                   "'Plus Jakarta Sans', sans-serif",

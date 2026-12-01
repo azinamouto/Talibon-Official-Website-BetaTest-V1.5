@@ -39,8 +39,12 @@
   --color-dark-text: #F8FAFC;
   --color-dark-muted: #A1B0CB;
 
-  --navbar-height-mobile: 184px;
-  --navbar-height-desktop: 248px;
+  --navbar-height-mobile: 213px;
+  --navbar-height-desktop: 233px;
+}
+
+@media (min-width: 640px) {
+  :root { --navbar-height-mobile: 233px; }
 }
 
 @variant dark (&:where(.dark, .dark *));

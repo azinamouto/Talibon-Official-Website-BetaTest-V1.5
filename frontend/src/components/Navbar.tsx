@@ -15,7 +15,7 @@ export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const { staff, signOut } = useStaffAuth();
   const { isNavigationOpen: isOpen, setNavigationOpen: setIsOpen } = useUI();
-  const [isAudioMuted, setIsAudioMuted] = useState(true);
+  const [isAudioMuted, setIsAudioMuted] = useState(() => window.location.pathname !== "/");
 
   useEffect(() => {
     const handleAudioSync = (e: Event) => {
@@ -145,7 +145,7 @@ export default function Navbar() {
 
       {/* Tier 1: Utility Navigation */}
       <div className="bg-brand-bg/50 border-b border-brand-border backdrop-blur-md relative z-30">
-        <div className="site-container h-7 sm:h-8 flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] items-center text-[9px] sm:text-[11px]">
+        <div className="site-container h-8 sm:h-9 flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] items-center text-[9px] sm:text-[11px]">
           <div className="hidden lg:block" aria-hidden="true" />
           <div className="flex items-center gap-2 sm:gap-4 xl:gap-6 divide-x divide-brand-border/60">
             <div className="flex items-center gap-2 sm:gap-3">
@@ -156,7 +156,7 @@ export default function Navbar() {
               {topNavLinks.map((link) => (
                 <div 
                   key={link.name} 
-                  className="relative h-7 sm:h-8 flex items-center"
+                  className="relative h-8 sm:h-9 flex items-center"
                   onMouseEnter={() => link.subLinks && setActiveDropdown(link.name)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
@@ -258,6 +258,7 @@ export default function Navbar() {
               </button>
               <button 
                 onClick={toggleAudio}
+                data-hero-audio-control
                 title={isAudioMuted ? "Unmute Audio" : "Mute Audio"}
                 aria-label={isAudioMuted ? "Unmute Audio" : "Mute Audio"}
                 className="hover:text-brand-primary text-brand-text transition-colors p-0.5 flex items-center justify-center"
@@ -277,31 +278,31 @@ export default function Navbar() {
       <div className={`bg-transparent relative z-10 transition-all duration-300 ease-in-out overflow-hidden ${
         isScrolled 
           ? "h-0 py-0 opacity-0 pointer-events-none border-none" 
-          : "py-1.5 sm:py-2"
+          : "h-24 sm:h-28"
       }`}>
-        <div className="site-container flex items-center justify-between">
+        <div className="site-container h-full flex items-center justify-between">
           {/* Left Section: Logos */}
-          <div className="flex items-center gap-2 sm:gap-3 w-1/4">
+          <div className="flex items-center gap-2 sm:gap-3 w-auto shrink-0 lg:w-1/4">
             <Link to="/" onClick={handleHomeClick} className="flex items-center gap-2 sm:gap-3 group">
-              <div className="p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
+              <div className="hidden sm:block w-14 h-14 sm:w-18 sm:h-18 shrink-0 p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
                 <img 
                   src="http://talibon.gov.ph/wp-content/uploads/2025/09/Talibon-Official-Seal-v4-2003-to-2023-.png" 
                   alt="Talibon Seal" 
-                  className="object-contain transition-all duration-300 rounded-full group-hover:rotate-6 w-11 h-11 sm:w-13 sm:h-13" 
+                  className="object-contain transition-all duration-300 rounded-full group-hover:rotate-6 w-full h-full"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Bagong_Pilipinas_logo.png/1920px-Bagong_Pilipinas_logo.png" 
-                alt="Bagong Pilipinas" 
-                className="hidden xl:block object-contain h-7 sm:h-8" 
+                src="/images/talibon-municipal-hall-emblem.png"
+                alt="Talibon Municipal Hall emblem"
+                className="w-20 h-14 sm:w-24 sm:h-18 shrink-0 object-cover"
                 referrerPolicy="no-referrer" 
               />
             </Link>
           </div>
 
           {/* Middle Section: Centered Text */}
-          <Link to="/" onClick={handleHomeClick} className="flex-1 flex flex-col items-center text-center px-2 transition-transform hover:scale-[1.01]">
+          <Link to="/" onClick={handleHomeClick} className="min-w-0 flex-1 flex flex-col items-center text-center px-2 transition-transform hover:scale-[1.01]">
             <div className="flex flex-col items-center">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <div className="px-2.5 py-0.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-yellow-100 text-slate-950 text-[8px] font-black rounded-full tracking-widest shadow-2xs font-display" style={{ fontFamily: "'Outfit', sans-serif" }}>#TALIBOOM</div>
@@ -314,18 +315,20 @@ export default function Navbar() {
           </Link>
 
           {/* Right Section: Province of Bohol Seal & Carlos P. Garcia Portrait */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3 w-1/4">
+          <div className="flex items-center justify-end gap-2 sm:gap-3 w-auto shrink-0 lg:w-1/4">
             <Link to="/" onClick={handleHomeClick} className="flex items-center justify-end gap-2 sm:gap-3 group">
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Bohol_Province_Seal.png/500px-Bohol_Province_Seal.png" 
-                alt="Province of Bohol Official Seal" 
-                className="hidden xl:block object-contain h-7 sm:h-8" 
-              />
-              <div className="p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
+              <div className="hidden sm:block w-14 h-14 sm:w-18 sm:h-18 shrink-0 p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Bohol_Province_Seal.png/500px-Bohol_Province_Seal.png"
+                  alt="Province of Bohol Official Seal"
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
+              <div className="w-14 h-14 sm:w-18 sm:h-18 shrink-0 p-1 bg-white rounded-full shadow-md border border-brand-primary/20 group-hover:border-brand-primary transition-all duration-300">
                 <img 
                   src="https://upload.wikimedia.org/wikipedia/commons/9/90/Carlos_P_Garcia_photo.jpg" 
                   alt="Pres. Carlos P. Garcia" 
-                  className="object-cover object-[center_15%] transition-all duration-300 rounded-full group-hover:scale-105 w-11 h-11 sm:w-13 sm:h-13" 
+                  className="object-cover object-[center_15%] transition-all duration-300 rounded-full group-hover:scale-105 w-full h-full"
                 />
               </div>
             </Link>
@@ -333,14 +336,14 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Tier 3: Secondary Navigation (Blue -> Light Blue -> White Gradient Bar) */}
-      <div className={`bg-[linear-gradient(90deg,#0284C7_0%,#38BDF8_50%,#FFFFFF_100%)] backdrop-blur-md border-none relative z-20 transition-all duration-300 ${
+      {/* Tier 3: Secondary Navigation (Dark Blue to Light Blue) */}
+      <div className={`bg-[linear-gradient(90deg,#082F6B_0%,#0759A6_50%,#1976B5_100%)] backdrop-blur-md border-none relative z-20 transition-all duration-300 ${
         isScrolled ? "shadow-md" : ""
       }`}>
-        <div className="site-container flex items-center justify-between relative transition-all duration-300">
+        <div className="site-container min-h-[52px] flex items-center justify-between relative transition-all duration-300">
           
           {/* Left: Mini Seal & Title (Visible when scrolled) */}
-          <div className="flex items-center gap-1.5 min-w-[100px] lg:min-w-[140px]">
+          <div className="flex items-center gap-1.5 min-w-12 xl:min-w-[100px]">
             <AnimatePresence>
               {isScrolled && (
                 <motion.div
@@ -384,7 +387,7 @@ export default function Navbar() {
                     <div className="flex items-center">
                       <Link 
                         to={link.href} 
-                        className={`pl-2.5 sm:pl-3 ${link.href === '#' ? 'pointer-events-none' : ''} py-1 sm:py-1.5 text-slate-950 font-black text-[9px] sm:text-[10px] tracking-wider hover:bg-slate-900/10 transition-all duration-300 drop-shadow-2xs`}
+                        className={`pl-2.5 sm:pl-3 ${link.href === '#' ? 'pointer-events-none' : ''} py-1 sm:py-1.5 text-white font-black text-[9px] sm:text-[10px] tracking-wider hover:bg-white/15 transition-all duration-300 drop-shadow-2xs`}
                       >
                         {link.name}
                       </Link>
@@ -393,7 +396,7 @@ export default function Navbar() {
                           e.stopPropagation();
                           setActiveDropdown(activeDropdown === link.name ? null : link.name);
                         }}
-                        className="pr-2.5 sm:pr-3 py-1 sm:py-1.5 text-slate-950 hover:bg-slate-900/10 transition-all duration-300"
+                        className="pr-2.5 sm:pr-3 py-1 sm:py-1.5 text-white hover:bg-white/15 transition-all duration-300"
                       >
                         <ChevronDown size={12} className={activeDropdown === link.name ? 'rotate-180' : ''} />
                       </button>
@@ -403,7 +406,7 @@ export default function Navbar() {
                       to={link.href} 
                       target={link.isExternal ? "_blank" : undefined}
                       onClick={link.href === "/" ? handleHomeClick : undefined}
-                      className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-slate-950 font-black text-[9px] sm:text-[10px] tracking-wider hover:bg-slate-900/10 transition-all duration-300 block drop-shadow-2xs"
+                      className="px-2.5 sm:px-3 py-1 sm:py-1.5 text-white font-black text-[9px] sm:text-[10px] tracking-wider hover:bg-white/15 transition-all duration-300 block drop-shadow-2xs"
                     >
                       {link.name}
                     </Link>
@@ -436,10 +439,10 @@ export default function Navbar() {
           </div>
 
           {/* Right: Search and Mobile Hamburger Buttons */}
-          <div className="flex items-center gap-1.5 justify-end min-w-[100px] lg:min-w-[140px]">
+          <div className="flex items-center gap-1.5 justify-end min-w-12 xl:min-w-[100px]">
             <button 
               onClick={() => setIsSearchOpen(true)}
-              className="hover:bg-slate-900/10 rounded-full text-slate-950 transition-all hover:scale-110 active:scale-95 flex items-center justify-center border border-slate-900/10 p-1 sm:p-1.5"
+              className="hover:bg-white/15 rounded-full text-white transition-all hover:scale-110 active:scale-95 flex items-center justify-center border border-white/25 p-2.5"
               title="Search"
             >
               <Search size={14} className="stroke-[2.5]" />
@@ -449,7 +452,7 @@ export default function Navbar() {
               aria-label="Open navigation"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
-              className="lg:hidden hover:bg-slate-900/10 rounded-full text-slate-950 transition-all hover:scale-110 active:scale-95 flex items-center justify-center border border-slate-900/10 p-1 sm:p-1.5"
+              className="lg:hidden hover:bg-white/15 rounded-full text-white transition-all hover:scale-110 active:scale-95 flex items-center justify-center border border-white/25 p-2.5"
               title="Menu"
             >
               {isOpen ? <X size={18} className="stroke-[2.5]" /> : <Menu size={18} className="stroke-[2.5]" />}

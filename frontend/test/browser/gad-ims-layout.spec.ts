@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+
+const gadSddUrl = 'https://gender-and-development-sdd.vercel.app';
+
 async function prepare(context: import('@playwright/test').BrowserContext) {
   await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.fulfill({json:[]}));
   await context.route('**/api/**',route=>route.fulfill({json:[]}));
@@ -20,11 +23,24 @@ for(const width of [375,768,1280,1920]) test(`GAD-SDD unavailable link and legac
   const headingBox=await main.getByRole('heading',{level:1}).boundingBox();const headerBottom=await page.locator('header').first().evaluate(el=>el.getBoundingClientRect().bottom);expect(headingBox!.y).toBeGreaterThan(headerBottom);
   const cards=main.getByRole('article');await expect(cards).toHaveCount(3);expect(await cards.first().evaluate(el=>getComputedStyle(el.parentElement!).gridTemplateColumns.split(' ').length)).toBe(width<800?1:3);
   await cards.first().focus();await expect(cards.first()).toHaveCSS('background-color','rgb(0, 50, 160)');await expect(cards.first().locator('p')).toHaveCSS('color','rgba(255, 255, 255, 0.9)');await expect(cards.first()).toHaveCSS('transform','none');
-  if(width<1024){await page.getByRole('button',{name:'Open navigation',exact:true}).click();await expect(page.getByRole('link',{name:'GAD-SDD',exact:true})).toHaveAttribute('href','/gad-sdd');await expect(page.getByRole('link',{name:'GAD-IMS',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Close navigation',exact:true}).click();}
-  else{await expect(page.locator('header').first().getByRole('link',{name:'GAD-SDD',exact:true})).toHaveAttribute('href','/gad-sdd');await expect(page.locator('header').first().getByRole('link',{name:'DOWNLOADABLES',exact:true})).toHaveAttribute('href','/downloads');}
+  if(width<1024){await page.getByRole('button',{name:'Open navigation',exact:true}).click();await expect(page.getByRole('link',{name:'GAD-SDD',exact:true})).toHaveAttribute('href',gadSddUrl);await expect(page.getByRole('link',{name:'GAD-IMS',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Close navigation',exact:true}).click();}
+  else{await expect(page.locator('header').first().getByRole('link',{name:'GAD-SDD',exact:true})).toHaveAttribute('href',gadSddUrl);await expect(page.locator('header').first().getByRole('link',{name:'DOWNLOADABLES',exact:true})).toHaveAttribute('href','/downloads');}
   expect(gadRequests).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur();scrollTo(0,0);});await page.screenshot({path:`test-results/gad-sdd-${width}.png`,fullPage:true});expect(errors).toEqual([]);
 });
+for (const width of [375, 1280]) {
+  test(`GAD-SDD navbar opens the public system at ${width}px`, async ({ page, context }) => {
+    const destination = `${gadSddUrl}/`;
+    await prepare(context);
+    await page.route(destination, route => route.fulfill({ body: 'GAD-SDD' }));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    if (width < 1024) await page.getByRole('button', { name: 'Open navigation' }).click();
+    await page.getByRole('link', { name: 'GAD-SDD', exact: true }).click();
+    await expect(page).toHaveURL(destination);
+  });
+}
+
 for(const width of [375,1280]) test(`configured GAD-SDD external links and cover motion at ${width}px`,async({page,context})=>{
   test.setTimeout(90000);await page.setViewportSize({width,height:1000});await page.emulateMedia({reducedMotion:'no-preference'});await prepare(context);
   await page.goto('/test/fixtures/gad-sdd-preview.html');

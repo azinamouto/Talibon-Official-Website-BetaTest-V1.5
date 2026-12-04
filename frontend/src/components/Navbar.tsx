@@ -107,7 +107,7 @@ export default function Navbar() {
       ])
     },
     { name: "BARANGAY PROFILES", href: "/about/barangays" },
-    { name: "GAD-SDD", href: "https://gender-and-development-sdd.vercel.app" },
+    { name: "GAD-SDD", href: "/gad-sdd" },
     { name: "DOWNLOADABLES", href: "/downloads" },
     { 
       name: t('tourism'), 

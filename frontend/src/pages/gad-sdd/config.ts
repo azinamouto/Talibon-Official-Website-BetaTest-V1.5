@@ -1,2 +1,1 @@
-// TODO: set the real GAD-SDD URL
-export const GAD_SDD_URL: string = '';
+export const GAD_SDD_URL: string = 'https://gender-and-development-sdd.vercel.app';

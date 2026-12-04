@@ -3,10 +3,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { GadSddContent } from '../../src/pages/gad-sdd/GadSddPage';
 import GadSddPage from '../../src/pages/gad-sdd/GadSddPage';
-import { GAD_SDD_URL } from '../../src/pages/gad-sdd/config';
 beforeEach(()=>{vi.stubGlobal('matchMedia',()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()}));});
-it('ships an empty URL and shows disabled actions without an invented link',()=>{
-  expect(GAD_SDD_URL).toBe('');render(<MemoryRouter><GadSddPage/></MemoryRouter>);
+it('shows disabled actions when no platform URL is configured',()=>{
+  render(<MemoryRouter><GadSddContent configuredUrl=""/></MemoryRouter>);
   expect(screen.getAllByRole('button',{name:'Open GAD-SDD'})).toHaveLength(2);
   screen.getAllByRole('button',{name:'Open GAD-SDD'}).forEach(button=>{expect(button).toBeDisabled();expect(button).toHaveAttribute('aria-disabled','true');expect(button).not.toHaveAttribute('href');});
   expect(screen.getByText('The GAD-SDD link will be available soon.')).toBeVisible();
